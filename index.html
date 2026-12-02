@@ -16,6 +16,12 @@ h1 span{color:var(--pink)}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding-block:8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 input[type=search]{flex:1 1 240px;min-width:0;font:inherit;padding:10px 14px;border:3px solid var(--fg);border-radius:14px;background:var(--panel);color:var(--fg)}
 label.chk{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}
+.user-bar{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.user-bar .nick{font:400 16px var(--font-d);color:var(--accent)}
+.user-bar .progress-info{font-size:13px;color:var(--muted)}
+.user-bar button,.login-link{font:400 14px var(--font-d);padding:6px 14px;border-radius:10px;border:2px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;text-decoration:none}
+.user-bar button:hover,.login-link:hover{background:var(--accent);color:var(--accent-fg)}
+tr.done td:first-child::after{content:'✓';margin-left:4px;color:#43A047;font-weight:700}
 input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .wrap{overflow-x:auto;border:4px solid #6B4E37;border-radius:22px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -39,6 +45,9 @@ tr[hidden]{display:none}
 <main>
 <h1>Cheese <span>English</span> <small style="font-size:.5em;color:var(--muted)">(치즈 잉글리쉬)</small></h1>
 <p class="sub">Let's Play in English. (치즈야~ 영어로 놀자!)<br><span style="font-size:.9em">365 days · <b id="cnt">0</b> lessons ready</span></p>
+<div class="user-bar" id="user-bar">
+  <a href="login.html" class="login-link" id="login-link">로그인 / 회원가입</a>
+</div>
 <div class="bar"><input id="q" type="search" placeholder="Day, 제목, 문법으로 찾기 (예: 100, will)" aria-label="검색"><label class="chk"><input id="ready" type="checkbox"> 만든 강의만 보기</label></div>
 <div class="wrap"><table><thead><tr><th>Day</th><th>Title</th></tr></thead><tbody id="tb">
 <tr class="story ready" data-q="story 0 hello, cheese! prologue"><td class="d">0</td><td class="t"><a href="day-000.html"><b>Hello, Cheese!</b><small>Prologue</small></a></td></tr>
@@ -426,5 +435,40 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
    try{(w.document.fonts&&w.document.fonts.ready?w.document.fonts.ready:Promise.resolve()).then(go,go)}catch(x){go()}};
   fr.onerror=function(){clean();fb()};
   fr.src=u;document.body.appendChild(fr)}catch(x){fb()}});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  var SUPA_URL='https://yzcqwnpvkthiurdagjco.supabase.co';
+  var SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Y3F3bnB2a3RoaXVyZGFnamNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDg3MDUsImV4cCI6MjExMTc4NDcwNX0.8Aeowkcbt43y7wty7fMgJnvTjpTf-_NVl6AqNfYa-84';
+  if(!window.supabase) return;
+  var sb=window.supabase.createClient(SUPA_URL,SUPA_KEY);
+  var bar=document.getElementById('user-bar');
+
+  sb.auth.getSession().then(function(res){
+    var s=res.data.session;
+    if(!s) return;
+    var nick=s.user.user_metadata&&s.user.user_metadata.nickname||s.user.email.split('@')[0];
+    bar.innerHTML='<span class="nick">'+nick+' 님</span><span class="progress-info" id="prog-info"></span><button onclick="sbLogout()">로그아웃</button>';
+    // 진도 불러오기
+    sb.from('progress').select('day_number').eq('user_id',s.user.id).then(function(r){
+      if(!r.data) return;
+      var days=r.data.map(function(d){return d.day_number});
+      document.getElementById('prog-info').textContent='완료: '+days.length+'/366일';
+      // 완료된 행에 체크 표시
+      R.forEach(function(row){
+        var dayCell=row.querySelector('.d');
+        if(dayCell){
+          var dayNum=parseInt(dayCell.textContent);
+          if(days.indexOf(dayNum)>-1) row.classList.add('done');
+        }
+      });
+    });
+  });
+
+  window.sbLogout=function(){
+    sb.auth.signOut().then(function(){location.reload()});
+  };
+})();
 </script>
 </body></html>

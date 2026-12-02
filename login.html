@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>로그인 - Cheese English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Gaegu', cursive, sans-serif;
+  background: #FFF8E1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-container {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  padding: 40px 30px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+.logo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 10px;
+}
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+h1 {
+  font-size: 28px;
+  color: #F9A825;
+  margin-bottom: 5px;
+}
+.subtitle {
+  font-size: 16px;
+  color: #888;
+  margin-bottom: 30px;
+}
+
+/* 탭 */
+.tabs {
+  display: flex;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #eee;
+}
+.tab {
+  flex: 1;
+  padding: 10px;
+  font-size: 18px;
+  font-family: 'Gaegu', cursive;
+  font-weight: 700;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #aaa;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.3s;
+}
+.tab.active {
+  color: #F9A825;
+  border-bottom-color: #F9A825;
+}
+
+/* 폼 */
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+.form-group label {
+  display: block;
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: 'Gaegu', cursive;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.form-group input:focus {
+  border-color: #F9A825;
+}
+.btn {
+  width: 100%;
+  padding: 14px;
+  background: #F9A825;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 20px;
+  font-family: 'Gaegu', cursive;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+.btn:hover {
+  background: #F57F17;
+}
+.btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+.message {
+  margin-top: 15px;
+  font-size: 14px;
+  min-height: 20px;
+}
+.message.error { color: #E53935; }
+.message.success { color: #43A047; }
+
+.form-panel { display: none; }
+.form-panel.active { display: block; }
+
+/* 비밀번호 찾기 */
+.forgot-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #888;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.forgot-link:hover { color: #F9A825; }
+
+/* 로딩 */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="logo">
+    <img src="images/cheese-face.png" alt="Cheese English" onerror="this.style.display='none'">
+  </div>
+  <h1>Cheese English</h1>
+  <p class="subtitle">매일 한 조각, 치즈처럼 쌓이는 영어</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('login')">로그인</button>
+    <button class="tab" onclick="switchTab('signup')">회원가입</button>
+  </div>
+
+  <!-- 로그인 폼 -->
+  <div id="login-panel" class="form-panel active">
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>이메일</label>
+        <input type="email" id="login-email" placeholder="이메일을 입력하세요" required>
+      </div>
+      <div class="form-group">
+        <label>비밀번호</label>
+        <input type="password" id="login-password" placeholder="비밀번호를 입력하세요" required>
+      </div>
+      <button type="submit" class="btn" id="login-btn">로그인</button>
+    </form>
+    <span class="forgot-link" onclick="handleForgot()">비밀번호를 잊으셨나요?</span>
+    <div class="message" id="login-msg"></div>
+  </div>
+
+  <!-- 회원가입 폼 -->
+  <div id="signup-panel" class="form-panel">
+    <form onsubmit="handleSignup(event)">
+      <div class="form-group">
+        <label>닉네임</label>
+        <input type="text" id="signup-nickname" placeholder="닉네임을 입력하세요" required>
+      </div>
+      <div class="form-group">
+        <label>이메일</label>
+        <input type="email" id="signup-email" placeholder="이메일을 입력하세요" required>
+      </div>
+      <div class="form-group">
+        <label>비밀번호</label>
+        <input type="password" id="signup-password" placeholder="6자 이상 입력하세요" minlength="6" required>
+      </div>
+      <div class="form-group">
+        <label>비밀번호 확인</label>
+        <input type="password" id="signup-password2" placeholder="비밀번호를 다시 입력하세요" required>
+      </div>
+      <button type="submit" class="btn" id="signup-btn">회원가입</button>
+    </form>
+    <div class="message" id="signup-msg"></div>
+  </div>
+
+  <!-- 비밀번호 찾기 폼 -->
+  <div id="forgot-panel" class="form-panel">
+    <form onsubmit="handleResetPassword(event)">
+      <div class="form-group">
+        <label>가입한 이메일</label>
+        <input type="email" id="forgot-email" placeholder="이메일을 입력하세요" required>
+      </div>
+      <button type="submit" class="btn" id="forgot-btn">비밀번호 재설정 메일 보내기</button>
+    </form>
+    <span class="forgot-link" onclick="switchTab('login')">← 로그인으로 돌아가기</span>
+    <div class="message" id="forgot-msg"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://yzcqwnpvkthiurdagjco.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Y3F3bnB2a3RoaXVyZGFnamNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDg3MDUsImV4cCI6MjExMTc4NDcwNX0.8Aeowkcbt43y7wty7fMgJnvTjpTf-_NVl6AqNfYa-84';
+
+// supabase-js v2 CDN: window.supabase.createClient
+const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+// 이미 로그인된 상태면 메인으로 이동
+if (sb) {
+  sb.auth.getSession().then(({data:{session}}) => {
+    if (session) location.href = 'index.html';
+  });
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+  if (tab === 'login') {
+    document.querySelectorAll('.tab')[0].classList.add('active');
+    document.getElementById('login-panel').classList.add('active');
+  } else if (tab === 'signup') {
+    document.querySelectorAll('.tab')[1].classList.add('active');
+    document.getElementById('signup-panel').classList.add('active');
+  } else if (tab === 'forgot') {
+    document.getElementById('forgot-panel').classList.add('active');
+  }
+}
+
+function showMsg(id, text, type) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'message ' + type;
+}
+
+function setLoading(btnId, loading) {
+  const btn = document.getElementById(btnId);
+  if (loading) {
+    btn.disabled = true;
+    btn.dataset.origText = btn.textContent;
+    btn.innerHTML = '<span class="spinner"></span>';
+  } else {
+    btn.disabled = false;
+    btn.textContent = btn.dataset.origText;
+  }
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  if (!sb) { showMsg('login-msg', 'Supabase 연결 오류', 'error'); return; }
+
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  setLoading('login-btn', true);
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  setLoading('login-btn', false);
+
+  if (error) {
+    showMsg('login-msg', '이메일 또는 비밀번호가 올바르지 않습니다.', 'error');
+  } else {
+    showMsg('login-msg', '로그인 성공! 이동 중...', 'success');
+    setTimeout(() => location.href = 'index.html', 800);
+  }
+}
+
+async function handleSignup(e) {
+  e.preventDefault();
+  if (!sb) { showMsg('signup-msg', 'Supabase 연결 오류', 'error'); return; }
+
+  const nickname = document.getElementById('signup-nickname').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const password = document.getElementById('signup-password').value;
+  const password2 = document.getElementById('signup-password2').value;
+
+  if (password !== password2) {
+    showMsg('signup-msg', '비밀번호가 일치하지 않습니다.', 'error');
+    return;
+  }
+  if (password.length < 6) {
+    showMsg('signup-msg', '비밀번호는 6자 이상이어야 합니다.', 'error');
+    return;
+  }
+
+  setLoading('signup-btn', true);
+  const { error } = await sb.auth.signUp({
+    email,
+    password,
+    options: { data: { nickname } }
+  });
+  setLoading('signup-btn', false);
+
+  if (error) {
+    if (error.message.includes('already registered')) {
+      showMsg('signup-msg', '이미 가입된 이메일입니다.', 'error');
+    } else {
+      showMsg('signup-msg', '가입 오류: ' + error.message, 'error');
+    }
+  } else {
+    showMsg('signup-msg', '가입 완료! 이메일 인증 후 로그인하세요.', 'success');
+  }
+}
+
+async function handleForgot() {
+  switchTab('forgot');
+}
+
+async function handleResetPassword(e) {
+  e.preventDefault();
+  if (!sb) { showMsg('forgot-msg', 'Supabase 연결 오류', 'error'); return; }
+
+  const email = document.getElementById('forgot-email').value.trim();
+
+  setLoading('forgot-btn', true);
+  const { error } = await sb.auth.resetPasswordForEmail(email);
+  setLoading('forgot-btn', false);
+
+  if (error) {
+    showMsg('forgot-msg', '오류: ' + error.message, 'error');
+  } else {
+    showMsg('forgot-msg', '비밀번호 재설정 메일을 보냈습니다. 이메일을 확인하세요.', 'success');
+  }
+}
+</script>
+</body>
+</html>
