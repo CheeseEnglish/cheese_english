@@ -171,6 +171,26 @@ body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-b)}
   border-top:2px solid var(--line);margin-top:40px;
 }
 
+/* ── 강의 보기 (iframe) ── */
+#page-lesson-view{position:relative}
+.lesson-topbar{
+  display:flex;align-items:center;gap:12px;
+  padding:8px 16px;background:var(--panel);border-bottom:2px solid var(--line);
+}
+.btn-back{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:6px 14px;border-radius:10px;border:2px solid var(--brown);
+  background:var(--bg);color:var(--fg);font:600 14px var(--font-d);
+  cursor:pointer;transition:background .15s;
+}
+.btn-back:hover{background:var(--accent);color:var(--accent-fg)}
+.lesson-title-bar{font:600 15px var(--font-d);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lesson-frame{
+  width:100%;border:none;
+  height:calc(100vh - 56px - 46px);/* topnav 56px + topbar ~46px */
+  display:block;background:var(--bg);
+}
+
 /* ── 강의 목록 테이블 ── */
 .lessons-wrap{max-width:794px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:18px}
 .lessons-wrap .bar{position:sticky;top:56px;z-index:6;background:var(--bg);padding-block:8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -302,6 +322,15 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
       </a>
     </div>
   </div>
+</section>
+
+<!-- ══ 강의 세부 보기 (iframe) ══ -->
+<section class="page" id="page-lesson-view">
+  <div class="lesson-topbar">
+    <button class="btn-back" id="btn-back-to-list" onclick="showPage('lessons')">← 목록</button>
+    <span class="lesson-title-bar" id="lesson-title-bar"></span>
+  </div>
+  <iframe id="lesson-frame" src="about:blank"></iframe>
 </section>
 
 <!-- ══ 강의듣기 ══ -->
@@ -731,11 +760,17 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
     pages.forEach(function(p){p.classList.remove('active')});
     var el=document.getElementById('page-'+id);
     if(el) el.classList.add('active');
-    // 네비 활성 표시
+    // lesson-view일 때 네비는 lessons 활성
+    var navId=(id==='lesson-view')?'lessons':id;
     navLinks.forEach(function(a){
-      if(a.dataset.page===id) a.classList.add('active');
+      if(a.dataset.page===navId) a.classList.add('active');
       else a.classList.remove('active');
     });
+    // lesson-view를 떠나면 iframe 정리
+    if(id!=='lesson-view'){
+      var f=document.getElementById('lesson-frame');
+      if(f) f.src='about:blank';
+    }
     // 모바일 메뉴 닫기
     mobileMenu.classList.remove('open');
     window.scrollTo(0,0);
@@ -756,6 +791,35 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
   // 햄버거 토글
   hamburger.addEventListener('click',function(){
     mobileMenu.classList.toggle('open');
+  });
+
+  // 강의 테이블 링크 → iframe으로 열기
+  var lessonFrame=document.getElementById('lesson-frame');
+  var lessonTitleBar=document.getElementById('lesson-title-bar');
+  document.querySelectorAll('#tb a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var href=this.getAttribute('href');
+      var title=this.querySelector('b');
+      lessonFrame.src=href;
+      lessonTitleBar.textContent=title?title.textContent:'';
+      showPage('lesson-view');
+      history.replaceState(null,'','#lesson-view');
+    });
+  });
+
+  // 미리보기 링크도 같은 방식으로
+  document.querySelectorAll('.preview-item').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var href=this.getAttribute('href');
+      if(href&&href.match(/^day-/)){
+        lessonFrame.src=href;
+        lessonTitleBar.textContent=this.querySelector('.title')?this.querySelector('.title').textContent:'';
+        showPage('lesson-view');
+        history.replaceState(null,'','#lesson-view');
+      }
+    });
   });
 
   // URL 해시로 페이지 복원
