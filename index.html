@@ -173,21 +173,9 @@ body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-b)}
 
 /* ── 강의 보기 (iframe) ── */
 #page-lesson-view{position:relative}
-.lesson-topbar{
-  display:flex;align-items:center;gap:12px;
-  padding:8px 16px;background:var(--panel);border-bottom:2px solid var(--line);
-}
-.btn-back{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:6px 14px;border-radius:10px;border:2px solid var(--brown);
-  background:var(--bg);color:var(--fg);font:600 14px var(--font-d);
-  cursor:pointer;transition:background .15s;
-}
-.btn-back:hover{background:var(--accent);color:var(--accent-fg)}
-.lesson-title-bar{font:600 15px var(--font-d);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lesson-frame{
   width:100%;border:none;
-  height:calc(100vh - 56px - 46px);/* topnav 56px + topbar ~46px */
+  height:calc(100vh - 56px);/* topnav 56px */
   display:block;background:var(--bg);
 }
 
@@ -326,10 +314,6 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
 
 <!-- ══ 강의 세부 보기 (iframe) ══ -->
 <section class="page" id="page-lesson-view">
-  <div class="lesson-topbar">
-    <button class="btn-back" id="btn-back-to-list" onclick="showPage('lessons')">← 목록</button>
-    <span class="lesson-title-bar" id="lesson-title-bar"></span>
-  </div>
   <iframe id="lesson-frame" src="about:blank"></iframe>
 </section>
 
@@ -795,14 +779,10 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
 
   // 강의 테이블 링크 → iframe으로 열기
   var lessonFrame=document.getElementById('lesson-frame');
-  var lessonTitleBar=document.getElementById('lesson-title-bar');
   document.querySelectorAll('#tb a').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault();
-      var href=this.getAttribute('href');
-      var title=this.querySelector('b');
-      lessonFrame.src=href;
-      lessonTitleBar.textContent=title?title.textContent:'';
+      lessonFrame.src=this.getAttribute('href');
       showPage('lesson-view');
       history.replaceState(null,'','#lesson-view');
     });
@@ -815,7 +795,6 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
       var href=this.getAttribute('href');
       if(href&&href.match(/^day-/)){
         lessonFrame.src=href;
-        lessonTitleBar.textContent=this.querySelector('.title')?this.querySelector('.title').textContent:'';
         showPage('lesson-view');
         history.replaceState(null,'','#lesson-view');
       }
