@@ -144,6 +144,27 @@ h1 {
 }
 .forgot-link:hover { color: #F9A825; }
 
+/* 로그인 옵션 */
+.login-options {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  text-align: left;
+}
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+}
+.remember-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #F9A825;
+}
+
 /* 약관 동의 */
 .agree-group {
   margin: 15px 0 5px;
@@ -210,6 +231,9 @@ h1 {
         <label>비밀번호</label>
         <input type="password" id="login-password" placeholder="비밀번호를 입력하세요" required>
       </div>
+      <div class="login-options">
+        <label class="remember-label"><input type="checkbox" id="remember-email"> 이메일 기억하기</label>
+      </div>
       <button type="submit" class="btn" id="login-btn">로그인</button>
     </form>
     <span class="forgot-link" onclick="handleForgot()">비밀번호를 잊으셨나요?</span>
@@ -268,12 +292,21 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // supabase-js v2 CDN: window.supabase.createClient
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-// 이미 로그인된 상태면 메인으로 이동
+// 이미 로그인된 상태면 메인으로 이동 (자동 로그인)
 if (sb) {
   sb.auth.getSession().then(({data:{session}}) => {
     if (session) location.href = 'index.html';
   });
 }
+
+// 이메일 기억하기: 저장된 이메일 불러오기
+try {
+  const saved = localStorage.getItem('ce_remember_email');
+  if (saved) {
+    document.getElementById('login-email').value = saved;
+    document.getElementById('remember-email').checked = true;
+  }
+} catch(e) {}
 
 function switchTab(tab) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -321,6 +354,14 @@ async function handleLogin(e) {
   if (error) {
     showMsg('login-msg', '이메일 또는 비밀번호가 올바르지 않습니다.', 'error');
   } else {
+    // 이메일 기억하기 처리
+    try {
+      if (document.getElementById('remember-email').checked) {
+        localStorage.setItem('ce_remember_email', email);
+      } else {
+        localStorage.removeItem('ce_remember_email');
+      }
+    } catch(e) {}
     showMsg('login-msg', '로그인 성공! 이동 중...', 'success');
     setTimeout(() => location.href = 'index.html', 800);
   }
