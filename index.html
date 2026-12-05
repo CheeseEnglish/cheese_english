@@ -784,7 +784,9 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
     <div class="myinfo-card">
       <div class="myinfo-row"><span class="myinfo-label">닉네임</span><span class="myinfo-val" id="mi-nick">-</span></div>
       <div class="myinfo-row"><span class="myinfo-label">이메일</span><span class="myinfo-val" id="mi-email">-</span></div>
-      <div class="myinfo-row"><span class="myinfo-label">완료한 강의</span><span class="myinfo-val" id="mi-progress">0 / 366일</span></div>
+      <div class="myinfo-row"><span class="myinfo-label">접속 횟수</span><span class="myinfo-val" id="mi-visits">0회</span></div>
+      <div class="myinfo-row"><span class="myinfo-label">공부한 시간</span><span class="myinfo-val" id="mi-studytime">0분</span></div>
+      <div class="myinfo-row"><span class="myinfo-label">마지막 강의</span><span class="myinfo-val" id="mi-lastday">-</span></div>
       <div class="myinfo-row"><span class="myinfo-label">가입일</span><span class="myinfo-val" id="mi-joined">-</span></div>
     </div>
     <button class="btn-logout" id="btn-logout">로그아웃</button>
@@ -903,10 +905,25 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
     var joined=new Date(s.user.created_at);
     document.getElementById('mi-joined').textContent=joined.getFullYear()+'년 '+(joined.getMonth()+1)+'월 '+joined.getDate()+'일';
 
-    // 진도 불러오기
-    sb.from('progress').select('day_number').eq('user_id',s.user.id).then(function(r){
+    // 학습 통계 불러오기
+    sb.from('study_logs').select('day_number,duration_seconds,created_at').eq('user_id',s.user.id).then(function(r){
       if(!r.data) return;
-      document.getElementById('mi-progress').textContent=r.data.length+' / 366일';
+      // 접속 횟수
+      document.getElementById('mi-visits').textContent=r.data.length+'회';
+      // 공부한 시간 (총 초 → 시간/분)
+      var totalSec=0;
+      var lastDay=0;
+      var lastTime=0;
+      r.data.forEach(function(row){
+        totalSec+=row.duration_seconds||0;
+        var t=new Date(row.created_at).getTime();
+        if(t>lastTime){lastTime=t;lastDay=row.day_number;}
+      });
+      if(totalSec<60) document.getElementById('mi-studytime').textContent=totalSec+'초';
+      else if(totalSec<3600) document.getElementById('mi-studytime').textContent=Math.floor(totalSec/60)+'분';
+      else document.getElementById('mi-studytime').textContent=Math.floor(totalSec/3600)+'시간 '+Math.floor((totalSec%3600)/60)+'분';
+      // 마지막 강의
+      if(lastDay>0) document.getElementById('mi-lastday').textContent='Day '+lastDay;
     });
   });
 

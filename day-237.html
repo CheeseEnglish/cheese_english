@@ -202,4 +202,32 @@ mobileScale();window.addEventListener('resize',mobileScale);window.addEventListe
   });
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  var SB_URL='https://yzcqwnpvkthiurdagjco.supabase.co';
+  var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Y3F3bnB2a3RoaXVyZGFnamNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDg3MDUsImV4cCI6MjExMTc4NDcwNX0.8Aeowkcbt43y7wty7fMgJnvTjpTf-_NVl6AqNfYa-84';
+  var sb=window.supabase.createClient(SB_URL,SB_KEY);
+  var startTime=Date.now();
+  var dayMatch=location.pathname.match(/day-(\d+)/);
+  if(!dayMatch)return;
+  var dayNum=parseInt(dayMatch[1],10);
+  function logStudy(){
+    var sec=Math.round((Date.now()-startTime)/1000);
+    if(sec<3)return;
+    sb.auth.getSession().then(function(res){
+      if(!res.data.session)return;
+      sb.from('study_logs').insert({
+        user_id:res.data.session.user.id,
+        day_number:dayNum,
+        duration_seconds:sec
+      });
+    });
+  }
+  window.addEventListener('beforeunload',logStudy);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden')logStudy();
+  });
+})();
+</script>
 </body></html>
