@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <title>Cheese English – 치즈잉글리쉬</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F2A93B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="치즈잉글리쉬">
+<link rel="apple-touch-icon" href="images/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -200,6 +206,69 @@ tr[hidden]{display:none}
 #none{padding:24px;text-align:center;color:var(--muted)}
 @media(max-width:520px){td,th{padding:8px 6px}.t b{font-size:15px}}
 input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* ── 앱 설치 배너 ── */
+.install-banner{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:9999;
+  background:#fff;border-top:3px solid var(--accent);
+  padding:16px max(16px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -4px 20px rgba(0,0,0,0.12);
+  animation:slideUp .4s ease;
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.install-banner-inner{
+  max-width:500px;margin:0 auto;
+  display:flex;align-items:center;gap:14px;
+}
+.install-banner img{width:48px;height:48px;border-radius:12px;flex-shrink:0}
+.install-banner-text{flex:1}
+.install-banner-text strong{display:block;font:700 15px var(--font-d);color:var(--fg)}
+.install-banner-text span{font-size:12px;color:var(--muted);line-height:1.4}
+.install-banner-btn{
+  padding:10px 18px;border:none;border-radius:10px;
+  background:var(--accent);color:#fff;
+  font:700 14px var(--font-d);cursor:pointer;
+  white-space:nowrap;flex-shrink:0;
+}
+.install-banner-btn:hover{background:#E09520}
+.install-banner-close{
+  position:absolute;top:8px;right:12px;
+  background:none;border:none;font-size:20px;color:var(--muted);cursor:pointer;padding:4px;
+}
+
+/* iOS 안내 팝업 */
+.ios-guide-overlay{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.5);z-index:10000;
+  justify-content:center;align-items:flex-end;padding:20px;
+}
+.ios-guide-overlay.show{display:flex}
+.ios-guide{
+  background:#fff;border-radius:16px;padding:24px 20px;
+  max-width:360px;width:100%;text-align:center;
+  margin-bottom:env(safe-area-inset-bottom,20px);
+  animation:slideUp .3s ease;
+}
+.ios-guide h3{font:700 17px var(--font-d);color:var(--fg);margin-bottom:16px}
+.ios-guide .step{
+  display:flex;align-items:center;gap:10px;
+  text-align:left;padding:10px 0;border-bottom:1px solid #f0f0f0;
+  font-size:14px;color:#555;
+}
+.ios-guide .step:last-child{border:none}
+.ios-guide .step-num{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font:700 14px var(--font-d);flex-shrink:0;
+}
+.ios-guide .step svg{flex-shrink:0}
+.ios-guide-close{
+  margin-top:16px;padding:12px 24px;border:none;border-radius:10px;
+  background:var(--accent);color:#fff;
+  font:700 15px var(--font-d);cursor:pointer;width:100%;
+}
 </style>
 </head>
 <body>
@@ -861,6 +930,102 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
   // 로그아웃
   document.getElementById('btn-logout').addEventListener('click',function(){
     sb.auth.signOut().then(function(){location.reload()});
+  });
+})();
+</script>
+
+<!-- ══ 앱 설치 배너 ══ -->
+<div class="install-banner" id="install-banner">
+  <button class="install-banner-close" onclick="dismissInstall()" aria-label="닫기">&times;</button>
+  <div class="install-banner-inner">
+    <img src="images/icon-192.png" alt="Cheese English">
+    <div class="install-banner-text">
+      <strong>치즈잉글리쉬 바로가기</strong>
+      <span>홈 화면에 추가하면 더 빠르게 열 수 있어요!</span>
+    </div>
+    <button class="install-banner-btn" id="install-btn" onclick="doInstall()">추가</button>
+  </div>
+</div>
+
+<!-- iOS 안내 팝업 -->
+<div class="ios-guide-overlay" id="ios-guide">
+  <div class="ios-guide">
+    <h3>홈 화면에 추가하기</h3>
+    <div class="step">
+      <span class="step-num">1</span>
+      <span>하단의 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> <strong>공유</strong> 버튼을 누르세요</span>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <span>아래로 스크롤해서 <strong>"홈 화면에 추가"</strong>를 누르세요</span>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <span>오른쪽 상단 <strong>"추가"</strong>를 누르면 완료!</span>
+    </div>
+    <button class="ios-guide-close" onclick="document.getElementById('ios-guide').classList.remove('show')">확인</button>
+  </div>
+</div>
+
+<script>
+// PWA 설치
+(function(){
+  // 서비스 워커 등록
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+
+  var deferredPrompt = null;
+  var banner = document.getElementById('install-banner');
+
+  // 이미 설치됐거나 닫기를 눌렀으면 표시 안함
+  var dismissed = false;
+  try { dismissed = localStorage.getItem('install-dismissed') === '1'; } catch(e){}
+
+  // 이미 standalone(설치됨)이면 배너 안보임
+  if(window.matchMedia('(display-mode:standalone)').matches || navigator.standalone){
+    return;
+  }
+
+  // Android/Chrome: beforeinstallprompt 이벤트
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    if(!dismissed) banner.style.display = 'block';
+  });
+
+  // iOS Safari 감지
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  var isSafari = /safari/i.test(navigator.userAgent) && !/chrome|crios|fxios/i.test(navigator.userAgent);
+
+  if(isIOS && isSafari && !navigator.standalone && !dismissed){
+    document.getElementById('install-btn').textContent = '추가 방법';
+    banner.style.display = 'block';
+  }
+
+  // 설치 실행
+  window.doInstall = function(){
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(result){
+        deferredPrompt = null;
+        banner.style.display = 'none';
+      });
+    } else if(isIOS){
+      document.getElementById('ios-guide').classList.add('show');
+    }
+  };
+
+  // 닫기
+  window.dismissInstall = function(){
+    banner.style.display = 'none';
+    try { localStorage.setItem('install-dismissed','1'); } catch(e){}
+  };
+
+  // 설치 완료시 배너 숨기기
+  window.addEventListener('appinstalled', function(){
+    banner.style.display = 'none';
+    deferredPrompt = null;
   });
 })();
 </script>
