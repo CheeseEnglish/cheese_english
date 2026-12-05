@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <title>Cheese English – 치즈잉글리쉬</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -12,13 +13,8 @@
   --panel:#FFF8E7;--off:#E8E3D6;--brown:#6B4E37;
   --font-d:'Fredoka','Noto Sans KR',system-ui,sans-serif;
   --font-b:'Noto Sans KR',system-ui,sans-serif;
-  color-scheme:light;
+  color-scheme:light only;
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#1F1A18;--fg:#F1ECF7;--muted:#A3A7BD;--line:#3D3520;
-  --accent:#F2A93B;--panel:#2B2422;--off:#33354B;--brown:#8B6E57;
-  --pink:#F08BA4;--blue:#7AA7EC;color-scheme:dark;
-}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-b)}
 
