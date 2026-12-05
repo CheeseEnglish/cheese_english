@@ -143,6 +143,33 @@ h1 {
 }
 .forgot-link:hover { color: #F9A825; }
 
+/* 약관 동의 */
+.agree-group {
+  margin: 15px 0 5px;
+  text-align: left;
+}
+.agree-group label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.agree-group input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: #F9A825;
+  flex-shrink: 0;
+}
+.agree-group a {
+  color: #D9822B;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
 /* 로딩 */
 .spinner {
   display: inline-block;
@@ -206,6 +233,12 @@ h1 {
       <div class="form-group">
         <label>비밀번호 확인</label>
         <input type="password" id="signup-password2" placeholder="비밀번호를 다시 입력하세요" required>
+      </div>
+      <div class="agree-group">
+        <label><input type="checkbox" id="agree-terms" required> <span><a href="terms.html" target="_blank">이용약관</a> 및 <a href="terms.html#privacy" target="_blank">개인정보처리방침</a>에 동의합니다. (필수)</span></label>
+      </div>
+      <div class="agree-group">
+        <label><input type="checkbox" id="agree-marketing"> <span>마케팅 정보 수신에 동의합니다. (선택)</span></label>
       </div>
       <button type="submit" class="btn" id="signup-btn">회원가입</button>
     </form>
@@ -310,11 +343,18 @@ async function handleSignup(e) {
     return;
   }
 
+  if (!document.getElementById('agree-terms').checked) {
+    showMsg('signup-msg', '이용약관 및 개인정보처리방침에 동의해주세요.', 'error');
+    return;
+  }
+
+  const agreeMarketing = document.getElementById('agree-marketing').checked;
+
   setLoading('signup-btn', true);
   const { error } = await sb.auth.signUp({
     email,
     password,
-    options: { data: { nickname } }
+    options: { data: { nickname, agree_terms: true, agree_marketing: agreeMarketing, agreed_at: new Date().toISOString() } }
   });
   setLoading('signup-btn', false);
 
