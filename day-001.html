@@ -177,27 +177,36 @@ mobileScale();window.addEventListener('resize',mobileScale);window.addEventListe
   });
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
   var SB_URL='https://yzcqwnpvkthiurdagjco.supabase.co';
   var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6Y3F3bnB2a3RoaXVyZGFnamNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDg3MDUsImV4cCI6MjExMTc4NDcwNX0.8Aeowkcbt43y7wty7fMgJnvTjpTf-_NVl6AqNfYa-84';
-  var sb=window.supabase.createClient(SB_URL,SB_KEY);
   var startTime=Date.now();
   var dayMatch=location.pathname.match(/day-(\d+)/);
   if(!dayMatch)return;
   var dayNum=parseInt(dayMatch[1],10);
+  var token=null;
+  var uid=null;
+  try{
+    var raw=localStorage.getItem('sb-yzcqwnpvkthiurdagjco-auth-token');
+    if(raw){var d=JSON.parse(raw);token=d.access_token;uid=d.user&&d.user.id;}
+  }catch(e){}
+  if(!token||!uid)return;
+  var sent=false;
   function logStudy(){
+    if(sent)return;
     var sec=Math.round((Date.now()-startTime)/1000);
     if(sec<3)return;
-    sb.auth.getSession().then(function(res){
-      if(!res.data.session)return;
-      sb.from('study_logs').insert({
-        user_id:res.data.session.user.id,
-        day_number:dayNum,
-        duration_seconds:sec
+    sent=true;
+    var body=JSON.stringify({user_id:uid,day_number:dayNum,duration_seconds:sec});
+    try{
+      fetch(SB_URL+'/rest/v1/study_logs',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+token,'Prefer':'return=minimal'},
+        body:body,
+        keepalive:true
       });
-    });
+    }catch(e){}
   }
   window.addEventListener('beforeunload',logStudy);
   document.addEventListener('visibilitychange',function(){
