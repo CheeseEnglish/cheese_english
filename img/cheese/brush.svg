@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="240 150 760 884" role="img" aria-label="치즈 양치하기"><style>
+.co{stroke:#3A2A20;stroke-width:18;stroke-linejoin:round;stroke-linecap:round}
+.cl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<ellipse cx="600" cy="1005" rx="250" ry="22" fill="#3A2A20" opacity="0.08"></ellipse>
+<path class="co" fill="#FFC94D" d="M740 940 C800 942 860 935 885 890 C905 850 900 790 870 762 C845 740 800 742 788 768 C778 790 795 812 818 806 C828 803 830 812 828 830 C826 868 812 880 768 884 Z"></path>
+<path class="cl" stroke="#E8952A" d="M840 800 L874 787 M842 842 L882 846 M826 875 L850 894" style="stroke-width:18"></path>
+<ellipse class="co" cx="600" cy="845" rx="172" ry="150" fill="#FFC94D"></ellipse>
+<ellipse cx="600" cy="885" rx="92" ry="80" fill="#FFF4D6"></ellipse>
+<path class="co" fill="#FBB43A" d="M428 420 L458 268 L560 372 Z"></path>
+<path class="co" fill="#FBB43A" d="M772 420 L742 268 L640 372 Z"></path>
+<ellipse class="co" cx="600" cy="556" rx="238" ry="208" fill="#FFC94D"></ellipse>
+<path class="cl" stroke="#E8952A" d="M544 370 L557 418 M600 360 L600 412 M656 370 L643 418" style="stroke-width:14"></path>
+<path class="cl" stroke="#3A2A20" d="M483 552 Q518 515 553 552 M647 552 Q682 515 717 552" style="stroke-width:15"></path>
+<ellipse cx="470" cy="618" rx="38" ry="23" fill="#F5A3C0"></ellipse>
+<ellipse cx="730" cy="618" rx="38" ry="23" fill="#F5A3C0"></ellipse>
+<path fill="#EF8FB0" d="M578 600 L622 600 L600 622 Z"></path>
+<path class="cl" stroke="#3A2A20" d="M318 577 H398 M332 640 L404 617 M882 577 H802 M868 640 L796 617" style="stroke-width:12"></path>
+<ellipse class="co" cx="600" cy="664" rx="22" ry="26" fill="#C2455E" style="stroke-width:12"></ellipse>
+<rect class="co" x="470" y="930" width="250" height="26" rx="13" fill="#9CC9F0" style="stroke-width:10"></rect>
+<rect class="co" x="712" y="912" width="52" height="40" rx="8" fill="#FFFFFF" style="stroke-width:10"></rect>
+<ellipse class="co" cx="496" cy="948" rx="52" ry="38" fill="#FFF1DC"></ellipse>
+<ellipse class="co" cx="704" cy="948" rx="52" ry="38" fill="#FFF1DC"></ellipse>
+<circle class="co" cx="520" cy="600" r="18" fill="#FFFFFF" style="stroke-width:7"></circle>
+<circle class="co" cx="692" cy="690" r="14" fill="#FFFFFF" style="stroke-width:7"></circle>
+<circle class="co" cx="512" cy="700" r="15" fill="#FFFFFF" style="stroke-width:7"></circle>
+<circle class="co" cx="660" cy="720" r="10" fill="#FFFFFF" style="stroke-width:6"></circle>
+</svg>

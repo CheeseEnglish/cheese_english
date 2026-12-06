@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="240 150 760 884" role="img" aria-label="치즈 사랑해"><style>
+.co{stroke:#3A2A20;stroke-width:18;stroke-linejoin:round;stroke-linecap:round}
+.cl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<ellipse cx="600" cy="1005" rx="250" ry="22" fill="#3A2A20" opacity="0.08"></ellipse>
+<path class="co" fill="#FFC94D" d="M740 940 C800 942 860 935 885 890 C905 850 900 790 870 762 C845 740 800 742 788 768 C778 790 795 812 818 806 C828 803 830 812 828 830 C826 868 812 880 768 884 Z"></path>
+<path class="cl" stroke="#E8952A" d="M840 800 L874 787 M842 842 L882 846 M826 875 L850 894" style="stroke-width:18"></path>
+<ellipse class="co" cx="600" cy="845" rx="172" ry="150" fill="#FFC94D"></ellipse>
+<ellipse cx="600" cy="885" rx="92" ry="80" fill="#FFF4D6"></ellipse>
+<path class="co" fill="#FBB43A" d="M428 420 L458 268 L560 372 Z"></path>
+<path class="co" fill="#FBB43A" d="M772 420 L742 268 L640 372 Z"></path>
+<ellipse class="co" cx="600" cy="556" rx="238" ry="208" fill="#FFC94D"></ellipse>
+<path class="cl" stroke="#E8952A" d="M544 370 L557 418 M600 360 L600 412 M656 370 L643 418" style="stroke-width:14"></path>
+<path class="co" fill="#F0566E" d="M518 580 L482 545 C469 532 478 510 496 510 C507 510 514 517 518 525 C522 517 529 510 540 510 C558 510 567 532 554 545 Z"></path>
+<path class="co" fill="#F0566E" d="M682 580 L646 545 C633 532 642 510 660 510 C671 510 678 517 682 525 C686 517 693 510 704 510 C722 510 731 532 718 545 Z"></path>
+<ellipse cx="470" cy="618" rx="38" ry="23" fill="#F5A3C0"></ellipse>
+<ellipse cx="730" cy="618" rx="38" ry="23" fill="#F5A3C0"></ellipse>
+<path fill="#EF8FB0" d="M578 600 L622 600 L600 622 Z"></path>
+<path class="cl" stroke="#3A2A20" d="M318 577 H398 M332 640 L404 617 M882 577 H802 M868 640 L796 617" style="stroke-width:12"></path>
+<path class="cl" stroke="#3A2A20" d="M543 640 Q570 664 600 627 Q630 664 657 640" style="stroke-width:12"></path>
+<path class="co" fill="#F27D96" d="M600 1024 L518 944 C490 915 510 864 549 864 C574 864 592 881 600 898 C608 881 626 864 651 864 C690 864 710 915 682 944 Z"></path>
+<ellipse class="co" cx="496" cy="948" rx="52" ry="38" fill="#FFF1DC"></ellipse>
+<ellipse class="co" cx="704" cy="948" rx="52" ry="38" fill="#FFF1DC"></ellipse>
+<path class="co" fill="#F7A8B8" d="M900 338 L862 300 C848 286 858 262 876 262 C888 262 896 270 900 278 C904 270 912 262 924 262 C942 262 952 286 938 300 Z"></path>
+<path class="co" fill="#F7A8B8" d="M960 226 L934 200 C924 191 931 174 944 174 C952 174 957 180 960 185 C963 180 968 174 976 174 C989 174 996 191 986 200 Z"></path>
+</svg>

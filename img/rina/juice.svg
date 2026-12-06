@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 30 440 512" role="img" aria-label="리나 주스 마시기"><style>
+.o{stroke:#2B2422;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.o2{stroke:#2B2422;stroke-width:2.5;stroke-linejoin:round}
+.l{stroke:#2B2422;stroke-width:5;stroke-linecap:round;fill:none}
+.lt{stroke-width:4;stroke-linecap:round;fill:none}
+.armO{stroke:#2B2422;stroke-width:30;stroke-linecap:round;fill:none}
+.arm{stroke:#F6B8C8;stroke-width:20;stroke-linecap:round;fill:none}
+</style>
+<ellipse cx="230" cy="531" rx="130" ry="10" fill="#2B2422" opacity="0.07"></ellipse>
+<rect class="o" x="198" y="452" width="22" height="58" rx="8" fill="#FBE3D3"></rect>
+<rect class="o" x="240" y="452" width="22" height="58" rx="8" fill="#FBE3D3"></rect>
+<rect class="o2" x="198" y="484" width="22" height="26" rx="6" fill="#FFFFFF"></rect>
+<rect class="o2" x="240" y="484" width="22" height="26" rx="6" fill="#FFFFFF"></rect>
+<path class="o" fill="#1F1A18" d="M190 530 C189 519 197 512 209 512 C220 512 225 519 224 530 Z"></path>
+<path class="o" fill="#1F1A18" d="M236 530 C235 519 240 512 251 512 C263 512 271 519 270 530 Z"></path>
+<path class="lt" stroke="#1F1A18" d="M200 507 L219 507 M241 507 L260 507"></path>
+<ellipse cx="200" cy="520" rx="4" ry="2.5" fill="#FFFFFF" opacity="0.55"></ellipse>
+<ellipse cx="260" cy="520" rx="4" ry="2.5" fill="#FFFFFF" opacity="0.55"></ellipse>
+<path class="o" fill="#DCDDE3" d="M176 404 L284 404 L306 464 L154 464 Z"></path>
+<path class="lt" stroke="#2B2422" d="M202 408 L192 462 M230 408 L230 462 M258 408 L268 462"></path>
+<path class="lt" stroke="#F6B8C8" d="M162 450 L298 450"></path>
+<path class="o" fill="#F6B8C8" d="M188 322 L272 322 L290 412 L170 412 Z"></path>
+<path class="o" fill="#FFF8EE" d="M208 322 C212 342 248 342 252 322 Z"></path>
+<path class="lt" stroke="#2B2422" d="M230 342 L230 404"></path>
+<circle class="o" cx="240" cy="360" r="4.5" fill="#FDE3EA"></circle>
+<circle class="o" cx="240" cy="386" r="4.5" fill="#FDE3EA"></circle>
+<rect class="o" x="170" y="400" width="120" height="14" rx="5" fill="#EBA0B4"></rect>
+<path class="armO" d="M192 336 C176 356 184 372 204 374"></path>
+<path class="arm" d="M192 336 C176 356 184 372 204 374"></path>
+<path class="armO" d="M268 336 C284 356 276 372 256 374"></path>
+<path class="arm" d="M268 336 C284 356 276 372 256 374"></path>
+<path class="lt" stroke="#F27D96" d="M236 350 L234 288" style="stroke-width:6"></path>
+<rect class="o" x="208" y="346" width="44" height="54" rx="7" fill="#FFC27A"></rect>
+<rect x="212" y="350" width="36" height="10" rx="3" fill="#FFE2B8"></rect>
+<circle class="o" cx="206" cy="374" r="13" fill="#FBE3D3"></circle>
+<circle class="o" cx="254" cy="374" r="13" fill="#FBE3D3"></circle>
+<circle class="o" cx="230" cy="192" r="138" fill="#2B2422"></circle>
+<path class="o" fill="#2B2422" d="M102 252 C70 260 50 300 58 352 C64 376 86 382 88 356 C90 324 100 296 118 276 Z"></path>
+<path class="lt" stroke="#5A4C47" d="M84 286 C72 310 70 334 74 352"></path>
+<path class="o" fill="#2B2422" d="M358 252 C390 260 410 300 402 352 C396 376 374 382 372 356 C370 324 360 296 342 276 Z"></path>
+<path class="lt" stroke="#5A4C47" d="M376 286 C388 310 390 334 386 352"></path>
+<circle class="o" cx="108" cy="236" r="18" fill="#FBE3D3"></circle>
+<circle class="o" cx="352" cy="236" r="18" fill="#FBE3D3"></circle>
+<ellipse class="o" cx="230" cy="226" rx="120" ry="106" fill="#FBE3D3"></ellipse>
+<path class="o" fill="#2B2422" d="M230 86 C158 84 102 128 104 214 C116 166 150 124 226 112 Z"></path>
+<path class="o" fill="#2B2422" d="M230 86 C302 84 358 128 356 214 C344 166 310 124 234 112 Z"></path>
+<path class="l" d="M172 238 Q186 220 200 238"></path>
+<path class="l" d="M260 238 Q274 220 288 238"></path>
+<circle cx="158" cy="266" r="18" fill="#F7A8A8" opacity="0.8"></circle>
+<circle cx="302" cy="266" r="18" fill="#F7A8A8" opacity="0.8"></circle>
+<ellipse class="o" cx="232" cy="282" rx="7" ry="6" fill="#C2455E"></ellipse>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="240 150 760 884" role="img" aria-label="치즈 하이파이브"><style>
+.co{stroke:#3A2A20;stroke-width:18;stroke-linejoin:round;stroke-linecap:round}
+.cl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<ellipse cx="600" cy="1005" rx="250" ry="22" fill="#3A2A20" opacity="0.08"></ellipse>
+<path class="co" fill="#FFC94D" d="M740 940 C800 942 860 935 885 890 C905 850 900 790 870 762 C845 740 800 742 788 768 C778 790 795 812 818 806 C828 803 830 812 828 830 C826 868 812 880 768 884 Z"></path>
+<path class="cl" stroke="#E8952A" d="M840 800 L874 787 M842 842 L882 846 M826 875 L850 894" style="stroke-width:18"></path>
+<ellipse class="co" cx="600" cy="845" rx="172" ry="150" fill="#FFC94D"></ellipse>
+<ellipse cx="600" cy="885" rx="92" ry="80" fill="#FFF4D6"></ellipse>
+<ellipse class="co" cx="540" cy="975" rx="62" ry="40" fill="#FFF1DC"></ellipse>
+<path class="cl" stroke="#3A2A20" d="M526 1002 v-16 M554 1002 v-16" style="stroke-width:11"></path>
+<path class="co" fill="#FBB43A" d="M428 420 L458 268 L560 372 Z"></path>
+<path class="co" fill="#FBB43A" d="M772 420 L742 268 L640 372 Z"></path>
+<ellipse class="co" cx="600" cy="556" rx="238" ry="208" fill="#FFC94D"></ellipse>
+<path class="cl" stroke="#E8952A" d="M544 370 L557 418 M600 360 L600 412 M656 370 L643 418" style="stroke-width:14"></path>
+<circle cx="518" cy="543" r="30" fill="#3A2A20"></circle>
+<circle cx="528" cy="533" r="9" fill="#FFFFFF"></circle>
+<path class="cl" stroke="#3A2A20" d="M647 552 Q682 515 717 552" style="stroke-width:15"></path>
+<ellipse cx="470" cy="618" rx="38" ry="23" fill="#F5A3C0"></ellipse>
+<ellipse cx="730" cy="618" rx="38" ry="23" fill="#F5A3C0"></ellipse>
+<path fill="#EF8FB0" d="M578 600 L622 600 L600 622 Z"></path>
+<path class="cl" stroke="#3A2A20" d="M318 577 H398 M332 640 L404 617 M882 577 H802 M868 640 L796 617" style="stroke-width:12"></path>
+<path class="co" fill="#C2455E" d="M548 636 Q600 712 652 636 Q600 652 548 636 Z" style="stroke-width:12"></path>
+<ellipse class="co" cx="772" cy="730" rx="50" ry="42" fill="#FFF1DC" transform="rotate(10 772 730)"></ellipse>
+<ellipse cx="771" cy="736" rx="17" ry="13" fill="#F5A3C0" transform="rotate(10 771 736)"></ellipse>
+<circle cx="758" cy="705" r="7.5" fill="#F5A3C0"></circle>
+<circle cx="776" cy="708" r="7.5" fill="#F5A3C0"></circle>
+<circle cx="794" cy="711" r="7.5" fill="#F5A3C0"></circle>
+<path class="co" fill="#FFD84D" style="stroke-width:9" d="M900 590 Q907.5 612.5 930 620 Q907.5 627.5 900 650 Q892.5 627.5 870 620 Q892.5 612.5 900 590 Z"></path>
+<path class="co" fill="#F9B8C9" style="stroke-width:9" d="M880 480 Q885.0 495.0 900 500 Q885.0 505.0 880 520 Q875.0 505.0 860 500 Q875.0 495.0 880 480 Z"></path>
+</svg>

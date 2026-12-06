@@ -147,6 +147,42 @@ body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-b)}
 .placeholder .pl-emoji{font-size:64px;margin-bottom:16px}
 .placeholder h2{font:700 28px var(--font-d);margin-bottom:12px}
 .placeholder p{font-size:16px;color:var(--muted);line-height:1.7}
+/* ── 굿즈: 캐릭터 소개 ── */
+.goods{max-width:720px;margin:0 auto;padding:32px 16px 60px}
+.goods-hero{text-align:center;padding:32px 0 24px}
+.goods-hero img{width:220px;height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.08))}
+.goods-hero h2{font:700 32px var(--font-d);margin:20px 0 6px;color:var(--fg)}
+.goods-hero .goods-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:400px;margin:0 auto}
+.goods-profiles{display:flex;gap:16px;margin:0 auto 32px;max-width:520px}
+.goods-profile{flex:1;background:#fff;border-radius:20px;padding:18px 14px;text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.goods-profile h3{font:700 18px var(--font-d);margin:0 0 6px}
+.goods-profile h3.gp-rina{color:#E76F8B}
+.goods-profile h3.gp-cheese{color:#E8952A}
+.goods-profile p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.goods-kemi{background:#FFF0F3;border-radius:16px;padding:16px 20px;margin:0 auto 36px;
+  max-width:520px;text-align:center;font-size:14px;color:#8A4A5E;line-height:1.7}
+.goods-section{margin-bottom:36px}
+.goods-section h3{font:700 24px var(--font-d);margin:0 0 16px;padding-left:4px}
+.goods-section h3.gs-rina{color:#E76F8B}
+.goods-section h3.gs-cheese{color:#E8952A}
+.goods-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gs-card{background:#fff;border-radius:16px;padding:12px 8px 10px;text-align:center;
+  box-shadow:0 1px 4px rgba(0,0,0,.05);transition:transform .15s}
+.gs-card:hover{transform:translateY(-3px)}
+.gs-card img{width:100%;height:auto;aspect-ratio:260/302;object-fit:contain}
+.gs-label{margin-top:6px}
+.gs-eng{display:block;font:700 13px var(--font-d);color:#B03A5E}
+.gs-eng-cheese{color:#D4851E}
+.gs-kor{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+@media(max-width:480px){
+  .goods-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .gs-card{padding:8px 4px 8px;border-radius:12px}
+  .gs-eng{font-size:11px}
+  .gs-kor{font-size:11px}
+  .goods-profiles{flex-direction:column;gap:12px}
+  .goods-hero img{width:180px}
+}
 
 /* ── 나의정보 ── */
 .myinfo{max-width:600px;margin:0 auto;padding:40px 24px}
@@ -768,11 +804,88 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
 
 <!-- ══ 굿즈 ══ -->
 <section class="page" id="page-coming">
-  <div class="placeholder">
-    <div class="pl-emoji">🚧</div>
-    <h2>굿즈</h2>
-    <p>새로운 콘텐츠를 열심히 준비하고 있어요!<br>조금만 기다려 주세요 😊</p>
+<div class="goods">
+
+<!-- 히어로: 메인 캐릭터 -->
+<div class="goods-hero">
+  <img src="img/main-characters.svg" alt="리나와 치즈">
+  <h2>리나 &amp; 치즈</h2>
+  <p class="goods-sub">치즈잉글리시의 주인공을 소개합니다!</p>
+</div>
+
+<!-- 프로필 카드 -->
+<div class="goods-profiles">
+  <div class="goods-profile">
+    <h3 class="gp-rina">리나 Rina</h3>
+    <p>10살 초등학생<br>말괄량이 · 호기심 대장<br>장난꾸러기 · 똘똘이</p>
   </div>
+  <div class="goods-profile">
+    <h3 class="gp-cheese">치즈 Cheese</h3>
+    <p>수컷 고양이 · 1살<br>온순함 · 애교쟁이<br>리나 바라기</p>
+  </div>
+</div>
+
+<!-- 단짝 케미 -->
+<div class="goods-kemi">
+  리나가 궁금한 걸 찾아 뛰어다니고 장난을 치면,<br>
+  치즈는 꼬리를 살랑이며 졸졸 따라다녀요.
+</div>
+
+<!-- 리나 포즈 & 표정 -->
+<div class="goods-section">
+  <h3 class="gs-rina">리나 포즈 &amp; 표정</h3>
+  <div class="goods-grid">
+    <div class="gs-card"><img src="img/rina/hello.svg" alt="Hello!" loading="lazy"><div class="gs-label"><span class="gs-eng">Hello!</span><span class="gs-kor">인사하기</span></div></div>
+    <div class="gs-card"><img src="img/rina/hi.svg" alt="Hi!" loading="lazy"><div class="gs-label"><span class="gs-eng">Hi!</span><span class="gs-kor">손 흔들기</span></div></div>
+    <div class="gs-card"><img src="img/rina/morning.svg" alt="Good morning!" loading="lazy"><div class="gs-label"><span class="gs-eng">Good morning!</span><span class="gs-kor">기지개 켜기</span></div></div>
+    <div class="gs-card"><img src="img/rina/brush.svg" alt="Brush, brush" loading="lazy"><div class="gs-label"><span class="gs-eng">Brush, brush</span><span class="gs-kor">양치하기</span></div></div>
+    <div class="gs-card"><img src="img/rina/yummy.svg" alt="Yummy!" loading="lazy"><div class="gs-label"><span class="gs-eng">Yummy!</span><span class="gs-kor">밥 먹기</span></div></div>
+    <div class="gs-card"><img src="img/rina/juice.svg" alt="Juice time" loading="lazy"><div class="gs-label"><span class="gs-eng">Juice time</span><span class="gs-kor">주스 마시기</span></div></div>
+    <div class="gs-card"><img src="img/rina/school.svg" alt="Let's go!" loading="lazy"><div class="gs-label"><span class="gs-eng">Let's go!</span><span class="gs-kor">학교 가기</span></div></div>
+    <div class="gs-card"><img src="img/rina/study.svg" alt="Study time" loading="lazy"><div class="gs-label"><span class="gs-eng">Study time</span><span class="gs-kor">공부하기</span></div></div>
+    <div class="gs-card"><img src="img/rina/reading.svg" alt="Reading" loading="lazy"><div class="gs-label"><span class="gs-eng">Reading</span><span class="gs-kor">책 읽기</span></div></div>
+    <div class="gs-card"><img src="img/rina/painting.svg" alt="Painting" loading="lazy"><div class="gs-label"><span class="gs-eng">Painting</span><span class="gs-kor">그림 그리기</span></div></div>
+    <div class="gs-card"><img src="img/rina/singing.svg" alt="La la la" loading="lazy"><div class="gs-label"><span class="gs-eng">La la la</span><span class="gs-kor">노래하기</span></div></div>
+    <div class="gs-card"><img src="img/rina/dance.svg" alt="Dance!" loading="lazy"><div class="gs-label"><span class="gs-eng">Dance!</span><span class="gs-kor">춤추기</span></div></div>
+    <div class="gs-card"><img src="img/rina/catch.svg" alt="Catch!" loading="lazy"><div class="gs-label"><span class="gs-eng">Catch!</span><span class="gs-kor">공놀이</span></div></div>
+    <div class="gs-card"><img src="img/rina/watering.svg" alt="Watering" loading="lazy"><div class="gs-label"><span class="gs-eng">Watering</span><span class="gs-kor">물 주기</span></div></div>
+    <div class="gs-card"><img src="img/rina/rainy.svg" alt="Rainy day" loading="lazy"><div class="gs-label"><span class="gs-eng">Rainy day</span><span class="gs-kor">우산 쓰기</span></div></div>
+    <div class="gs-card"><img src="img/rina/goodjob.svg" alt="Good job!" loading="lazy"><div class="gs-label"><span class="gs-eng">Good job!</span><span class="gs-kor">엄지 척</span></div></div>
+    <div class="gs-card"><img src="img/rina/clap.svg" alt="Clap clap" loading="lazy"><div class="gs-label"><span class="gs-eng">Clap clap</span><span class="gs-kor">박수</span></div></div>
+    <div class="gs-card"><img src="img/rina/yay.svg" alt="Yay!" loading="lazy"><div class="gs-label"><span class="gs-eng">Yay!</span><span class="gs-kor">신나</span></div></div>
+    <div class="gs-card"><img src="img/rina/aha.svg" alt="Aha!" loading="lazy"><div class="gs-label"><span class="gs-eng">Aha!</span><span class="gs-kor">생각났다</span></div></div>
+    <div class="gs-card"><img src="img/rina/love.svg" alt="Love you" loading="lazy"><div class="gs-label"><span class="gs-eng">Love you</span><span class="gs-kor">사랑해</span></div></div>
+  </div>
+</div>
+
+<!-- 치즈 포즈 & 표정 -->
+<div class="goods-section">
+  <h3 class="gs-cheese">치즈 포즈 &amp; 표정</h3>
+  <div class="goods-grid">
+    <div class="gs-card"><img src="img/cheese/hello.svg" alt="Hello!" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Hello!</span><span class="gs-kor">인사하기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/hi.svg" alt="Hi!" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Hi!</span><span class="gs-kor">손 흔들기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/morning.svg" alt="Good morning!" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Good morning!</span><span class="gs-kor">기지개 켜기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/brush.svg" alt="Brush, brush" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Brush, brush</span><span class="gs-kor">양치하기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/yummy.svg" alt="Yummy!" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Yummy!</span><span class="gs-kor">냠냠</span></div></div>
+    <div class="gs-card"><img src="img/cheese/milk.svg" alt="Milk time" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Milk time</span><span class="gs-kor">우유 마시기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/walk.svg" alt="Let's go!" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Let's go!</span><span class="gs-kor">산책 가기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/reading.svg" alt="Reading" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Reading</span><span class="gs-kor">책 읽기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/painting.svg" alt="Painting" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Painting</span><span class="gs-kor">그림 그리기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/singing.svg" alt="La la la" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">La la la</span><span class="gs-kor">노래하기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/dance.svg" alt="Dance!" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Dance!</span><span class="gs-kor">춤추기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/ball.svg" alt="Ball play" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Ball play</span><span class="gs-kor">공놀이</span></div></div>
+    <div class="gs-card"><img src="img/cheese/butterfly.svg" alt="Butterfly" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Butterfly</span><span class="gs-kor">나비 친구</span></div></div>
+    <div class="gs-card"><img src="img/cheese/rainy.svg" alt="Rainy day" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Rainy day</span><span class="gs-kor">우산 쓰기</span></div></div>
+    <div class="gs-card"><img src="img/cheese/highfive.svg" alt="High five!" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">High five!</span><span class="gs-kor">하이파이브</span></div></div>
+    <div class="gs-card"><img src="img/cheese/clap.svg" alt="Clap clap" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Clap clap</span><span class="gs-kor">박수</span></div></div>
+    <div class="gs-card"><img src="img/cheese/yay.svg" alt="Yay!" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Yay!</span><span class="gs-kor">신나</span></div></div>
+    <div class="gs-card"><img src="img/cheese/aha.svg" alt="Aha!" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Aha!</span><span class="gs-kor">생각났다</span></div></div>
+    <div class="gs-card"><img src="img/cheese/love.svg" alt="Love you" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Love you</span><span class="gs-kor">사랑해</span></div></div>
+    <div class="gs-card"><img src="img/cheese/nap.svg" alt="Nap time" loading="lazy"><div class="gs-label"><span class="gs-eng gs-eng-cheese">Nap time</span><span class="gs-kor">낮잠</span></div></div>
+  </div>
+</div>
+
+</div>
 </section>
 
 <!-- 로그인/회원가입: login.html로 이동 -->
