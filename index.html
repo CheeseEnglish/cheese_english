@@ -241,6 +241,15 @@ tr.story:hover td{background:color-mix(in srgb, var(--accent) 20%, var(--story-b
 tr[hidden]{display:none}
 #none{padding:24px;text-align:center;color:var(--muted)}
 @media(max-width:520px){td,th{padding:8px 6px}.t b{font-size:15px}}
+
+/* ── 원서읽기 (Reading) ── */
+.reading-wrap{max-width:794px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:18px}
+.reading-wrap .bar{position:sticky;top:56px;z-index:6;background:var(--bg);padding-block:8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.reading-wrap input[type=search]{flex:1 1 240px;min-width:0;font:inherit;padding:10px 14px;border:3px solid var(--fg);border-radius:14px;background:var(--panel);color:var(--fg)}
+.reading-tabs{display:flex;gap:8px}
+.rtab{padding:10px 28px;border:3px solid var(--fg);border-radius:14px;background:var(--panel);color:var(--fg);font:600 15px var(--font-d);cursor:pointer;transition:all .15s}
+.rtab.active{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.rtab:hover:not(.active){background:color-mix(in srgb, var(--accent) 15%, var(--panel))}
 input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 
 /* ── 앱 설치 배너 ── */
@@ -795,10 +804,162 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
 
 <!-- ══ Reading ══ -->
 <section class="page" id="page-reading">
-  <div class="placeholder">
-    <div class="pl-emoji">📚</div>
-    <h2>원서읽기</h2>
-    <p>재미있는 영어 읽기 자료가 곧 추가됩니다!<br>치즈와 리나의 이야기를 읽으며 영어 실력을 키워보세요.</p>
+  <div class="reading-wrap">
+<div class="bar"><input id="rq" type="search" placeholder="제목으로 찾기 (예: Fox, Wolf)" aria-label="검색"></div>
+<div class="reading-tabs"><button class="rtab active" data-tab="basic">Basic</button><button class="rtab" data-tab="intermediate">Intermediate</button></div>
+<div class="rtab-content" id="rtab-basic">
+<div class="wrap"><table><thead><tr><th>No</th><th>Title</th></tr></thead><tbody id="rtb">
+<tr data-q="the wolf and the kid"><td class="d">1</td><td class="t"><b>The Wolf and the Kid</b></td></tr>
+<tr data-q="the tortoise and the ducks"><td class="d">2</td><td class="t"><b>The Tortoise and the Ducks</b></td></tr>
+<tr data-q="the young crab and his mother"><td class="d">3</td><td class="t"><b>The Young Crab and His Mother</b></td></tr>
+<tr data-q="the frogs and the ox"><td class="d">4</td><td class="t"><b>The Frogs and the Ox</b></td></tr>
+<tr data-q="the dog, the cock, and the fox"><td class="d">5</td><td class="t"><b>The Dog, the Cock, and the Fox</b></td></tr>
+<tr data-q="belling the cat"><td class="d">6</td><td class="t"><b>Belling the Cat</b></td></tr>
+<tr data-q="the eagle and the jackdaw"><td class="d">7</td><td class="t"><b>The Eagle and the Jackdaw</b></td></tr>
+<tr data-q="the boy and the filberts"><td class="d">8</td><td class="t"><b>The Boy and the Filberts</b></td></tr>
+<tr data-q="hercules and the wagoner"><td class="d">9</td><td class="t"><b>Hercules and the Wagoner</b></td></tr>
+<tr data-q="the kid and the wolf"><td class="d">10</td><td class="t"><b>The Kid and the Wolf</b></td></tr>
+<tr data-q="the town mouse and the country mouse"><td class="d">11</td><td class="t"><b>The Town Mouse and the Country Mouse</b></td></tr>
+<tr data-q="the fox and the grapes"><td class="d">12</td><td class="t"><b>The Fox and the Grapes</b></td></tr>
+<tr data-q="the bundle of sticks"><td class="d">13</td><td class="t"><b>The Bundle of Sticks</b></td></tr>
+<tr data-q="the wolf and the crane"><td class="d">14</td><td class="t"><b>The Wolf and the Crane</b></td></tr>
+<tr data-q="the ass and his driver"><td class="d">15</td><td class="t"><b>The Ass and His Driver</b></td></tr>
+<tr data-q="the oxen and the wheels"><td class="d">16</td><td class="t"><b>The Oxen and the Wheels</b></td></tr>
+<tr data-q="the lion and the mouse"><td class="d">17</td><td class="t"><b>The Lion and the Mouse</b></td></tr>
+<tr data-q="the shepherd boy and the wolf"><td class="d">18</td><td class="t"><b>The Shepherd Boy and the Wolf</b></td></tr>
+<tr data-q="the gnat and the bull"><td class="d">19</td><td class="t"><b>The Gnat and the Bull</b></td></tr>
+<tr data-q="the plane tree"><td class="d">20</td><td class="t"><b>The Plane Tree</b></td></tr>
+<tr data-q="the farmer and the stork"><td class="d">21</td><td class="t"><b>The Farmer and the Stork</b></td></tr>
+<tr data-q="the sheep and the pig"><td class="d">22</td><td class="t"><b>The Sheep and the Pig</b></td></tr>
+<tr data-q="the travelers and the purse"><td class="d">23</td><td class="t"><b>The Travelers and the Purse</b></td></tr>
+<tr data-q="the lion and the ass"><td class="d">24</td><td class="t"><b>The Lion and the Ass</b></td></tr>
+<tr data-q="the frogs who wished for a king"><td class="d">25</td><td class="t"><b>The Frogs Who Wished for a King</b></td></tr>
+<tr data-q="the owl and the grasshopper"><td class="d">26</td><td class="t"><b>The Owl and the Grasshopper</b></td></tr>
+<tr data-q="the wolf and his shadow"><td class="d">27</td><td class="t"><b>The Wolf and His Shadow</b></td></tr>
+<tr data-q="the oak and the reeds"><td class="d">28</td><td class="t"><b>The Oak and the Reeds</b></td></tr>
+<tr data-q="the rat and the elephant"><td class="d">29</td><td class="t"><b>The Rat and the Elephant</b></td></tr>
+<tr data-q="the boys and the frogs"><td class="d">30</td><td class="t"><b>The Boys and the Frogs</b></td></tr>
+<tr data-q="the crow and the pitcher"><td class="d">31</td><td class="t"><b>The Crow and the Pitcher</b></td></tr>
+<tr data-q="the ants and the grasshopper"><td class="d">32</td><td class="t"><b>The Ants and the Grasshopper</b></td></tr>
+<tr data-q="the ass carrying the image"><td class="d">33</td><td class="t"><b>The Ass Carrying the Image</b></td></tr>
+<tr data-q="a raven and a swan"><td class="d">34</td><td class="t"><b>A Raven and a Swan</b></td></tr>
+<tr data-q="the two goats"><td class="d">35</td><td class="t"><b>The Two Goats</b></td></tr>
+<tr data-q="the ass and the load of salt"><td class="d">36</td><td class="t"><b>The Ass and the Load of Salt</b></td></tr>
+<tr data-q="the lion and the gnat"><td class="d">37</td><td class="t"><b>The Lion and the Gnat</b></td></tr>
+<tr data-q="the leap at rhodes"><td class="d">38</td><td class="t"><b>The Leap at Rhodes</b></td></tr>
+<tr data-q="the cock and the jewel"><td class="d">39</td><td class="t"><b>The Cock and the Jewel</b></td></tr>
+<tr data-q="the monkey and the camel"><td class="d">40</td><td class="t"><b>The Monkey and the Camel</b></td></tr>
+<tr data-q="the wild boar and the fox"><td class="d">41</td><td class="t"><b>The Wild Boar and the Fox</b></td></tr>
+<tr data-q="the ass, the fox, and the lion"><td class="d">42</td><td class="t"><b>The Ass, the Fox, and the Lion</b></td></tr>
+<tr data-q="the birds, the beasts, and the bat"><td class="d">43</td><td class="t"><b>The Birds, the Beasts, and the Bat</b></td></tr>
+<tr data-q="the lion, the bear, and the fox"><td class="d">44</td><td class="t"><b>The Lion, the Bear, and the Fox</b></td></tr>
+<tr data-q="the wolf and the lamb"><td class="d">45</td><td class="t"><b>The Wolf and the Lamb</b></td></tr>
+<tr data-q="the wolf and the sheep"><td class="d">46</td><td class="t"><b>The Wolf and the Sheep</b></td></tr>
+<tr data-q="the hares and the frogs"><td class="d">47</td><td class="t"><b>The Hares and the Frogs</b></td></tr>
+<tr data-q="the fox and the stork"><td class="d">48</td><td class="t"><b>The Fox and the Stork</b></td></tr>
+<tr data-q="the travelers and the sea"><td class="d">49</td><td class="t"><b>The Travelers and the Sea</b></td></tr>
+<tr data-q="the wolf and the lion"><td class="d">50</td><td class="t"><b>The Wolf and the Lion</b></td></tr>
+<tr data-q="the stag and his reflection"><td class="d">51</td><td class="t"><b>The Stag and His Reflection</b></td></tr>
+<tr data-q="the peacock"><td class="d">52</td><td class="t"><b>The Peacock</b></td></tr>
+<tr data-q="the mice and the weasels"><td class="d">53</td><td class="t"><b>The Mice and the Weasels</b></td></tr>
+<tr data-q="the wolf and the lean dog"><td class="d">54</td><td class="t"><b>The Wolf and the Lean Dog</b></td></tr>
+<tr data-q="the fox and the lion"><td class="d">55</td><td class="t"><b>The Fox and the Lion</b></td></tr>
+<tr data-q="the lion and the ass"><td class="d">56</td><td class="t"><b>The Lion and the Ass</b></td></tr>
+<tr data-q="the dog and his master's dinner"><td class="d">57</td><td class="t"><b>The Dog and His Master's Dinner</b></td></tr>
+<tr data-q="the vain jackdaw and his borrowed feathers"><td class="d">58</td><td class="t"><b>The Vain Jackdaw and his Borrowed Feathers</b></td></tr>
+<tr data-q="the monkey and the dolphin"><td class="d">59</td><td class="t"><b>The Monkey and the Dolphin</b></td></tr>
+<tr data-q="the wolf and the ass"><td class="d">60</td><td class="t"><b>The Wolf and the Ass</b></td></tr>
+<tr data-q="the monkey and the cat"><td class="d">61</td><td class="t"><b>The Monkey and the Cat</b></td></tr>
+<tr data-q="the dogs and the fox"><td class="d">62</td><td class="t"><b>The Dogs and the Fox</b></td></tr>
+<tr data-q="the dogs and the hides"><td class="d">63</td><td class="t"><b>The Dogs and the Hides</b></td></tr>
+<tr data-q="the rabbit, the weasel, and the cat"><td class="d">64</td><td class="t"><b>The Rabbit, the Weasel, and the Cat</b></td></tr>
+<tr data-q="the bear and the bees"><td class="d">65</td><td class="t"><b>The Bear and the Bees</b></td></tr>
+<tr data-q="the fox and the leopard"><td class="d">66</td><td class="t"><b>The Fox and the Leopard</b></td></tr>
+<tr data-q="the heron"><td class="d">67</td><td class="t"><b>The Heron</b></td></tr>
+<tr data-q="the cock and the fox"><td class="d">68</td><td class="t"><b>The Cock and the Fox</b></td></tr>
+<tr data-q="the dog in the manger"><td class="d">69</td><td class="t"><b>The Dog in the Manger</b></td></tr>
+<tr data-q="the wolf and the goat"><td class="d">70</td><td class="t"><b>The Wolf and the Goat</b></td></tr>
+<tr data-q="the ass and the grasshoppers"><td class="d">71</td><td class="t"><b>The Ass and the Grasshoppers</b></td></tr>
+<tr data-q="the mule"><td class="d">72</td><td class="t"><b>The Mule</b></td></tr>
+<tr data-q="the fox and the goat"><td class="d">73</td><td class="t"><b>The Fox and the Goat</b></td></tr>
+<tr data-q="the cat, the cock, and the young mouse"><td class="d">74</td><td class="t"><b>The Cat, the Cock, and the Young Mouse</b></td></tr>
+<tr data-q="the wolf and the shepherd"><td class="d">75</td><td class="t"><b>The Wolf and the Shepherd</b></td></tr>
+<tr data-q="the peacock and the crane"><td class="d">76</td><td class="t"><b>The Peacock and the Crane</b></td></tr>
+<tr data-q="the farmer and the cranes"><td class="d">77</td><td class="t"><b>The Farmer and the Cranes</b></td></tr>
+<tr data-q="the farmer and his sons"><td class="d">78</td><td class="t"><b>The Farmer and His Sons</b></td></tr>
+<tr data-q="the two pots"><td class="d">79</td><td class="t"><b>The Two Pots</b></td></tr>
+<tr data-q="the goose and the golden egg"><td class="d">80</td><td class="t"><b>The Goose and the Golden Egg</b></td></tr>
+<tr data-q="the fighting bulls and the frog"><td class="d">81</td><td class="t"><b>The Fighting Bulls and the Frog</b></td></tr>
+<tr data-q="the mouse and the weasel"><td class="d">82</td><td class="t"><b>The Mouse and the Weasel</b></td></tr>
+<tr data-q="the farmer and the snake"><td class="d">83</td><td class="t"><b>The Farmer and the Snake</b></td></tr>
+<tr data-q="the goatherd and the wild goats"><td class="d">84</td><td class="t"><b>The Goatherd and the Wild Goats</b></td></tr>
+<tr data-q="the spendthrift and the swallow"><td class="d">85</td><td class="t"><b>The Spendthrift and the Swallow</b></td></tr>
+<tr data-q="the cat and the birds"><td class="d">86</td><td class="t"><b>The Cat and the Birds</b></td></tr>
+<tr data-q="the dog and the oyster"><td class="d">87</td><td class="t"><b>The Dog and the Oyster</b></td></tr>
+<tr data-q="the astrologer"><td class="d">88</td><td class="t"><b>The Astrologer</b></td></tr>
+<tr data-q="three bullocks and a lion"><td class="d">89</td><td class="t"><b>Three Bullocks and a Lion</b></td></tr>
+<tr data-q="mercury and the woodman"><td class="d">90</td><td class="t"><b>Mercury and the Woodman</b></td></tr>
+<tr data-q="the frog and the mouse"><td class="d">91</td><td class="t"><b>The Frog and the Mouse</b></td></tr>
+<tr data-q="the fox and the crab"><td class="d">92</td><td class="t"><b>The Fox and the Crab</b></td></tr>
+<tr data-q="the serpent and the eagle"><td class="d">93</td><td class="t"><b>The Serpent and the Eagle</b></td></tr>
+<tr data-q="the wolf in sheep's clothing"><td class="d">94</td><td class="t"><b>The Wolf in Sheep's Clothing</b></td></tr>
+<tr data-q="the bull and the goat"><td class="d">95</td><td class="t"><b>The Bull and the Goat</b></td></tr>
+<tr data-q="the eagle and the beetle"><td class="d">96</td><td class="t"><b>The Eagle and the Beetle</b></td></tr>
+<tr data-q="the old lion and the fox"><td class="d">97</td><td class="t"><b>The Old Lion and the Fox</b></td></tr>
+<tr data-q="the man and the lion"><td class="d">98</td><td class="t"><b>The Man and the Lion</b></td></tr>
+<tr data-q="the ass and the lap dog"><td class="d">99</td><td class="t"><b>The Ass and the Lap Dog</b></td></tr>
+<tr data-q="the milkmaid and her pail"><td class="d">100</td><td class="t"><b>The Milkmaid and Her Pail</b></td></tr>
+<tr data-q="the wolf and the shepherd"><td class="d">101</td><td class="t"><b>The Wolf and the Shepherd</b></td></tr>
+<tr data-q="the goatherd and the goat"><td class="d">102</td><td class="t"><b>The Goatherd and the Goat</b></td></tr>
+<tr data-q="the miser"><td class="d">103</td><td class="t"><b>The Miser</b></td></tr>
+<tr data-q="the wolf and the house dog"><td class="d">104</td><td class="t"><b>The Wolf and the House Dog</b></td></tr>
+<tr data-q="the fox and the hedgehog"><td class="d">105</td><td class="t"><b>The Fox and the Hedgehog</b></td></tr>
+<tr data-q="the bat and the weasels"><td class="d">106</td><td class="t"><b>The Bat and the Weasels</b></td></tr>
+<tr data-q="the quack toad"><td class="d">107</td><td class="t"><b>The Quack Toad</b></td></tr>
+<tr data-q="the fox without a tail"><td class="d">108</td><td class="t"><b>The Fox Without a Tail</b></td></tr>
+<tr data-q="the mischievous dog"><td class="d">109</td><td class="t"><b>The Mischievous Dog</b></td></tr>
+<tr data-q="the rose and the butterfly"><td class="d">110</td><td class="t"><b>The Rose and the Butterfly</b></td></tr>
+<tr data-q="the cat and the fox"><td class="d">111</td><td class="t"><b>The Cat and the Fox</b></td></tr>
+<tr data-q="the boy and the nettles"><td class="d">112</td><td class="t"><b>The Boy and the Nettles</b></td></tr>
+<tr data-q="the old lion"><td class="d">113</td><td class="t"><b>The Old Lion</b></td></tr>
+<tr data-q="the fox and the pheasants"><td class="d">114</td><td class="t"><b>The Fox and the Pheasants</b></td></tr>
+<tr data-q="two travelers and a bear"><td class="d">115</td><td class="t"><b>Two Travelers and a Bear</b></td></tr>
+<tr data-q="the porcupine and the snakes"><td class="d">116</td><td class="t"><b>The Porcupine and the Snakes</b></td></tr>
+<tr data-q="the fox and the monkey"><td class="d">117</td><td class="t"><b>The Fox and the Monkey</b></td></tr>
+<tr data-q="the mother and the wolf"><td class="d">118</td><td class="t"><b>The Mother and the Wolf</b></td></tr>
+<tr data-q="the flies and the honey"><td class="d">119</td><td class="t"><b>The Flies and the Honey</b></td></tr>
+<tr data-q="the eagle and the kite"><td class="d">120</td><td class="t"><b>The Eagle and the Kite</b></td></tr>
+<tr data-q="the stag, the sheep, and the wolf"><td class="d">121</td><td class="t"><b>The Stag, the Sheep, and the Wolf</b></td></tr>
+<tr data-q="the animals and the plague"><td class="d">122</td><td class="t"><b>The Animals and the Plague</b></td></tr>
+<tr data-q="the shepherd and the lion"><td class="d">123</td><td class="t"><b>The Shepherd and the Lion</b></td></tr>
+<tr data-q="the dog and his reflection"><td class="d">124</td><td class="t"><b>The Dog and His Reflection</b></td></tr>
+<tr data-q="the hare and the tortoise"><td class="d">125</td><td class="t"><b>The Hare and the Tortoise</b></td></tr>
+<tr data-q="the bees and wasps, and the hornet"><td class="d">126</td><td class="t"><b>The Bees and Wasps, and the Hornet</b></td></tr>
+<tr data-q="the lark and her young ones"><td class="d">127</td><td class="t"><b>The Lark and Her Young Ones</b></td></tr>
+<tr data-q="the cat and the old rat"><td class="d">128</td><td class="t"><b>The Cat and the Old Rat</b></td></tr>
+<tr data-q="the fox and the crow"><td class="d">129</td><td class="t"><b>The Fox and the Crow</b></td></tr>
+<tr data-q="the ass and his shadow"><td class="d">130</td><td class="t"><b>The Ass and His Shadow</b></td></tr>
+<tr data-q="the miller, his son, and the ass"><td class="d">131</td><td class="t"><b>The Miller, His Son, and the Ass</b></td></tr>
+<tr data-q="the ant and the dove"><td class="d">132</td><td class="t"><b>The Ant and the Dove</b></td></tr>
+<tr data-q="the man and the satyr"><td class="d">133</td><td class="t"><b>The Man and the Satyr</b></td></tr>
+<tr data-q="the wolf, the kid, and the goat"><td class="d">134</td><td class="t"><b>The Wolf, the Kid, and the Goat</b></td></tr>
+<tr data-q="the swallow and the crow"><td class="d">135</td><td class="t"><b>The Swallow and the Crow</b></td></tr>
+<tr data-q="jupiter and the monkey"><td class="d">136</td><td class="t"><b>Jupiter and the Monkey</b></td></tr>
+<tr data-q="the lion, the ass, and the fox"><td class="d">137</td><td class="t"><b>The Lion, the Ass, and the Fox</b></td></tr>
+<tr data-q="the lion's share"><td class="d">138</td><td class="t"><b>The Lion's Share</b></td></tr>
+<tr data-q="the mole and his mother"><td class="d">139</td><td class="t"><b>The Mole and his Mother</b></td></tr>
+<tr data-q="the north wind and the sun"><td class="d">140</td><td class="t"><b>The North Wind and the Sun</b></td></tr>
+<tr data-q="the hare and his ears"><td class="d">141</td><td class="t"><b>The Hare and His Ears</b></td></tr>
+<tr data-q="the wolves and the sheep"><td class="d">142</td><td class="t"><b>The Wolves and the Sheep</b></td></tr>
+<tr data-q="the fox and the cock"><td class="d">143</td><td class="t"><b>The Fox and the Cock</b></td></tr>
+<tr data-q="the ass in the lion's skin"><td class="d">144</td><td class="t"><b>The Ass in the Lion's Skin</b></td></tr>
+<tr data-q="the fisherman and the little fish"><td class="d">145</td><td class="t"><b>The Fisherman and the Little Fish</b></td></tr>
+<tr data-q="the fighting cocks and the eagle"><td class="d">146</td><td class="t"><b>The Fighting Cocks and the Eagle</b></td></tr>
+</tbody></table><div id="rnone" hidden>찾는 이야기가 없어요.</div></div>
+</div>
+<div class="rtab-content" id="rtab-intermediate" hidden>
+<div class="placeholder" style="padding:40px 20px"><div class="pl-emoji">📖</div><h2>Intermediate</h2><p>중급 읽기 자료가 곧 추가됩니다!</p></div>
+</div>
   </div>
 </section>
 
@@ -1056,6 +1217,27 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
     try{rdChk.checked=localStorage.getItem('rc-ready')==='1'}catch(e){}
     filterLessons();
   }
+
+  /* ── 원서읽기 탭/검색 ── */
+  var rtabs=[].slice.call(document.querySelectorAll('.rtab'));
+  rtabs.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      rtabs.forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var tab=btn.dataset.tab;
+      document.getElementById('rtab-basic').hidden=(tab!=='basic');
+      document.getElementById('rtab-intermediate').hidden=(tab!=='intermediate');
+    });
+  });
+  var rqInput=document.getElementById('rq'),rnoneEl=document.getElementById('rnone');
+  var rrows=[].slice.call(document.querySelectorAll('#rtb tr'));
+  function filterReading(){
+    if(!rqInput)return;
+    var v=rqInput.value.trim().toLowerCase(),n=0;
+    rrows.forEach(function(r){var m=!v||r.dataset.q.indexOf(v)>-1;r.hidden=!m;if(m)n++});
+    if(rnoneEl) rnoneEl.hidden=n>0;
+  }
+  if(rqInput) rqInput.addEventListener('input',filterReading);
 
   // 로그아웃
   document.getElementById('btn-logout').addEventListener('click',function(){
