@@ -244,8 +244,8 @@ h1 {
   <div id="signup-panel" class="form-panel">
     <form onsubmit="handleSignup(event)">
       <div class="form-group">
-        <label>닉네임</label>
-        <input type="text" id="signup-nickname" placeholder="닉네임을 입력하세요" required>
+        <label>이름</label>
+        <input type="text" id="signup-nickname" placeholder="이름을 입력하세요" required>
       </div>
       <div class="form-group">
         <label>이메일</label>
@@ -258,6 +258,10 @@ h1 {
       <div class="form-group">
         <label>비밀번호 확인</label>
         <input type="password" id="signup-password2" placeholder="비밀번호를 다시 입력하세요" required>
+      </div>
+      <div class="form-group">
+        <label>연락처 <span style="font-size:12px;color:#999;font-weight:normal">(선택)</span></label>
+        <input type="tel" id="signup-phone" placeholder="010-0000-0000">
       </div>
       <div class="agree-group">
         <label><input type="checkbox" id="agree-terms" required> <span><a href="terms.html" target="_blank">이용약관</a> 및 <a href="terms.html#privacy" target="_blank">개인정보처리방침</a>에 동의합니다. (필수)</span></label>
@@ -375,6 +379,7 @@ async function handleSignup(e) {
   const email = document.getElementById('signup-email').value.trim();
   const password = document.getElementById('signup-password').value;
   const password2 = document.getElementById('signup-password2').value;
+  const phone = document.getElementById('signup-phone').value.trim();
 
   if (password !== password2) {
     showMsg('signup-msg', '비밀번호가 일치하지 않습니다.', 'error');
@@ -396,7 +401,7 @@ async function handleSignup(e) {
   const { error } = await sb.auth.signUp({
     email,
     password,
-    options: { data: { nickname, agree_terms: true, agree_marketing: agreeMarketing, agreed_at: new Date().toISOString() } }
+    options: { data: { nickname, phone: phone || null, agree_terms: true, agree_marketing: agreeMarketing, agreed_at: new Date().toISOString() } }
   });
   setLoading('signup-btn', false);
 
