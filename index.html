@@ -807,7 +807,10 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
 <section class="page" id="page-reading">
   <div class="reading-wrap">
 <div class="bar"><input id="rq" type="search" placeholder="제목으로 찾기 (예: Fox, Wolf)" aria-label="검색"></div>
-<div class="reading-tabs"><button class="rtab active" data-tab="basic">Basic</button><button class="rtab" data-tab="intermediate">Intermediate</button><button class="rtab" data-tab="advanced">Advanced</button></div>
+<div class="reading-tabs"><button class="rtab" data-tab="beginner">Beginner</button><button class="rtab active" data-tab="basic">Basic</button><button class="rtab" data-tab="intermediate">Intermediate</button><button class="rtab" data-tab="advanced">Advanced</button></div>
+<div class="rtab-content" id="rtab-beginner" hidden>
+<div class="placeholder" style="padding:40px 20px"><div class="pl-emoji">🔤</div><h2>Beginner</h2><p>입문 읽기 자료가 곧 추가됩니다!</p></div>
+</div>
 <div class="rtab-content" id="rtab-basic">
 <div class="wrap"><table><thead><tr><th>No</th><th>Title</th></tr></thead><tbody id="rtb">
 <tr data-q="the wolf and the young goat"><td class="d">1</td><td class="t"><a href="reading-001.html"><b>The Wolf and the Young Goat</b><small>늑대와 어린 염소</small></a></td></tr>
@@ -1229,6 +1232,7 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
       rtabs.forEach(function(b){b.classList.remove('active')});
       btn.classList.add('active');
       var tab=btn.dataset.tab;
+      document.getElementById('rtab-beginner').hidden=(tab!=='beginner');
       document.getElementById('rtab-basic').hidden=(tab!=='basic');
       document.getElementById('rtab-intermediate').hidden=(tab!=='intermediate');
       document.getElementById('rtab-advanced').hidden=(tab!=='advanced');

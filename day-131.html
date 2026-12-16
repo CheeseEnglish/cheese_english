@@ -232,12 +232,12 @@ mobileScale();window.addEventListener('resize',mobileScale);window.addEventListe
         headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+token,'Prefer':'return=minimal'},
         body:body,
         keepalive:true
-      });
-    }catch(e){}
+      }).then(function(res){if(!res.ok)console.error('study_logs POST failed:',res.status)}).catch(function(e){console.error('study_logs fetch error:',e)});
+    }catch(e){console.error('study_logs error:',e)}
   }
-  window.addEventListener('beforeunload',logStudy);
+  window.addEventListener('beforeunload',function(){try{speechSynthesis.cancel();}catch(e){}logStudy();});
   document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState==='hidden')logStudy();
+    if(document.visibilityState==='hidden'){try{speechSynthesis.cancel();}catch(e){}logStudy();}
   });
 })();
 
