@@ -1216,7 +1216,9 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
 
   // URL 해시로 페이지 복원
   var hash=location.hash.replace('#','');
-  if(hash&&document.getElementById('page-'+hash)){
+  if(hash==='reading-beginner'){
+    showPage('reading');
+  } else if(hash&&document.getElementById('page-'+hash)){
     showPage(hash);
   }
 
