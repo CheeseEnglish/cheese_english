@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://cheeseenglish.co.kr/sitemap.xml
+Sitemap: https://cheese-english.kimjin12.workers.dev/sitemap.xml
