@@ -158,20 +158,6 @@ body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-b)}
 .about-section li{margin-bottom:12px}
 .about-section li strong{color:#3B2A20}
 
-/* ── 미리보기 (legacy) ── */
-.preview-section{max-width:900px;margin:0 auto;padding:0 24px 60px}
-.preview-section h2{font:700 24px var(--font-d);text-align:center;margin-bottom:24px}
-.preview-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.preview-item{
-  background:var(--panel);border:3px solid var(--line);border-radius:16px;
-  padding:16px 20px;text-decoration:none;color:inherit;
-  transition:border-color .15s,transform .15s;
-}
-.preview-item:hover{border-color:var(--accent);transform:translateY(-2px)}
-.preview-item .day{font:700 14px var(--font-d);color:var(--pink);margin-bottom:4px}
-.preview-item .title{font:600 16px var(--font-d);color:var(--fg)}
-.preview-item .desc{font-size:13px;color:var(--muted);margin-top:4px}
-
 /* ── Reading / 굿즈 ── */
 .placeholder{
   text-align:center;padding:80px 24px;max-width:600px;margin:0 auto;
@@ -487,7 +473,7 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
 <tr class="ready" data-q="day 22 unit 7 will (2) will and shall i&#x27;ll carry your bag. will and shall: offers will and shall: offering (i&#x27;ll)"><td class="d">26</td><td class="t"><a href="day-026.html"><b>I'm going to make a cake.</b><small>Will과 Shall: 제안 (I&#x27;ll)</small></a></td></tr>
 <tr class="ready" data-q="day 23 unit 8 will or going to? will or going to? i&#x27;m going to make a cake. will or going to? will or going to?: plans"><td class="d">27</td><td class="t"><a href="day-027.html"><b>It's cold. I'll close the window.</b><small>Will or Going to?: 계획</small></a></td></tr>
 <tr class="ready" data-q="day 24 unit 8 will or going to? will or going to? it&#x27;s cold. i&#x27;ll close the window. will or going to? will or going to?: deciding now"><td class="d">28</td><td class="t"><a href="day-028.html"><b>Look! It's going to rain.</b><small>Will or Going to?: 지금 결정</small></a></td></tr>
-<tr class="ready" data-q="day 25 unit 8 will or going to? will or going to? look! it&#x27;s going to rain. will or going to? will or going to?: signs (going to)"><td class="d">29</td><td class="t"><a href="day-029.html"><b>I like cake, but Cheese likes fish.</b><small>Will or Going to?: 징후</small></a></td></tr>
+<tr class="ready" data-q="day 25 extra 2 connectors: and, but, or, because, so connectors i like cake, but cheese likes fish. connectors: and, but, so, because 접속사: and, but, so, because"><td class="d">29</td><td class="t"><a href="day-029.html"><b>I like cake, but Cheese likes fish.</b><small>접속사: and, but, so, because</small></a></td></tr>
 <tr class="story ready" data-q="story 5 what does cheese like? cheese story ⑤"><td class="d">30</td><td class="t"><a href="day-030.html"><b>What Does Cheese Like?</b><small>Cheese Story ⑤</small></a></td></tr>
 <tr class="ready" data-q="day 26 extra 2 connectors: and, but, or, because, so connectors i like cake, but cheese likes fish. connectors: and, but, so, because connectors: and, but, so, because"><td class="d">31</td><td class="t"><a href="day-031.html"><b>When I grow up, I will be a doctor.</b><small>접속사: and, but, so, because</small></a></td></tr>
 <tr class="ready" data-q="day 27 unit 9 when and if sentences (when i do… / if i do…) when and if sentences when i grow up, i will be a doctor. when and if sentences when and if sentences: when…"><td class="d">32</td><td class="t"><a href="day-032.html"><b>If it rains, we will stay home.</b><small>When과 If: when…</small></a></td></tr>
@@ -1169,6 +1155,7 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
 
 <!-- ══ 푸터 ══ -->
 <footer class="site-footer">
+  <a href="terms.html" target="_blank" style="color:inherit;text-decoration:underline">이용약관</a> · <a href="terms.html#privacy" target="_blank" style="color:inherit;text-decoration:underline">개인정보처리방침</a><br>
   © 2026 Cheese English. All rights reserved.
 </footer>
 
@@ -1229,18 +1216,6 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
     });
   });
 
-  // 미리보기 링크도 같은 방식으로
-  document.querySelectorAll('.preview-item').forEach(function(a){
-    a.addEventListener('click',function(e){
-      e.preventDefault();
-      var href=this.getAttribute('href');
-      if(href&&href.match(/^day-/)){
-        lessonFrame.src=href;
-        showPage('lesson-view');
-        history.replaceState(null,'','#lesson-view');
-      }
-    });
-  });
 
   // URL 해시로 페이지 복원
   var hash=location.hash.replace('#','');
