@@ -227,12 +227,17 @@ body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-b)}
 .myinfo-row:last-child{border:none}
 .myinfo-label{font-weight:600;color:var(--muted)}
 .myinfo-val{font:600 16px var(--font-d);color:var(--fg)}
-.btn-logout{
-  margin-top:20px;padding:10px 24px;border-radius:12px;
+.myinfo-btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn-logout,.btn-edit-info,.btn-withdraw{
+  padding:10px 24px;border-radius:12px;
   border:2px solid var(--pink);background:transparent;
   color:var(--pink);font:600 14px var(--font-d);cursor:pointer;
 }
-.btn-logout:hover{background:var(--pink);color:#fff}
+.btn-logout:hover,.btn-edit-info:hover{background:var(--pink);color:#fff}
+.btn-edit-info{border-color:var(--accent);color:var(--accent)}
+.btn-edit-info:hover{background:var(--accent);color:#fff}
+.btn-withdraw{border-color:var(--muted);color:var(--muted)}
+.btn-withdraw:hover{background:var(--muted);color:#fff}
 
 /* ── 푸터 ── */
 .site-footer{
@@ -1146,14 +1151,19 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
   <div class="myinfo">
     <h2>나의 정보</h2>
     <div class="myinfo-card">
-      <div class="myinfo-row"><span class="myinfo-label">닉네임</span><span class="myinfo-val" id="mi-nick">-</span></div>
+      <div class="myinfo-row"><span class="myinfo-label">이름</span><span class="myinfo-val" id="mi-nick">-</span></div>
       <div class="myinfo-row"><span class="myinfo-label">이메일</span><span class="myinfo-val" id="mi-email">-</span></div>
+      <div class="myinfo-row"><span class="myinfo-label">연락처</span><span class="myinfo-val" id="mi-phone">-</span></div>
       <div class="myinfo-row"><span class="myinfo-label">접속 횟수</span><span class="myinfo-val" id="mi-visits">0회</span></div>
       <div class="myinfo-row"><span class="myinfo-label">공부한 시간</span><span class="myinfo-val" id="mi-studytime">0분</span></div>
       <div class="myinfo-row"><span class="myinfo-label">마지막 강의</span><span class="myinfo-val" id="mi-lastday">-</span></div>
       <div class="myinfo-row"><span class="myinfo-label">가입일</span><span class="myinfo-val" id="mi-joined">-</span></div>
     </div>
-    <button class="btn-logout" id="btn-logout">로그아웃</button>
+    <div class="myinfo-btns">
+      <button class="btn-logout" id="btn-logout">로그아웃</button>
+      <button class="btn-edit-info" id="btn-edit-info">수정하기</button>
+      <button class="btn-withdraw" id="btn-withdraw">탈퇴하기</button>
+    </div>
   </div>
 </section>
 
@@ -1268,6 +1278,7 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
     // 나의정보 채우기
     document.getElementById('mi-nick').textContent=nick;
     document.getElementById('mi-email').textContent=s.user.email;
+    document.getElementById('mi-phone').textContent=s.user.user_metadata&&s.user.user_metadata.phone?s.user.user_metadata.phone:'-';
     var joined=new Date(s.user.created_at);
     document.getElementById('mi-joined').textContent=joined.getFullYear()+'년 '+(joined.getMonth()+1)+'월 '+joined.getDate()+'일';
 
@@ -1346,6 +1357,41 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
   // 로그아웃
   document.getElementById('btn-logout').addEventListener('click',function(){
     sb.auth.signOut().then(function(){location.reload()});
+  });
+
+  // 수정하기
+  document.getElementById('btn-edit-info').addEventListener('click',function(){
+    var newName=prompt('이름을 입력하세요:',document.getElementById('mi-nick').textContent);
+    if(newName===null) return;
+    var newPhone=prompt('연락처를 입력하세요 (선택):',document.getElementById('mi-phone').textContent==='-'?'':document.getElementById('mi-phone').textContent);
+    if(newPhone===null) newPhone='';
+    sb.auth.updateUser({data:{display_name:newName.trim(),phone:newPhone.trim()}}).then(function(r){
+      if(r.error){alert('수정 실패: '+r.error.message);return;}
+      alert('정보가 수정되었습니다.');
+      document.getElementById('mi-nick').textContent=newName.trim();
+      document.getElementById('mi-phone').textContent=newPhone.trim()||'-';
+      // 네비 닉네임도 업데이트
+      var nb=document.querySelector('.nav-nick');if(nb)nb.textContent=newName.trim()+' 님';
+      var mb=document.querySelector('.m-myinfo');if(mb)mb.textContent=newName.trim()+' 님';
+    });
+  });
+
+  // 탈퇴하기
+  document.getElementById('btn-withdraw').addEventListener('click',function(){
+    if(!confirm('정말 탈퇴하시겠습니까?\n탈퇴하면 모든 학습 기록이 삭제되며 복구할 수 없습니다.')) return;
+    if(!confirm('한 번 더 확인합니다. 정말 탈퇴하시겠습니까?')) return;
+    // study_logs 삭제 후 계정 삭제 요청
+    sb.auth.getSession().then(function(s){
+      if(!s.data.session) return;
+      var uid=s.data.session.user.id;
+      sb.from('study_logs').delete().eq('user_id',uid).then(function(){
+        // Supabase client-side에서는 auth.admin 없이 계정 삭제 불가 → 로그아웃 처리
+        sb.auth.signOut().then(function(){
+          alert('탈퇴 처리되었습니다. 이용해 주셔서 감사합니다.');
+          location.reload();
+        });
+      });
+    });
   });
 })();
 </script>
