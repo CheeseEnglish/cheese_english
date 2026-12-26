@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" sizes="192x192" href="../../images/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<title>The Time Machine 21 – The Trap of the White Sphinx</title>
+<style>
+:root{color-scheme:light only}@media(prefers-color-scheme:dark){html,body{filter:none!important;background:#e9e4d6!important}}html{background:#e9e4d6}
+body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.sheet{width:794px;max-width:100%;margin:0 auto}
+.pg{box-sizing:border-box;padding:32px 40px 72px;background:#FFF8E7;color:#2B2D42;font-size:18px;line-height:1.7;display:flex;flex-direction:column;gap:20px;position:relative;min-height:100vh}
+
+/* header */
+.rh{display:flex;align-items:center;gap:16px;margin:0}
+.rh-tag{flex:none;background:#E67E22;color:#fff;font-weight:700;font-size:16px;letter-spacing:1px;border-radius:14px;padding:10px 16px;text-align:center;line-height:1.1}
+.rh-tag b{display:block;font-size:28px;letter-spacing:0}
+.rh-t{min-width:0;flex:1}
+.rh-t h1{margin:0;font-size:32px;line-height:1.2;font-weight:700;color:#3B2A20}
+.rh-t .rsub{margin:4px 0 0;font-size:15px;color:#7A6656}
+
+/* image */
+.story-img{text-align:center;margin:0}
+.story-img img{width:100%;max-width:480px;border-radius:18px;border:4px solid #6B4E37;display:block;margin:0 auto}
+
+/* story */
+.story-box{background:#fff;border:4px solid #6B4E37;border-radius:22px;padding:24px 28px;font-size:19px;line-height:1.8;color:#2B2D42}
+.story-box p{margin:0 0 14px}
+.story-box p:last-child{margin:0}
+
+/* vocab */
+.vocab-title{font-size:24px;font-weight:700;color:#E67E22;margin:0}
+.vocab-table{width:100%;border-collapse:collapse;background:#fff;border:4px solid #6B4E37;border-radius:22px;overflow:hidden}
+.vocab-table th{background:#E67E22;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.vocab-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.vocab-table tr:hover td{background:#FFF8E7}
+.vocab-table .en{font-weight:600;color:#2B2D42}
+.vocab-table .kr{color:#7A6656}
+
+/* audio bar */
+.audio-bar{display:flex;align-items:center;gap:5px;background:transparent;border-radius:10px;padding:3px 8px 3px 5px;flex:none}
+.audio-bar .ab-play{width:24px;height:24px;border-radius:50%;background:#E67E22;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.audio-bar .ab-play svg{width:11px;height:11px}
+.audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
+.audio-bar .ab-track-fill{height:100%;width:0%;background:#E67E22;border-radius:2px}
+.audio-bar .ab-time{font-family:'Fredoka',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+/* emoji */
+
+/* footer */
+.pfoot{position:absolute;left:0;right:0;bottom:0;height:40px;background:#e9e4d6;color:#3B2A20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 40px;font-family:Fredoka,"Noto Sans KR",sans-serif;font-size:13px;font-weight:500}
+
+/* responsive */
+@media(max-width:520px){
+  .pg{padding:20px 16px 72px}
+  .rh-t h1{font-size:24px}
+  .story-box{padding:16px 18px;font-size:17px}
+  .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
+}
+@media print{.dnav{display:none!important}.pfoot{display:none}}
+</style>
+</head><body>
+
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
+<a class="pv" href="time-020.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
+<a class="logo" href="../../index.html#reading-advanced" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reading</a>
+<a class="nx" href="time-022.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
+</nav>
+
+<div class="sheet">
+<div class="pg">
+<div class="pfoot"><span>&#169; Cheese English. All rights reserved.</span></div>
+
+<header class="rh">
+<div class="rh-tag">LESSON<b>21</b></div>
+<div class="rh-t">
+<h1>The Trap of the White Sphinx</h1>
+<div class="rsub" style="display:flex;align-items:center;gap:8px">하얀 스핑크스의 덫<span style="flex:1"></span>
+<div class="audio-bar" data-say="The Trap of the White Sphinx &quot;I walked back to the White Sphinx. It took most of the day. I was exhausted and sad, and my feet were cut and sore. When I finally reached the little lawn, the sun was setting. &quot;Then I stopped and stared. The bronze doors in the base of the sphinx were open! &quot;I could see inside. There, in the dim interior, stood my Time Machine. It looked unharmed. The Morlocks had even cleaned and oiled it. &quot;I hesitated. It was obviously a trap. The Morlocks wanted me to go inside so they could catch me. But I had to get my machine. So I gripped my iron bar, took the little levers out of my pocket, and stepped inside. &quot;At once the bronze doors slammed shut behind me with a loud clang. I was in complete darkness. &quot;I heard the Morlocks laughing softly around me. I felt them coming closer. But I wasn&#x27;t afraid. I had expected this. I reached into my pocket for my matches, and I smiled to myself. They would run away as soon as they saw the light. &quot;I struck a match. Nothing happened. I struck another. Nothing. These were safety matches—the kind that only light when you strike them on their own box. And the Morlocks had stolen the box. &quot;Now I felt fear. The creatures were all around me. Their hands grabbed my arms and my legs. One of them tried to take the levers from my hand. I held on tightly and hit out with my fist. I felt my way toward the machine in the darkness and climbed into the saddle. &quot;The Morlocks were climbing all over me. I could feel them pulling at my clothes and my hair. With shaking fingers, I fitted one lever into its place. A Morlock grabbed my hand. I shook it off and felt for the other lever. It slipped. I almost dropped it in the dark. Hands were clutching at me from every side. I could hear their excited breathing. &quot;At last I fitted the second lever into place. I pushed it forward with all my strength. &quot;The clinging hands slipped away. The darkness vanished. I was in the same gray, rushing light I had seen before. I was traveling through time again! &quot;I was so relieved that I almost fainted. For a long time I just sat in the saddle, breathing hard, and let the machine carry me on. I didn&#x27;t even look at the dials. I didn&#x27;t care where I was going. I had escaped. &quot;But I had gone the wrong way. When I finally looked at the dials, I saw that I was traveling not back toward my own time, but farther and farther into the future.&quot;"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
+</div>
+</div>
+</header>
+
+<div class="story-img"><img src="img/time-021.png" alt="Lesson 2" onerror="this.parentElement.style.display='none'"></div>
+
+
+<div class="story-box">
+<p>"I walked back to the White Sphinx. It took most of the day. I was exhausted and sad, and my feet were cut and sore. When I finally reached the little lawn, the sun was setting.</p>
+<p>"Then I stopped and stared. The bronze doors in the base of the sphinx were open!</p>
+<p>"I could see inside. There, in the dim interior, stood my Time Machine. It looked unharmed. The Morlocks had even cleaned and oiled it.</p>
+<p>"I hesitated. It was obviously a trap. The Morlocks wanted me to go inside so they could catch me. But I had to get my machine. So I gripped my iron bar, took the little levers out of my pocket, and stepped inside.</p>
+<p>"At once the bronze doors slammed shut behind me with a loud clang. I was in complete darkness.</p>
+<p>"I heard the Morlocks laughing softly around me. I felt them coming closer. But I wasn't afraid. I had expected this. I reached into my pocket for my matches, and I smiled to myself. They would run away as soon as they saw the light.</p>
+<p>"I struck a match. Nothing happened. I struck another. Nothing. These were safety matches—the kind that only light when you strike them on their own box. And the Morlocks had stolen the box.</p>
+<p>"Now I felt fear. The creatures were all around me. Their hands grabbed my arms and my legs. One of them tried to take the levers from my hand. I held on tightly and hit out with my fist. I felt my way toward the machine in the darkness and climbed into the saddle.</p>
+<p>"The Morlocks were climbing all over me. I could feel them pulling at my clothes and my hair. With shaking fingers, I fitted one lever into its place. A Morlock grabbed my hand. I shook it off and felt for the other lever. It slipped. I almost dropped it in the dark. Hands were clutching at me from every side. I could hear their excited breathing.</p>
+<p>"At last I fitted the second lever into place. I pushed it forward with all my strength.</p>
+<p>"The clinging hands slipped away. The darkness vanished. I was in the same gray, rushing light I had seen before. I was traveling through time again!</p>
+<p>"I was so relieved that I almost fainted. For a long time I just sat in the saddle, breathing hard, and let the machine carry me on. I didn't even look at the dials. I didn't care where I was going. I had escaped.</p>
+<p>"But I had gone the wrong way. When I finally looked at the dials, I saw that I was traveling not back toward my own time, but farther and farther into the future."</p>
+</div>
+
+<h2 class="vocab-title">Words &amp; Phrases</h2>
+<table class="vocab-table">
+<thead><tr><th>English</th><th>Korean</th></tr></thead>
+<tbody>
+<tr><td class="en">trap</td><td class="kr">덫</td></tr>
+<tr><td class="en">sore</td><td class="kr">아픈</td></tr>
+<tr><td class="en">stare</td><td class="kr">빤히 보다</td></tr>
+<tr><td class="en">interior</td><td class="kr">내부</td></tr>
+<tr><td class="en">unharmed</td><td class="kr">다치지 않은, 손상되지 않은</td></tr>
+<tr><td class="en">oil</td><td class="kr">기름칠하다</td></tr>
+<tr><td class="en">grip</td><td class="kr">꽉 쥐다</td></tr>
+<tr><td class="en">slam shut</td><td class="kr">쾅 닫히다</td></tr>
+<tr><td class="en">clang</td><td class="kr">쨍그랑 소리</td></tr>
+<tr><td class="en">safety match</td><td class="kr">안전성냥</td></tr>
+<tr><td class="en">strike on</td><td class="kr">~에 그어 불을 붙이다</td></tr>
+<tr><td class="en">hit out</td><td class="kr">주먹을 휘두르다</td></tr>
+<tr><td class="en">feel one's way</td><td class="kr">더듬어 나아가다</td></tr>
+<tr><td class="en">fit into place</td><td class="kr">제자리에 끼우다</td></tr>
+<tr><td class="en">slip</td><td class="kr">미끄러지다</td></tr>
+<tr><td class="en">clutch at</td><td class="kr">~을 붙잡으려 하다</td></tr>
+<tr><td class="en">clinging</td><td class="kr">달라붙는</td></tr>
+<tr><td class="en">relieved</td><td class="kr">안도한</td></tr>
+<tr><td class="en">faint</td><td class="kr">기절하다</td></tr>
+<tr><td class="en">escape</td><td class="kr">탈출하다</td></tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+<script>
+// TTS audio player
+function abPlay(btn){
+  var bar=btn.closest('.audio-bar');
+  var text=bar.dataset.say;
+  if(!text)return;
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>';return}
+  var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.85;
+  btn.innerHTML='<svg viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="#fff"/><rect x="7" y="2" width="3" height="8" rx="1" fill="#fff"/></svg>';
+  u.onend=function(){btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>'};
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)window.speechSynthesis.cancel()});
+window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel()});
+
+// Swipe navigation
+(function(){
+  var sx,sy;
+  document.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.pageX;sy=t.pageY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.pageX-sx,dy=t.pageY-sy;
+    if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.5)return;
+    var links=document.querySelectorAll('.dnav a');
+    for(var i=0;i<links.length;i++){
+      if(dx<0&&/Next|목차/.test(links[i].textContent)){links[i].click();return}
+      if(dx>0&&/Prev|Back/.test(links[i].textContent)){links[i].click();return}
+    }
+  },{passive:true});
+})();
+</script>
+</body></html>

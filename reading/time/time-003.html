@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" sizes="192x192" href="../../images/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<title>The Time Machine 3 – The Little Model</title>
+<style>
+:root{color-scheme:light only}@media(prefers-color-scheme:dark){html,body{filter:none!important;background:#e9e4d6!important}}html{background:#e9e4d6}
+body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.sheet{width:794px;max-width:100%;margin:0 auto}
+.pg{box-sizing:border-box;padding:32px 40px 72px;background:#FFF8E7;color:#2B2D42;font-size:18px;line-height:1.7;display:flex;flex-direction:column;gap:20px;position:relative;min-height:100vh}
+
+/* header */
+.rh{display:flex;align-items:center;gap:16px;margin:0}
+.rh-tag{flex:none;background:#E67E22;color:#fff;font-weight:700;font-size:16px;letter-spacing:1px;border-radius:14px;padding:10px 16px;text-align:center;line-height:1.1}
+.rh-tag b{display:block;font-size:28px;letter-spacing:0}
+.rh-t{min-width:0;flex:1}
+.rh-t h1{margin:0;font-size:32px;line-height:1.2;font-weight:700;color:#3B2A20}
+.rh-t .rsub{margin:4px 0 0;font-size:15px;color:#7A6656}
+
+/* image */
+.story-img{text-align:center;margin:0}
+.story-img img{width:100%;max-width:480px;border-radius:18px;border:4px solid #6B4E37;display:block;margin:0 auto}
+
+/* story */
+.story-box{background:#fff;border:4px solid #6B4E37;border-radius:22px;padding:24px 28px;font-size:19px;line-height:1.8;color:#2B2D42}
+.story-box p{margin:0 0 14px}
+.story-box p:last-child{margin:0}
+
+/* vocab */
+.vocab-title{font-size:24px;font-weight:700;color:#E67E22;margin:0}
+.vocab-table{width:100%;border-collapse:collapse;background:#fff;border:4px solid #6B4E37;border-radius:22px;overflow:hidden}
+.vocab-table th{background:#E67E22;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.vocab-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.vocab-table tr:hover td{background:#FFF8E7}
+.vocab-table .en{font-weight:600;color:#2B2D42}
+.vocab-table .kr{color:#7A6656}
+
+/* audio bar */
+.audio-bar{display:flex;align-items:center;gap:5px;background:transparent;border-radius:10px;padding:3px 8px 3px 5px;flex:none}
+.audio-bar .ab-play{width:24px;height:24px;border-radius:50%;background:#E67E22;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.audio-bar .ab-play svg{width:11px;height:11px}
+.audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
+.audio-bar .ab-track-fill{height:100%;width:0%;background:#E67E22;border-radius:2px}
+.audio-bar .ab-time{font-family:'Fredoka',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+/* emoji */
+
+/* footer */
+.pfoot{position:absolute;left:0;right:0;bottom:0;height:40px;background:#e9e4d6;color:#3B2A20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 40px;font-family:Fredoka,"Noto Sans KR",sans-serif;font-size:13px;font-weight:500}
+
+/* responsive */
+@media(max-width:520px){
+  .pg{padding:20px 16px 72px}
+  .rh-t h1{font-size:24px}
+  .story-box{padding:16px 18px;font-size:17px}
+  .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
+}
+@media print{.dnav{display:none!important}.pfoot{display:none}}
+</style>
+</head><body>
+
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
+<a class="pv" href="time-002.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
+<a class="logo" href="../../index.html#reading-advanced" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reading</a>
+<a class="nx" href="time-004.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
+</nav>
+
+<div class="sheet">
+<div class="pg">
+<div class="pfoot"><span>&#169; Cheese English. All rights reserved.</span></div>
+
+<header class="rh">
+<div class="rh-tag">LESSON<b>3</b></div>
+<div class="rh-t">
+<h1>The Little Model</h1>
+<div class="rsub" style="display:flex;align-items:center;gap:8px">작은 모형<span style="flex:1"></span>
+<div class="audio-bar" data-say="The Little Model The Time Traveller came back carrying a small, shining object. It was about the size of a clock, and it was very finely made. Parts of it were made of ivory, and parts of a clear, crystal-like material. He set it down on a little table near the fire. &quot;This is only a model,&quot; he said. &quot;It&#x27;s a small version of a machine for traveling through time. Look closely. You&#x27;ll notice that it looks slightly twisted, and that this bar seems to shimmer strangely, as if it weren&#x27;t completely real.&quot; He pointed with his finger. &quot;And here are two small white levers.&quot; The doctor got up and examined it. &quot;It&#x27;s beautifully made,&quot; he said. &quot;It took me two years,&quot; said the Time Traveller. &quot;Now, pay attention. When this lever is pushed, the machine moves into the future. This other one reverses the direction. This little seat is where the traveler sits. In a moment I&#x27;m going to push the lever, and the machine will disappear. It will travel into the future and vanish. Look at it carefully. Look at the table, too. Make sure there is no trick.&quot; There was a silence of about a minute. The psychologist seemed about to say something to me, but then changed his mind. The Time Traveller reached toward the lever. Then he stopped. &quot;No,&quot; he said. &quot;Give me your hand.&quot; He took the psychologist&#x27;s hand and told him to put out his finger. So it was the psychologist himself who sent the little machine on its endless journey. We all saw the lever turn. I am absolutely sure there was no trick. There was a breath of wind, and the lamp flame jumped. The little machine suddenly spun around, became blurry, looked like a ghost for a second—and then it was gone. Only the empty table remained. Everyone was silent. Then Filby swore under his breath. The psychologist recovered first and looked under the table. The Time Traveller laughed. &quot;Well?&quot; he said. Then he went to the fireplace and calmly began to fill his pipe. &quot;Are you serious?&quot; said the doctor. &quot;Do you really believe that machine has traveled into time?&quot; &quot;Certainly,&quot; said the Time Traveller, lighting his pipe. &quot;And I have a much bigger one nearly finished in my laboratory. When it&#x27;s ready, I intend to take a journey myself.&quot; &quot;So the model went into the future?&quot; said Filby. &quot;The future or the past—I&#x27;m not certain which.&quot; &quot;If it went into the future,&quot; the psychologist said, &quot;wouldn&#x27;t it still be here? It would have to pass through every moment between now and then.&quot; &quot;But if it went into the past,&quot; I said, &quot;we would have seen it sitting there when we first came into the room tonight. And last Thursday, and the Thursday before that!&quot; &quot;Good points,&quot; said the mayor, trying to be fair. &quot;Not at all,&quot; said the Time Traveller. &quot;It&#x27;s moving through time so fast that we can&#x27;t see it. It&#x27;s like the spokes of a spinning wheel, or a bullet flying through the air. It&#x27;s there, but it&#x27;s too fast for our eyes.&quot; The psychologist thought for a moment and then nodded slowly. &quot;Yes,&quot; he said. &quot;That makes sense, in a strange way.&quot;"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
+</div>
+</div>
+</header>
+
+<div class="story-img"><img src="img/time-003.png" alt="Lesson 2" onerror="this.parentElement.style.display='none'"></div>
+
+
+<div class="story-box">
+<p>The Time Traveller came back carrying a small, shining object. It was about the size of a clock, and it was very finely made. Parts of it were made of ivory, and parts of a clear, crystal-like material. He set it down on a little table near the fire.</p>
+<p>"This is only a model," he said. "It's a small version of a machine for traveling through time. Look closely. You'll notice that it looks slightly twisted, and that this bar seems to shimmer strangely, as if it weren't completely real." He pointed with his finger. "And here are two small white levers."</p>
+<p>The doctor got up and examined it. "It's beautifully made," he said.</p>
+<p>"It took me two years," said the Time Traveller. "Now, pay attention. When this lever is pushed, the machine moves into the future. This other one reverses the direction. This little seat is where the traveler sits. In a moment I'm going to push the lever, and the machine will disappear. It will travel into the future and vanish. Look at it carefully. Look at the table, too. Make sure there is no trick."</p>
+<p>There was a silence of about a minute. The psychologist seemed about to say something to me, but then changed his mind. The Time Traveller reached toward the lever. Then he stopped.</p>
+<p>"No," he said. "Give me your hand." He took the psychologist's hand and told him to put out his finger. So it was the psychologist himself who sent the little machine on its endless journey.</p>
+<p>We all saw the lever turn. I am absolutely sure there was no trick. There was a breath of wind, and the lamp flame jumped. The little machine suddenly spun around, became blurry, looked like a ghost for a second—and then it was gone. Only the empty table remained.</p>
+<p>Everyone was silent. Then Filby swore under his breath.</p>
+<p>The psychologist recovered first and looked under the table. The Time Traveller laughed. "Well?" he said. Then he went to the fireplace and calmly began to fill his pipe.</p>
+<p>"Are you serious?" said the doctor. "Do you really believe that machine has traveled into time?"</p>
+<p>"Certainly," said the Time Traveller, lighting his pipe. "And I have a much bigger one nearly finished in my laboratory. When it's ready, I intend to take a journey myself."</p>
+<p>"So the model went into the future?" said Filby.</p>
+<p>"The future or the past—I'm not certain which."</p>
+<p>"If it went into the future," the psychologist said, "wouldn't it still be here? It would have to pass through every moment between now and then."</p>
+<p>"But if it went into the past," I said, "we would have seen it sitting there when we first came into the room tonight. And last Thursday, and the Thursday before that!"</p>
+<p>"Good points," said the mayor, trying to be fair.</p>
+<p>"Not at all," said the Time Traveller. "It's moving through time so fast that we can't see it. It's like the spokes of a spinning wheel, or a bullet flying through the air. It's there, but it's too fast for our eyes."</p>
+<p>The psychologist thought for a moment and then nodded slowly. "Yes," he said. "That makes sense, in a strange way."</p>
+</div>
+
+<h2 class="vocab-title">Words &amp; Phrases</h2>
+<table class="vocab-table">
+<thead><tr><th>English</th><th>Korean</th></tr></thead>
+<tbody>
+<tr><td class="en">finely made</td><td class="kr">정교하게 만든</td></tr>
+<tr><td class="en">ivory</td><td class="kr">상아</td></tr>
+<tr><td class="en">crystal-like</td><td class="kr">수정 같은</td></tr>
+<tr><td class="en">version</td><td class="kr">형태, 판</td></tr>
+<tr><td class="en">slightly</td><td class="kr">약간</td></tr>
+<tr><td class="en">shimmer</td><td class="kr">어른거리다</td></tr>
+<tr><td class="en">lever</td><td class="kr">레버</td></tr>
+<tr><td class="en">examine</td><td class="kr">살펴보다</td></tr>
+<tr><td class="en">reverse</td><td class="kr">거꾸로 하다</td></tr>
+<tr><td class="en">vanish</td><td class="kr">사라지다</td></tr>
+<tr><td class="en">absolutely</td><td class="kr">절대적으로</td></tr>
+<tr><td class="en">blurry</td><td class="kr">흐릿한</td></tr>
+<tr><td class="en">remain</td><td class="kr">남다</td></tr>
+<tr><td class="en">swear (swore)</td><td class="kr">욕을 하다</td></tr>
+<tr><td class="en">under one's breath</td><td class="kr">작은 소리로</td></tr>
+<tr><td class="en">recover</td><td class="kr">정신을 차리다</td></tr>
+<tr><td class="en">intend</td><td class="kr">~할 작정이다</td></tr>
+<tr><td class="en">fair</td><td class="kr">공정한</td></tr>
+<tr><td class="en">spoke</td><td class="kr">(바퀴의) 살</td></tr>
+<tr><td class="en">bullet</td><td class="kr">총알</td></tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+<script>
+// TTS audio player
+function abPlay(btn){
+  var bar=btn.closest('.audio-bar');
+  var text=bar.dataset.say;
+  if(!text)return;
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>';return}
+  var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.85;
+  btn.innerHTML='<svg viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="#fff"/><rect x="7" y="2" width="3" height="8" rx="1" fill="#fff"/></svg>';
+  u.onend=function(){btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>'};
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)window.speechSynthesis.cancel()});
+window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel()});
+
+// Swipe navigation
+(function(){
+  var sx,sy;
+  document.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.pageX;sy=t.pageY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.pageX-sx,dy=t.pageY-sy;
+    if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.5)return;
+    var links=document.querySelectorAll('.dnav a');
+    for(var i=0;i<links.length;i++){
+      if(dx<0&&/Next|목차/.test(links[i].textContent)){links[i].click();return}
+      if(dx>0&&/Prev|Back/.test(links[i].textContent)){links[i].click();return}
+    }
+  },{passive:true});
+})();
+</script>
+</body></html>

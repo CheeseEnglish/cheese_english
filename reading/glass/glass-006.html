@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" sizes="192x192" href="../../images/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Through the Looking-Glass 6 – The Talking Flowers</title>
+<style>
+:root{color-scheme:light only}@media(prefers-color-scheme:dark){html,body{filter:none!important;background:#e9e4d6!important}}html{background:#e9e4d6}
+body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.sheet{width:794px;max-width:100%;margin:0 auto}
+.pg{box-sizing:border-box;padding:32px 40px 72px;background:#FFF8E7;color:#2B2D42;font-size:18px;line-height:1.7;display:flex;flex-direction:column;gap:20px;position:relative;min-height:100vh}
+
+/* header */
+.rh{display:flex;align-items:center;gap:16px;margin:0}
+.rh-tag{flex:none;background:#E67E22;color:#fff;font-weight:700;font-size:16px;letter-spacing:1px;border-radius:14px;padding:10px 16px;text-align:center;line-height:1.1}
+.rh-tag b{display:block;font-size:28px;letter-spacing:0}
+.rh-t{min-width:0;flex:1}
+.rh-t h1{margin:0;font-size:32px;line-height:1.2;font-weight:700;color:#3B2A20}
+.rh-t .rsub{margin:4px 0 0;font-size:15px;color:#7A6656}
+
+/* image */
+.story-img{text-align:center;margin:0}
+.story-img img{width:100%;max-width:480px;border-radius:18px;border:4px solid #6B4E37;display:block;margin:0 auto}
+
+/* story */
+.story-box{background:#fff;border:4px solid #6B4E37;border-radius:22px;padding:24px 28px;font-size:19px;line-height:1.8;color:#2B2D42}
+.story-box p{margin:0 0 14px}
+.story-box p:last-child{margin:0}
+
+/* vocab */
+.vocab-title{font-size:24px;font-weight:700;color:#E67E22;margin:0}
+.vocab-table{width:100%;border-collapse:collapse;background:#fff;border:4px solid #6B4E37;border-radius:22px;overflow:hidden}
+.vocab-table th{background:#E67E22;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.vocab-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.vocab-table tr:hover td{background:#FFF8E7}
+.vocab-table .en{font-weight:600;color:#2B2D42}
+.vocab-table .kr{color:#7A6656}
+
+/* audio bar */
+.audio-bar{display:flex;align-items:center;gap:5px;background:transparent;border-radius:10px;padding:3px 8px 3px 5px;flex:none}
+.audio-bar .ab-play{width:24px;height:24px;border-radius:50%;background:#E67E22;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.audio-bar .ab-play svg{width:11px;height:11px}
+.audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
+.audio-bar .ab-track-fill{height:100%;width:0%;background:#E67E22;border-radius:2px}
+.audio-bar .ab-time{font-family:'Fredoka',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+/* emoji */
+
+/* footer */
+.pfoot{position:absolute;left:0;right:0;bottom:0;height:40px;background:#e9e4d6;color:#3B2A20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 40px;font-family:Fredoka,"Noto Sans KR",sans-serif;font-size:13px;font-weight:500}
+
+/* responsive */
+@media(max-width:520px){
+  .pg{padding:20px 16px 72px}
+  .rh-t h1{font-size:24px}
+  .story-box{padding:16px 18px;font-size:17px}
+  .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
+}
+@media print{.dnav{display:none!important}.pfoot{display:none}}
+</style>
+</head><body>
+
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
+<a class="pv" href="glass-005.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
+<a class="logo" href="../../index.html#reading-intermediate" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reading</a>
+<a class="nx" href="glass-007.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
+</nav>
+
+<div class="sheet">
+<div class="pg">
+<div class="pfoot"><span>&#169; Cheese English. All rights reserved.</span></div>
+
+<header class="rh">
+<div class="rh-tag">LESSON<b>6</b></div>
+<div class="rh-t">
+<h1>The Talking Flowers</h1>
+<div class="rsub" style="display:flex;align-items:center;gap:8px">말하는 꽃들<span style="flex:1"></span>
+<div class="audio-bar" data-say="The Talking Flowers Alice tried the path once more, and this time she came to a large flower bed. It had a border of daisies, and a willow tree was growing in the middle. &quot;Oh, Tiger-lily,&quot; said Alice to a tall flower that was waving gently in the wind, &quot;I wish you could talk!&quot; &quot;We can talk,&quot; said the Tiger-lily, &quot;when there&#x27;s anybody worth talking to.&quot; Alice was so surprised that she couldn&#x27;t speak for a minute. It quite took her breath away. At last, as the Tiger-lily only went on waving about, she spoke again, in a shy, almost whispering voice. &quot;And can all the flowers talk?&quot; &quot;As well as you can,&quot; said the Tiger-lily. &quot;And a great deal louder.&quot; &quot;It isn&#x27;t polite for us to begin, you know,&quot; said the Rose. &quot;I was really wondering when you would speak! I said to myself, &#x27;Her face has some sense in it, though it&#x27;s not a clever one!&#x27; Still, you&#x27;re the right color, and that goes a long way.&quot; &quot;I don&#x27;t care about the color,&quot; the Tiger-lily said. &quot;If only her petals curled up a little more, she&#x27;d be all right.&quot; Alice didn&#x27;t like being criticized, so she began asking questions. &quot;Aren&#x27;t you sometimes frightened of being planted out here, with nobody to take care of you?&quot; &quot;There&#x27;s the tree in the middle,&quot; said the Rose. &quot;What else is it good for?&quot; &quot;But what could it do if any danger came?&quot; Alice asked. &quot;It could bark,&quot; said the Rose. &quot;It says &#x27;Bough-wough!&#x27;&quot; cried a Daisy. &quot;That&#x27;s why its branches are called boughs!&quot; Then all the daisies began shouting together, until the air was full of little high voices. &quot;Silence, every one of you!&quot; cried the Tiger-lily. It waved itself angrily from side to side, shaking with excitement. &quot;Never mind!&quot; said Alice in a calming voice. She bent down to the daisies, who were just beginning again, and whispered, &quot;If you don&#x27;t hold your tongues, I&#x27;ll pick you!&quot; There was silence in a moment. Several of the pink daisies turned white."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
+</div>
+</div>
+</header>
+
+<div class="story-img"><img src="img/glass-006.png" alt="Lesson 2" onerror="this.parentElement.style.display='none'"></div>
+
+
+<div class="story-box">
+<p>Alice tried the path once more, and this time she came to a large flower bed. It had a border of daisies, and a willow tree was growing in the middle.</p>
+<p>"Oh, Tiger-lily," said Alice to a tall flower that was waving gently in the wind, "I wish you could talk!"</p>
+<p>"We <em>can</em> talk," said the Tiger-lily, "when there's anybody worth talking to."</p>
+<p>Alice was so surprised that she couldn't speak for a minute. It quite took her breath away. At last, as the Tiger-lily only went on waving about, she spoke again, in a shy, almost whispering voice. "And can <em>all</em> the flowers talk?"</p>
+<p>"As well as <em>you</em> can," said the Tiger-lily. "And a great deal louder."</p>
+<p>"It isn't polite for us to begin, you know," said the Rose. "I was really wondering when you would speak! I said to myself, 'Her face has <em>some</em> sense in it, though it's not a clever one!' Still, you're the right color, and that goes a long way."</p>
+<p>"I don't care about the color," the Tiger-lily said. "If only her petals curled up a little more, she'd be all right."</p>
+<p>Alice didn't like being criticized, so she began asking questions. "Aren't you sometimes frightened of being planted out here, with nobody to take care of you?"</p>
+<p>"There's the tree in the middle," said the Rose. "What else is it good for?"</p>
+<p>"But what could it do if any danger came?" Alice asked.</p>
+<p>"It could bark," said the Rose.</p>
+<p>"It says 'Bough-wough!'" cried a Daisy. "That's why its branches are called boughs!"</p>
+<p>Then all the daisies began shouting together, until the air was full of little high voices. "Silence, every one of you!" cried the Tiger-lily. It waved itself angrily from side to side, shaking with excitement.</p>
+<p>"Never mind!" said Alice in a calming voice. She bent down to the daisies, who were just beginning again, and whispered, "If you don't hold your tongues, I'll pick you!"</p>
+<p>There was silence in a moment. Several of the pink daisies turned white.</p>
+</div>
+
+<h2 class="vocab-title">Words &amp; Phrases</h2>
+<table class="vocab-table">
+<thead><tr><th>English</th><th>Korean</th></tr></thead>
+<tbody>
+<tr><td class="en">flower bed</td><td class="kr">화단</td></tr>
+<tr><td class="en">border</td><td class="kr">가장자리</td></tr>
+<tr><td class="en">daisy</td><td class="kr">데이지</td></tr>
+<tr><td class="en">willow tree</td><td class="kr">버드나무</td></tr>
+<tr><td class="en">worth</td><td class="kr">~할 가치가 있는</td></tr>
+<tr><td class="en">shy</td><td class="kr">수줍은</td></tr>
+<tr><td class="en">polite</td><td class="kr">예의 바른</td></tr>
+<tr><td class="en">sense</td><td class="kr">분별, 지각</td></tr>
+<tr><td class="en">petal</td><td class="kr">꽃잎</td></tr>
+<tr><td class="en">criticize</td><td class="kr">비판하다</td></tr>
+<tr><td class="en">bark</td><td class="kr">짖다</td></tr>
+<tr><td class="en">bough</td><td class="kr">큰 나뭇가지</td></tr>
+<tr><td class="en">excitement</td><td class="kr">흥분</td></tr>
+<tr><td class="en">hold one's tongue</td><td class="kr">입을 다물다</td></tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+<script>
+// TTS audio player
+function abPlay(btn){
+  var bar=btn.closest('.audio-bar');
+  var text=bar.dataset.say;
+  if(!text)return;
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>';return}
+  var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.85;
+  btn.innerHTML='<svg viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="#fff"/><rect x="7" y="2" width="3" height="8" rx="1" fill="#fff"/></svg>';
+  u.onend=function(){btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>'};
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)window.speechSynthesis.cancel()});
+window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel()});
+
+// Swipe navigation
+(function(){
+  var sx,sy;
+  document.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.pageX;sy=t.pageY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.pageX-sx,dy=t.pageY-sy;
+    if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.5)return;
+    var links=document.querySelectorAll('.dnav a');
+    for(var i=0;i<links.length;i++){
+      if(dx<0&&/Next|목차/.test(links[i].textContent)){links[i].click();return}
+      if(dx>0&&/Prev|Back/.test(links[i].textContent)){links[i].click();return}
+    }
+  },{passive:true});
+})();
+</script>
+</body></html>
