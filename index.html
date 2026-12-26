@@ -242,6 +242,12 @@ body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-b)}
   height:calc(100vh - 56px);/* topnav 56px */
   display:block;background:var(--bg);
 }
+#page-reading-view{position:relative}
+#reading-frame{
+  width:100%;border:none;
+  height:calc(100vh - 56px);
+  display:block;background:#e9e4d6;
+}
 
 /* ── 강의 목록 테이블 ── */
 .lessons-wrap{max-width:794px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:18px}
@@ -2958,6 +2964,11 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
   </div>
 </section>
 
+<!-- ══ 원서읽기 세부 보기 (iframe) ══ -->
+<section class="page" id="page-reading-view">
+  <iframe id="reading-frame" src="about:blank"></iframe>
+</section>
+
 <!-- ══ 캐릭터 ══ -->
 <section class="page" id="page-coming">
 <div class="goods">
@@ -3087,7 +3098,7 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
     var el=document.getElementById('page-'+id);
     if(el) el.classList.add('active');
     // lesson-view일 때 네비는 lessons 활성
-    var navId=(id==='lesson-view')?'lessons':id;
+    var navId=(id==='lesson-view')?'lessons':(id==='reading-view')?'reading':id;
     navLinks.forEach(function(a){
       if(a.dataset.page===navId) a.classList.add('active');
       else a.classList.remove('active');
@@ -3096,6 +3107,10 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
     if(id!=='lesson-view'){
       var f=document.getElementById('lesson-frame');
       if(f) f.src='about:blank';
+    }
+    if(id!=='reading-view'){
+      var rf=document.getElementById('reading-frame');
+      if(rf) rf.src='about:blank';
     }
     // 모바일 메뉴 닫기
     mobileMenu.classList.remove('open');
@@ -3217,12 +3232,23 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
   var tocSub=document.getElementById('toc-sub');
   var tocBody=document.getElementById('toc-body');
   var tocBack=document.getElementById('toc-close');
+  var readingFrame=document.getElementById('reading-frame');
   function openBook(bookId){
     var bd=document.getElementById('bd-'+bookId);
     if(!bd)return;
     tocTitle.textContent=bd.querySelector('.bd-title').textContent;
     tocSub.textContent=bd.querySelector('.bd-sub').textContent;
     tocBody.innerHTML=bd.querySelector('table').outerHTML;
+    // TOC 링크 클릭 → iframe으로 열기
+    tocBody.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        readingFrame.src=this.getAttribute('href');
+        closeBook();
+        showPage('reading-view');
+        history.replaceState(null,'','#reading-view');
+      });
+    });
     tocOverlay.classList.add('active');
     document.body.style.overflow='hidden';
   }
@@ -3231,11 +3257,28 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(-
     document.body.style.overflow='';
   }
   books.forEach(function(b){b.addEventListener('click',function(){openBook(b.dataset.book)})});
+  // 원서읽기 iframe 메시지 처리
+  window.addEventListener('message',function(e){
+    if(!e.data)return;
+    if(e.data.type==='openBookToc'){
+      openBook(e.data.bookId);
+    } else if(e.data.type==='goReading'){
+      showPage('reading');
+      history.replaceState(null,'','#reading');
+    }
+  });
   tocBack.addEventListener('click',closeBook);
   tocOverlay.addEventListener('click',function(e){if(e.target===tocOverlay)closeBook()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tocOverlay.classList.contains('active'))closeBook()});
   function readingHash(){
-    var m=location.hash.match(/^#reading-(basic|intermediate|advanced)$/);
+    var h=location.hash;
+    var bm=h.match(/^#book-(.+)$/);
+    if(bm){
+      document.getElementById('page-reading').scrollIntoView();
+      openBook(bm[1]);
+      return;
+    }
+    var m=h.match(/^#reading-(basic|intermediate|advanced)$/);
     if(m){document.getElementById('page-reading').scrollIntoView()}
   }
   readingHash();
