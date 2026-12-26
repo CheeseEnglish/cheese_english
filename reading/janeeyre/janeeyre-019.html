@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" sizes="192x192" href="../../images/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Jane Eyre 19 – Mr. Rochester</title>
+<style>
+:root{color-scheme:light only}@media(prefers-color-scheme:dark){html,body{filter:none!important;background:#e9e4d6!important}}html{background:#e9e4d6}
+body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.sheet{width:794px;max-width:100%;margin:0 auto}
+.pg{box-sizing:border-box;padding:32px 40px 72px;background:#FFF8E7;color:#2B2D42;font-size:18px;line-height:1.7;display:flex;flex-direction:column;gap:20px;position:relative;min-height:100vh}
+
+/* header */
+.rh{display:flex;align-items:center;gap:16px;margin:0}
+.rh-tag{flex:none;background:#E67E22;color:#fff;font-weight:700;font-size:16px;letter-spacing:1px;border-radius:14px;padding:10px 16px;text-align:center;line-height:1.1}
+.rh-tag b{display:block;font-size:28px;letter-spacing:0}
+.rh-t{min-width:0;flex:1}
+.rh-t h1{margin:0;font-size:32px;line-height:1.2;font-weight:700;color:#3B2A20}
+.rh-t .rsub{margin:4px 0 0;font-size:15px;color:#7A6656}
+
+/* image */
+.story-img{text-align:center;margin:0}
+.story-img img{width:100%;max-width:480px;border-radius:18px;border:4px solid #6B4E37;display:block;margin:0 auto}
+
+/* story */
+.story-box{background:#fff;border:4px solid #6B4E37;border-radius:22px;padding:24px 28px;font-size:19px;line-height:1.8;color:#2B2D42}
+.story-box p{margin:0 0 14px}
+.story-box p:last-child{margin:0}
+
+/* vocab */
+.vocab-title{font-size:24px;font-weight:700;color:#E67E22;margin:0}
+.vocab-table{width:100%;border-collapse:collapse;background:#fff;border:4px solid #6B4E37;border-radius:22px;overflow:hidden}
+.vocab-table th{background:#E67E22;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.vocab-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.vocab-table tr:hover td{background:#FFF8E7}
+.vocab-table .en{font-weight:600;color:#2B2D42}
+.vocab-table .kr{color:#7A6656}
+
+/* audio bar */
+.audio-bar{display:flex;align-items:center;gap:5px;background:transparent;border-radius:10px;padding:3px 8px 3px 5px;flex:none}
+.audio-bar .ab-play{width:24px;height:24px;border-radius:50%;background:#E67E22;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.audio-bar .ab-play svg{width:11px;height:11px}
+.audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
+.audio-bar .ab-track-fill{height:100%;width:0%;background:#E67E22;border-radius:2px}
+.audio-bar .ab-time{font-family:'Fredoka',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+/* emoji */
+
+/* footer */
+.pfoot{position:absolute;left:0;right:0;bottom:0;height:40px;background:#e9e4d6;color:#3B2A20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 40px;font-family:Fredoka,"Noto Sans KR",sans-serif;font-size:13px;font-weight:500}
+
+/* responsive */
+@media(max-width:520px){
+  .pg{padding:20px 16px 72px}
+  .rh-t h1{font-size:24px}
+  .story-box{padding:16px 18px;font-size:17px}
+  .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
+}
+@media print{.dnav{display:none!important}.pfoot{display:none}}
+</style>
+</head><body>
+
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
+<a class="pv" href="janeeyre-018.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
+<a class="logo" href="../../index.html#reading-advanced" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reading</a>
+<a class="nx" href="janeeyre-020.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
+</nav>
+
+<div class="sheet">
+<div class="pg">
+<div class="pfoot"><span>&#169; Cheese English. All rights reserved.</span></div>
+
+<header class="rh">
+<div class="rh-tag">LESSON<b>19</b></div>
+<div class="rh-t">
+<h1>Mr. Rochester</h1>
+<div class="rsub" style="display:flex;align-items:center;gap:8px">로체스터 씨<span style="flex:1"></span>
+<div class="audio-bar" data-say="Mr. Rochester The next evening, Mr. Rochester sent for Adèle and me to have tea with him. &quot;Change your dress,&quot; said Mrs. Fairfax. &quot;I&#x27;ll help you.&quot; I put on my best dress—a black silk—and my only ornament, a small pearl brooch Miss Temple had given me. I followed Mrs. Fairfax into the dining room. Mr. Rochester was lying on a couch with his injured foot on a cushion. He was looking at Adèle and his dog. I recognized his decisive nose, his grim mouth, and his square forehead. He did not get up or even look at me. &quot;Here is Miss Eyre, sir,&quot; said Mrs. Fairfax. &quot;Let Miss Eyre be seated,&quot; he said, without taking his eyes off the dog. I didn&#x27;t mind. His rudeness gave me freedom. I sat down calmly. After tea, he said, &quot;Come to the fire.&quot; Then he looked at me. &quot;You have been in my house three months?&quot; &quot;Yes, sir.&quot; &quot;And you came from—?&quot; &quot;From Lowood School.&quot; &quot;Ah! A charitable institution. How long were you there?&quot; &quot;Eight years.&quot; &quot;Eight years! You must be tenacious of life. No wonder you have rather the look of another world. When you came on me in the lane last night, I thought of fairy tales. I almost thought you had bewitched my horse.&quot; &quot;I don&#x27;t think I had anything to do with it, sir,&quot; I said. &quot;Who are your parents?&quot; &quot;I have none.&quot; &quot;Where are your relatives?&quot; &quot;I have none that I ever saw.&quot; &quot;And who recommended you to come here?&quot; &quot;I advertised, and Mrs. Fairfax answered.&quot; &quot;Adèle has shown me some of your drawings,&quot; he said. &quot;I don&#x27;t know if they&#x27;re entirely your own. Bring me your portfolio.&quot; I brought it. He looked at the paintings one by one. They were strange pictures I had imagined: a dark sea with a drowned body; the evening star rising above a hill, in the shape of a woman; and a great iceberg under the northern lights, with a head resting against it. &quot;Were you happy when you painted these?&quot; he asked. &quot;I was absorbed, sir. Yes, I was happy. Painting them was one of the keenest pleasures I have ever known.&quot; &quot;That is not saying much. Your pleasures, by your own account, have been few. Did you feel satisfied with the results?&quot; &quot;Far from it. I imagined something I couldn&#x27;t fully express.&quot; &quot;Well, you have caught the shadow of your thought, but no more. The drawings are strange for a schoolgirl. Where did you see that sea? And those eyes in the evening star—who taught you to paint wind?&quot; He put the paintings away. &quot;It&#x27;s nine o&#x27;clock, Miss Eyre. Adèle should be in bed. Good night.&quot; Later, Mrs. Fairfax said, &quot;He is rather changeable and abrupt. You mustn&#x27;t mind. He has had family troubles. Years ago, his father and his older brother arranged things so that he would not get much money. They wanted to keep the property together. He quarreled with them and left home. For years he has led an unsettled life. He never stays at Thornfield long.&quot;"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
+</div>
+</div>
+</header>
+
+<div class="story-img"><img src="img/janeeyre-019.png" alt="Lesson 2" onerror="this.parentElement.style.display='none'"></div>
+
+
+<div class="story-box">
+<p>The next evening, Mr. Rochester sent for Adèle and me to have tea with him. "Change your dress," said Mrs. Fairfax. "I'll help you."</p>
+<p>I put on my best dress—a black silk—and my only ornament, a small pearl brooch Miss Temple had given me. I followed Mrs. Fairfax into the dining room. Mr. Rochester was lying on a couch with his injured foot on a cushion. He was looking at Adèle and his dog. I recognized his decisive nose, his grim mouth, and his square forehead. He did not get up or even look at me.</p>
+<p>"Here is Miss Eyre, sir," said Mrs. Fairfax.</p>
+<p>"Let Miss Eyre be seated," he said, without taking his eyes off the dog. I didn't mind. His rudeness gave me freedom. I sat down calmly.</p>
+<p>After tea, he said, "Come to the fire." Then he looked at me. "You have been in my house three months?"</p>
+<p>"Yes, sir."</p>
+<p>"And you came from—?"</p>
+<p>"From Lowood School."</p>
+<p>"Ah! A charitable institution. How long were you there?"</p>
+<p>"Eight years."</p>
+<p>"Eight years! You must be tenacious of life. No wonder you have rather the look of another world. When you came on me in the lane last night, I thought of fairy tales. I almost thought you had bewitched my horse."</p>
+<p>"I don't think I had anything to do with it, sir," I said.</p>
+<p>"Who are your parents?"</p>
+<p>"I have none."</p>
+<p>"Where are your relatives?"</p>
+<p>"I have none that I ever saw."</p>
+<p>"And who recommended you to come here?"</p>
+<p>"I advertised, and Mrs. Fairfax answered."</p>
+<p>"Adèle has shown me some of your drawings," he said. "I don't know if they're entirely your own. Bring me your portfolio."</p>
+<p>I brought it. He looked at the paintings one by one. They were strange pictures I had imagined: a dark sea with a drowned body; the evening star rising above a hill, in the shape of a woman; and a great iceberg under the northern lights, with a head resting against it.</p>
+<p>"Were you happy when you painted these?" he asked.</p>
+<p>"I was absorbed, sir. Yes, I was happy. Painting them was one of the keenest pleasures I have ever known."</p>
+<p>"That is not saying much. Your pleasures, by your own account, have been few. Did you feel satisfied with the results?"</p>
+<p>"Far from it. I imagined something I couldn't fully express."</p>
+<p>"Well, you have caught the shadow of your thought, but no more. The drawings are strange for a schoolgirl. Where did you see that sea? And those eyes in the evening star—who taught you to paint wind?" He put the paintings away. "It's nine o'clock, Miss Eyre. Adèle should be in bed. Good night."</p>
+<p>Later, Mrs. Fairfax said, "He is rather changeable and abrupt. You mustn't mind. He has had family troubles. Years ago, his father and his older brother arranged things so that he would not get much money. They wanted to keep the property together. He quarreled with them and left home. For years he has led an unsettled life. He never stays at Thornfield long."</p>
+</div>
+
+<h2 class="vocab-title">Words &amp; Phrases</h2>
+<table class="vocab-table">
+<thead><tr><th>English</th><th>Korean</th></tr></thead>
+<tbody>
+<tr><td class="en">send for ~</td><td class="kr">~를 부르러 보내다</td></tr>
+<tr><td class="en">ornament</td><td class="kr">장신구</td></tr>
+<tr><td class="en">brooch</td><td class="kr">브로치</td></tr>
+<tr><td class="en">decisive</td><td class="kr">단호해 보이는</td></tr>
+<tr><td class="en">grim</td><td class="kr">엄한, 굳은</td></tr>
+<tr><td class="en">charitable</td><td class="kr">자선의</td></tr>
+<tr><td class="en">tenacious of life</td><td class="kr">생명력이 끈질긴</td></tr>
+<tr><td class="en">bewitch</td><td class="kr">마법을 걸다</td></tr>
+<tr><td class="en">portfolio</td><td class="kr">작품집, 화첩</td></tr>
+<tr><td class="en">iceberg</td><td class="kr">빙산</td></tr>
+<tr><td class="en">keen</td><td class="kr">강렬한</td></tr>
+<tr><td class="en">by one's own account</td><td class="kr">본인 말에 따르면</td></tr>
+<tr><td class="en">changeable</td><td class="kr">변덕스러운</td></tr>
+<tr><td class="en">abrupt</td><td class="kr">퉁명스러운, 무뚝뚝한</td></tr>
+<tr><td class="en">quarrel</td><td class="kr">다투다</td></tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+<script>
+// TTS audio player
+function abPlay(btn){
+  var bar=btn.closest('.audio-bar');
+  var text=bar.dataset.say;
+  if(!text)return;
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>';return}
+  var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.85;
+  btn.innerHTML='<svg viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="#fff"/><rect x="7" y="2" width="3" height="8" rx="1" fill="#fff"/></svg>';
+  u.onend=function(){btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>'};
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)window.speechSynthesis.cancel()});
+window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel()});
+
+// Swipe navigation
+(function(){
+  var sx,sy;
+  document.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.pageX;sy=t.pageY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.pageX-sx,dy=t.pageY-sy;
+    if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.5)return;
+    var links=document.querySelectorAll('.dnav a');
+    for(var i=0;i<links.length;i++){
+      if(dx<0&&/Next|목차/.test(links[i].textContent)){links[i].click();return}
+      if(dx>0&&/Prev|Back/.test(links[i].textContent)){links[i].click();return}
+    }
+  },{passive:true});
+})();
+</script>
+</body></html>
