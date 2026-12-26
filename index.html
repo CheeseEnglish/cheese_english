@@ -280,6 +280,8 @@ tr[hidden]{display:none}
 .shelf{display:flex;gap:14px;padding:10px 16px 0;flex-wrap:wrap;min-height:130px;align-items:flex-end}
 .shelf-board{height:14px;background:linear-gradient(180deg,#c89660 0%,#a07040 50%,#7a5530 100%);border-radius:0 0 6px 6px;box-shadow:0 4px 10px rgba(0,0,0,.18);margin:0 -4px}
 .book{width:90px;height:125px;border-radius:3px 6px 6px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px;text-align:center;position:relative;box-shadow:3px 3px 8px rgba(0,0,0,.3),-1px 0 3px rgba(0,0,0,.15);transition:transform .25s,box-shadow .25s;background-color:var(--bk,#5C7AEA);background-size:cover;background-position:center}
+.book{isolation:isolate}
+.book::before{content:'';position:absolute;inset:45% 0 0;z-index:-1;border-radius:0 0 6px 3px;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.62) 32%,rgba(0,0,0,.72) 100%)}
 .book:hover{transform:translateY(-8px) scale(1.04);box-shadow:4px 8px 16px rgba(0,0,0,.3)}
 .book:active{transform:translateY(-5px) scale(1.02)}
 .book-spine{position:absolute;left:0;top:0;bottom:0;width:5px;background:rgba(0,0,0,.25);border-radius:3px 0 0 3px}
