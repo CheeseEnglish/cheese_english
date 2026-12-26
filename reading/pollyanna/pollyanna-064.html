@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" sizes="192x192" href="../../images/icon-192.png">
+<title>Pollyanna 64 – It Was Your Mother</title>
+<style>
+:root{color-scheme:light only}@media(prefers-color-scheme:dark){html,body{filter:none!important;background:#e9e4d6!important}}html{background:#e9e4d6}
+body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.sheet{width:794px;max-width:100%;margin:0 auto}
+.pg{box-sizing:border-box;padding:32px 40px 72px;background:#FFF8E7;color:#2B2D42;font-size:18px;line-height:1.7;display:flex;flex-direction:column;gap:20px;position:relative;min-height:100vh}
+
+/* header */
+.rh{display:flex;align-items:center;gap:16px;margin:0}
+.rh-tag{flex:none;background:#E67E22;color:#fff;font-weight:700;font-size:16px;letter-spacing:1px;border-radius:14px;padding:10px 16px;text-align:center;line-height:1.1}
+.rh-tag b{display:block;font-size:28px;letter-spacing:0}
+.rh-t{min-width:0;flex:1}
+.rh-t h1{margin:0;font-size:32px;line-height:1.2;font-weight:700;color:#3B2A20}
+.rh-t .rsub{margin:4px 0 0;font-size:15px;color:#7A6656}
+
+/* image */
+.story-img{text-align:center;margin:0}
+.story-img img{width:100%;max-width:480px;border-radius:18px;border:4px solid #6B4E37;display:block;margin:0 auto}
+
+/* story */
+.story-box{background:#fff;border:4px solid #6B4E37;border-radius:22px;padding:24px 28px;font-size:19px;line-height:1.8;color:#2B2D42}
+.story-box p{margin:0 0 14px}
+.story-box p:last-child{margin:0}
+
+/* vocab */
+.vocab-title{font-size:24px;font-weight:700;color:#E67E22;margin:0}
+.vocab-table{width:100%;border-collapse:collapse;background:#fff;border:4px solid #6B4E37;border-radius:22px;overflow:hidden}
+.vocab-table th{background:#E67E22;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.vocab-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.vocab-table tr:hover td{background:#FFF8E7}
+.vocab-table .en{font-weight:600;color:#2B2D42}
+.vocab-table .kr{color:#7A6656}
+
+/* audio bar */
+.audio-bar{display:flex;align-items:center;gap:5px;background:transparent;border-radius:10px;padding:3px 8px 3px 5px;flex:none}
+.audio-bar .ab-play{width:24px;height:24px;border-radius:50%;background:#E67E22;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.audio-bar .ab-play svg{width:11px;height:11px}
+.audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
+.audio-bar .ab-track-fill{height:100%;width:0%;background:#E67E22;border-radius:2px}
+.audio-bar .ab-time{font-family:'Fredoka',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+/* emoji */
+
+/* footer */
+.pfoot{position:absolute;left:0;right:0;bottom:0;height:40px;background:#e9e4d6;color:#3B2A20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 40px;font-family:Fredoka,"Noto Sans KR",sans-serif;font-size:13px;font-weight:500}
+
+/* responsive */
+@media(max-width:520px){
+  .pg{padding:20px 16px 72px}
+  .rh-t h1{font-size:24px}
+  .story-box{padding:16px 18px;font-size:17px}
+  .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
+}
+@media print{.dnav{display:none!important}.pfoot{display:none}}
+</style>
+</head><body>
+
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
+<a class="pv" href="pollyanna-063.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
+<a class="logo" href="../../index.html#reading-intermediate" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reading</a>
+<a class="nx" href="pollyanna-065.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
+</nav>
+
+<div class="sheet">
+<div class="pg">
+<div class="pfoot"><span>&#169; Cheese English. All rights reserved.</span></div>
+
+<header class="rh">
+<div class="rh-tag">LESSON<b>64</b></div>
+<div class="rh-t">
+<h1>It Was Your Mother</h1>
+<div class="rsub" style="display:flex;align-items:center;gap:8px">그건 네 엄마였단다<span style="flex:1"></span>
+<div class="audio-bar" data-say="It Was Your Mother. That afternoon, Mr. Pendleton was waiting for her. He looked very nervous. &quot;Pollyanna,&quot; he said right away, &quot;I was awake all night, thinking about what you said. Why do you think that I wanted your Aunt Polly&#x27;s hand and heart?&quot; &quot;Because you were sweethearts once! And I was so glad that you still love her.&quot; &quot;Sweethearts? Your Aunt Polly and me?&quot; He sounded so surprised that Pollyanna&#x27;s eyes grew big. &quot;But Nancy said so!&quot; The man gave a short laugh. &quot;Then I&#x27;m afraid that Nancy doesn&#x27;t know.&quot; &quot;You weren&#x27;t sweethearts?&quot; &quot;Never!&quot; &quot;And it isn&#x27;t going to end like a book?&quot; Pollyanna almost cried. &quot;Oh, dear! And it was all going so well! I&#x27;d have been so glad to come here with Aunt Polly.&quot; &quot;And now you won&#x27;t come?&quot; he asked, looking out the window. &quot;I can&#x27;t. I&#x27;m Aunt Polly&#x27;s.&quot; He turned back to her. &quot;Before you were hers, Pollyanna, you were your mother&#x27;s. And it was your mother&#x27;s hand and heart that I wanted, long ago.&quot; &quot;My mother&#x27;s!&quot; &quot;Yes. I didn&#x27;t plan to tell you, but maybe it&#x27;s better this way.&quot; His face was very white. &quot;I loved your mother, but she didn&#x27;t love me. She went away with your father. After that, the whole world turned black for me. For many years, I&#x27;ve been a cross, lonely old man. And I&#x27;m not even sixty yet! &quot;Then one day, you danced into my life, like one of those prisms you love. You filled my dark old world with your bright colors. When I found out who you were, I thought I couldn&#x27;t stand to see you again. You made me think of your mother. But I needed you. And now I want you here always. Won&#x27;t you come, Pollyanna?&quot; Pollyanna&#x27;s eyes were full of tears. &quot;But, Mr. Pendleton,&quot; she said, &quot;what about Aunt Polly?&quot;"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
+</div>
+</div>
+</header>
+
+<div class="story-img"><img src="pollyanna-064.png" alt="Lesson 64" onerror="this.parentElement.style.display='none'"></div>
+
+
+<div class="story-box">
+<p>That afternoon, Mr. Pendleton was waiting for her. He looked very nervous.</p>
+<p>"Pollyanna," he said right away, "I was awake all night, thinking about what you said. Why do you think that I wanted your Aunt Polly's hand and heart?"</p>
+<p>"Because you were sweethearts once! And I was so glad that you still love her."</p>
+<p>"Sweethearts? Your Aunt Polly and <em>me</em>?"</p>
+<p>He sounded so surprised that Pollyanna's eyes grew big. "But Nancy said so!"</p>
+<p>The man gave a short laugh. "Then I'm afraid that Nancy doesn't know."</p>
+<p>"You <em>weren't</em> sweethearts?"</p>
+<p>"Never!"</p>
+<p>"And it isn't going to end like a book?" Pollyanna almost cried. "Oh, dear! And it was all going so well! I'd have been so glad to come here with Aunt Polly."</p>
+<p>"And now you won't come?" he asked, looking out the window.</p>
+<p>"I can't. I'm Aunt Polly's."</p>
+<p>He turned back to her. "Before you were hers, Pollyanna, you were your mother's. And it was your <em>mother's</em> hand and heart that I wanted, long ago."</p>
+<p>"My <em>mother's</em>!"</p>
+<p>"Yes. I didn't plan to tell you, but maybe it's better this way." His face was very white. "I loved your mother, but she didn't love me. She went away with your father. After that, the whole world turned black for me. For many years, I've been a cross, lonely old man. And I'm not even sixty yet!</p>
+<p>"Then one day, you danced into my life, like one of those prisms you love. You filled my dark old world with your bright colors. When I found out who you were, I thought I couldn't stand to see you again. You made me think of your mother. But I needed you. And now I want you here always. Won't you come, Pollyanna?"</p>
+<p>Pollyanna's eyes were full of tears.</p>
+<p>"But, Mr. Pendleton," she said, "what about Aunt Polly?"</p>
+</div>
+
+<h2 class="vocab-title">Words &amp; Phrases</h2>
+<table class="vocab-table">
+<thead><tr><th>English</th><th>Korean</th></tr></thead>
+<tbody>
+<tr><td class="en">nervous</td><td class="kr">초조한, 긴장한</td></tr>
+<tr><td class="en">awake</td><td class="kr">깨어 있는</td></tr>
+<tr><td class="en">I'm afraid that ~</td><td class="kr">유감이지만 ~이다</td></tr>
+<tr><td class="en">go well</td><td class="kr">잘 되어 가다</td></tr>
+<tr><td class="en">Before you were hers</td><td class="kr">네가 그녀의 아이가 되기 전에</td></tr>
+<tr><td class="en">plan to ~</td><td class="kr">~할 계획이다</td></tr>
+<tr><td class="en">can't stand to ~ (couldn't)</td><td class="kr">~하는 것을 견딜 수 없다</td></tr>
+<tr><td class="en">fill A with B</td><td class="kr">A를 B로 가득 채우다</td></tr>
+<tr><td class="en">make someone think of ~ (made)</td><td class="kr">~를 떠올리게 하다</td></tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+<script>
+// TTS audio player
+function abPlay(btn){
+  var bar=btn.closest('.audio-bar');
+  var text=bar.dataset.say;
+  if(!text)return;
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>';return}
+  var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.85;
+  btn.innerHTML='<svg viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="#fff"/><rect x="7" y="2" width="3" height="8" rx="1" fill="#fff"/></svg>';
+  u.onend=function(){btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>'};
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)window.speechSynthesis.cancel()});
+window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel()});
+
+// Swipe navigation
+(function(){
+  var sx,sy;
+  document.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.pageX;sy=t.pageY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.pageX-sx,dy=t.pageY-sy;
+    if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.5)return;
+    var links=document.querySelectorAll('.dnav a');
+    for(var i=0;i<links.length;i++){
+      if(dx<0&&/Next|목차/.test(links[i].textContent)){links[i].click();return}
+      if(dx>0&&/Prev|Back/.test(links[i].textContent)){links[i].click();return}
+    }
+  },{passive:true});
+})();
+</script>
+</body></html>

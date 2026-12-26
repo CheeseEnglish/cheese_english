@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" sizes="192x192" href="../../images/icon-192.png">
+<title>Pollyanna 23 – The Man</title>
+<style>
+:root{color-scheme:light only}@media(prefers-color-scheme:dark){html,body{filter:none!important;background:#e9e4d6!important}}html{background:#e9e4d6}
+body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.sheet{width:794px;max-width:100%;margin:0 auto}
+.pg{box-sizing:border-box;padding:32px 40px 72px;background:#FFF8E7;color:#2B2D42;font-size:18px;line-height:1.7;display:flex;flex-direction:column;gap:20px;position:relative;min-height:100vh}
+
+/* header */
+.rh{display:flex;align-items:center;gap:16px;margin:0}
+.rh-tag{flex:none;background:#E67E22;color:#fff;font-weight:700;font-size:16px;letter-spacing:1px;border-radius:14px;padding:10px 16px;text-align:center;line-height:1.1}
+.rh-tag b{display:block;font-size:28px;letter-spacing:0}
+.rh-t{min-width:0;flex:1}
+.rh-t h1{margin:0;font-size:32px;line-height:1.2;font-weight:700;color:#3B2A20}
+.rh-t .rsub{margin:4px 0 0;font-size:15px;color:#7A6656}
+
+/* image */
+.story-img{text-align:center;margin:0}
+.story-img img{width:100%;max-width:480px;border-radius:18px;border:4px solid #6B4E37;display:block;margin:0 auto}
+
+/* story */
+.story-box{background:#fff;border:4px solid #6B4E37;border-radius:22px;padding:24px 28px;font-size:19px;line-height:1.8;color:#2B2D42}
+.story-box p{margin:0 0 14px}
+.story-box p:last-child{margin:0}
+
+/* vocab */
+.vocab-title{font-size:24px;font-weight:700;color:#E67E22;margin:0}
+.vocab-table{width:100%;border-collapse:collapse;background:#fff;border:4px solid #6B4E37;border-radius:22px;overflow:hidden}
+.vocab-table th{background:#E67E22;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.vocab-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.vocab-table tr:hover td{background:#FFF8E7}
+.vocab-table .en{font-weight:600;color:#2B2D42}
+.vocab-table .kr{color:#7A6656}
+
+/* audio bar */
+.audio-bar{display:flex;align-items:center;gap:5px;background:transparent;border-radius:10px;padding:3px 8px 3px 5px;flex:none}
+.audio-bar .ab-play{width:24px;height:24px;border-radius:50%;background:#E67E22;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.audio-bar .ab-play svg{width:11px;height:11px}
+.audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
+.audio-bar .ab-track-fill{height:100%;width:0%;background:#E67E22;border-radius:2px}
+.audio-bar .ab-time{font-family:'Fredoka',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+/* emoji */
+
+/* footer */
+.pfoot{position:absolute;left:0;right:0;bottom:0;height:40px;background:#e9e4d6;color:#3B2A20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 40px;font-family:Fredoka,"Noto Sans KR",sans-serif;font-size:13px;font-weight:500}
+
+/* responsive */
+@media(max-width:520px){
+  .pg{padding:20px 16px 72px}
+  .rh-t h1{font-size:24px}
+  .story-box{padding:16px 18px;font-size:17px}
+  .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
+}
+@media print{.dnav{display:none!important}.pfoot{display:none}}
+</style>
+</head><body>
+
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
+<a class="pv" href="pollyanna-022.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
+<a class="logo" href="../../index.html#reading-intermediate" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reading</a>
+<a class="nx" href="pollyanna-024.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
+</nav>
+
+<div class="sheet">
+<div class="pg">
+<div class="pfoot"><span>&#169; Cheese English. All rights reserved.</span></div>
+
+<header class="rh">
+<div class="rh-tag">LESSON<b>23</b></div>
+<div class="rh-t">
+<h1>The Man</h1>
+<div class="rsub" style="display:flex;align-items:center;gap:8px">그 아저씨<span style="flex:1"></span>
+<div class="audio-bar" data-say="The Man. Soon life in the Harrington house settled down. Pollyanna sewed, practiced the piano, read aloud, and learned to cook. But she also got time to &quot;just live.&quot; Almost every afternoon, from two to six, she could do what she liked. Was this free time for Pollyanna? Or was it to give Aunt Polly a rest from Pollyanna? Nobody was quite sure. There were no other children near the house, but Pollyanna didn&#x27;t mind. &quot;I&#x27;m happy just to walk around and watch the people,&quot; she told Nancy. &quot;I love people. Don&#x27;t you?&quot; &quot;Not all of them,&quot; said Nancy. On these walks, Pollyanna often saw the Man. That&#x27;s what she called him. She might meet ten other men on the same day, but only this one was the Man. He wore a long black coat and a tall silk hat. His face was pale, and his hair was a little gray. He walked fast, with his back very straight, and he was always alone. Pollyanna felt sorry for him. So one day, she spoke to him. &quot;How do you do, sir? Isn&#x27;t it a nice day?&quot; The man looked around quickly. &quot;Are you talking to me?&quot; he asked in a sharp voice. &quot;Yes, sir,&quot; said Pollyanna with a big smile. &quot;I said it&#x27;s a nice day.&quot; &quot;Eh? Oh! Humph!&quot; said the man, and he walked on. Pollyanna laughed. What a funny man! The next day, she saw him again. &quot;It isn&#x27;t quite as nice as yesterday, but it&#x27;s pretty nice!&quot; she called. &quot;Eh? Oh! Humph!&quot; said the man. The third time, the man stopped. &quot;Look here, child. Who are you, and why do you talk to me every day?&quot; &quot;I&#x27;m Pollyanna Whittier, and I thought you looked lonely. I&#x27;m so glad you stopped! Now you know my name, but I don&#x27;t know yours yet.&quot; &quot;Well, of all the...&quot; The man didn&#x27;t finish. He walked away faster than ever. Pollyanna watched him go. &quot;That was only half of an introduction,&quot; she said to herself. (Pollyanna lives in a small town in a story. In real life, tell a grown-up you trust before you talk to a stranger.)"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
+</div>
+</div>
+</header>
+
+<div class="story-img"><img src="pollyanna-023.png" alt="Lesson 23" onerror="this.parentElement.style.display='none'"></div>
+
+
+<div class="story-box">
+<p>Soon life in the Harrington house settled down. Pollyanna sewed, practiced the piano, read aloud, and learned to cook. But she also got time to "just live." Almost every afternoon, from two to six, she could do what she liked.</p>
+<p>Was this free time for Pollyanna? Or was it to give Aunt Polly a rest <em>from</em> Pollyanna? Nobody was quite sure.</p>
+<p>There were no other children near the house, but Pollyanna didn't mind.</p>
+<p>"I'm happy just to walk around and watch the people," she told Nancy. "I love people. Don't you?"</p>
+<p>"Not <em>all</em> of them," said Nancy.</p>
+<p>On these walks, Pollyanna often saw the Man. That's what she called him. She might meet ten other men on the same day, but only this one was <em>the Man</em>. He wore a long black coat and a tall silk hat. His face was pale, and his hair was a little gray. He walked fast, with his back very straight, and he was always alone. Pollyanna felt sorry for him. So one day, she spoke to him.</p>
+<p>"How do you do, sir? Isn't it a nice day?"</p>
+<p>The man looked around quickly. "Are you talking to <em>me</em>?" he asked in a sharp voice.</p>
+<p>"Yes, sir," said Pollyanna with a big smile. "I said it's a nice day."</p>
+<p>"Eh? Oh! Humph!" said the man, and he walked on.</p>
+<p>Pollyanna laughed. What a funny man!</p>
+<p>The next day, she saw him again. "It isn't quite as nice as yesterday, but it's pretty nice!" she called.</p>
+<p>"Eh? Oh! Humph!" said the man.</p>
+<p>The third time, the man stopped.</p>
+<p>"Look here, child. Who are you, and why do you talk to me every day?"</p>
+<p>"I'm Pollyanna Whittier, and I thought you looked lonely. I'm so glad you stopped! Now you know my name, but I don't know yours yet."</p>
+<p>"Well, of all the..." The man didn't finish. He walked away faster than ever.</p>
+<p>Pollyanna watched him go. "That was only <em>half</em> of an introduction," she said to herself.</p>
+<p><em>(Pollyanna lives in a small town in a story. In real life, tell a grown-up you trust before you talk to a stranger.)</em></p>
+</div>
+
+<h2 class="vocab-title">Words &amp; Phrases</h2>
+<table class="vocab-table">
+<thead><tr><th>English</th><th>Korean</th></tr></thead>
+<tbody>
+<tr><td class="en">settle down</td><td class="kr">자리를 잡다, 안정되다</td></tr>
+<tr><td class="en">practice</td><td class="kr">연습하다</td></tr>
+<tr><td class="en">not mind</td><td class="kr">개의치 않다</td></tr>
+<tr><td class="en">pale</td><td class="kr">창백한</td></tr>
+<tr><td class="en">silk hat</td><td class="kr">실크 모자 (옛 신사들의 높은 모자)</td></tr>
+<tr><td class="en">feel sorry for ~ (felt)</td><td class="kr">~를 안쓰럽게 여기다</td></tr>
+<tr><td class="en">Look here.</td><td class="kr">이봐, 이것 봐</td></tr>
+<tr><td class="en">Well, of all the...</td><td class="kr">나 참, 별... (어이없을 때 하다 마는 말)</td></tr>
+<tr><td class="en">introduction</td><td class="kr">소개</td></tr>
+<tr><td class="en">stranger</td><td class="kr">낯선 사람</td></tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+<script>
+// TTS audio player
+function abPlay(btn){
+  var bar=btn.closest('.audio-bar');
+  var text=bar.dataset.say;
+  if(!text)return;
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>';return}
+  var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.85;
+  btn.innerHTML='<svg viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="#fff"/><rect x="7" y="2" width="3" height="8" rx="1" fill="#fff"/></svg>';
+  u.onend=function(){btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>'};
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)window.speechSynthesis.cancel()});
+window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel()});
+
+// Swipe navigation
+(function(){
+  var sx,sy;
+  document.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.pageX;sy=t.pageY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.pageX-sx,dy=t.pageY-sy;
+    if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.5)return;
+    var links=document.querySelectorAll('.dnav a');
+    for(var i=0;i<links.length;i++){
+      if(dx<0&&/Next|목차/.test(links[i].textContent)){links[i].click();return}
+      if(dx>0&&/Prev|Back/.test(links[i].textContent)){links[i].click();return}
+    }
+  },{passive:true});
+})();
+</script>
+</body></html>

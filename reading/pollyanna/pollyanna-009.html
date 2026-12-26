@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" sizes="192x192" href="../../images/icon-192.png">
+<title>Pollyanna 9 – Hello, Aunt Polly</title>
+<style>
+:root{color-scheme:light only}@media(prefers-color-scheme:dark){html,body{filter:none!important;background:#e9e4d6!important}}html{background:#e9e4d6}
+body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.sheet{width:794px;max-width:100%;margin:0 auto}
+.pg{box-sizing:border-box;padding:32px 40px 72px;background:#FFF8E7;color:#2B2D42;font-size:18px;line-height:1.7;display:flex;flex-direction:column;gap:20px;position:relative;min-height:100vh}
+
+/* header */
+.rh{display:flex;align-items:center;gap:16px;margin:0}
+.rh-tag{flex:none;background:#E67E22;color:#fff;font-weight:700;font-size:16px;letter-spacing:1px;border-radius:14px;padding:10px 16px;text-align:center;line-height:1.1}
+.rh-tag b{display:block;font-size:28px;letter-spacing:0}
+.rh-t{min-width:0;flex:1}
+.rh-t h1{margin:0;font-size:32px;line-height:1.2;font-weight:700;color:#3B2A20}
+.rh-t .rsub{margin:4px 0 0;font-size:15px;color:#7A6656}
+
+/* image */
+.story-img{text-align:center;margin:0}
+.story-img img{width:100%;max-width:480px;border-radius:18px;border:4px solid #6B4E37;display:block;margin:0 auto}
+
+/* story */
+.story-box{background:#fff;border:4px solid #6B4E37;border-radius:22px;padding:24px 28px;font-size:19px;line-height:1.8;color:#2B2D42}
+.story-box p{margin:0 0 14px}
+.story-box p:last-child{margin:0}
+
+/* vocab */
+.vocab-title{font-size:24px;font-weight:700;color:#E67E22;margin:0}
+.vocab-table{width:100%;border-collapse:collapse;background:#fff;border:4px solid #6B4E37;border-radius:22px;overflow:hidden}
+.vocab-table th{background:#E67E22;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.vocab-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.vocab-table tr:hover td{background:#FFF8E7}
+.vocab-table .en{font-weight:600;color:#2B2D42}
+.vocab-table .kr{color:#7A6656}
+
+/* audio bar */
+.audio-bar{display:flex;align-items:center;gap:5px;background:transparent;border-radius:10px;padding:3px 8px 3px 5px;flex:none}
+.audio-bar .ab-play{width:24px;height:24px;border-radius:50%;background:#E67E22;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.audio-bar .ab-play svg{width:11px;height:11px}
+.audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
+.audio-bar .ab-track-fill{height:100%;width:0%;background:#E67E22;border-radius:2px}
+.audio-bar .ab-time{font-family:'Fredoka',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+/* emoji */
+
+/* footer */
+.pfoot{position:absolute;left:0;right:0;bottom:0;height:40px;background:#e9e4d6;color:#3B2A20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 40px;font-family:Fredoka,"Noto Sans KR",sans-serif;font-size:13px;font-weight:500}
+
+/* responsive */
+@media(max-width:520px){
+  .pg{padding:20px 16px 72px}
+  .rh-t h1{font-size:24px}
+  .story-box{padding:16px 18px;font-size:17px}
+  .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
+}
+@media print{.dnav{display:none!important}.pfoot{display:none}}
+</style>
+</head><body>
+
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+@media print{.dnav{display:none!important}}</style>
+<nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
+<a class="pv" href="pollyanna-008.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
+<a class="logo" href="../../index.html#reading-intermediate" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reading</a>
+<a class="nx" href="pollyanna-010.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
+</nav>
+
+<div class="sheet">
+<div class="pg">
+<div class="pfoot"><span>&#169; Cheese English. All rights reserved.</span></div>
+
+<header class="rh">
+<div class="rh-tag">LESSON<b>9</b></div>
+<div class="rh-t">
+<h1>Hello, Aunt Polly</h1>
+<div class="rsub" style="display:flex;align-items:center;gap:8px">안녕하세요, 폴리 이모<span style="flex:1"></span>
+<div class="audio-bar" data-say="Hello, Aunt Polly. Miss Polly didn&#x27;t stand up when her niece came in. She looked up from her book and held out one cold hand. &quot;How do you do, Pollyanna? I...&quot; She didn&#x27;t get to finish. Pollyanna flew across the room and threw herself into her aunt&#x27;s lap. &quot;Oh, Aunt Polly, Aunt Polly! I don&#x27;t know how to be glad enough that you let me come and live with you!&quot; she cried. &quot;You don&#x27;t know how lovely it is to have you and Nancy and all this, after having just the Ladies&#x27; Aid!&quot; &quot;I have never met your Ladies&#x27; Aid,&quot; said Miss Polly stiffly. She tried to pull the little fingers off her dress. &quot;Nancy, you may go. Pollyanna, please stand up straight. I don&#x27;t know yet what you look like.&quot; Pollyanna jumped back with a nervous laugh. &quot;No, of course you don&#x27;t. But I&#x27;m not much to look at, because of the freckles. Oh, and I should explain about my red dress. I told Nancy how Father said...&quot; &quot;Never mind what your father said,&quot; said Miss Polly sharply. &quot;I suppose you had a trunk?&quot; &quot;Oh, yes, a beautiful one! There isn&#x27;t much in it, except Father&#x27;s books. You see, Father...&quot; &quot;Pollyanna,&quot; said her aunt, &quot;you must understand one thing right now. I do not want you to talk to me about your father.&quot; Pollyanna caught her breath. &quot;Why, Aunt Polly, you mean...&quot; She couldn&#x27;t finish, and her aunt didn&#x27;t wait. &quot;We will go up to your room now. Follow me.&quot; Pollyanna followed without a word. Her eyes were full of tears, but she held her chin high. &quot;Maybe I&#x27;m glad that she doesn&#x27;t want me to talk about Father,&quot; she thought. &quot;Maybe it&#x27;ll be easier if I don&#x27;t talk about him. I&#x27;m sure that&#x27;s why she said it. She&#x27;s being kind.&quot; She blinked away her tears and looked around. There were soft rugs, lace curtains, and gold picture frames. The carpet under her feet felt like green moss. &quot;Oh, Aunt Polly, what a lovely, lovely house!&quot; she cried. &quot;You must be so glad that you&#x27;re rich!&quot; &quot;Pollyanna!&quot; said her aunt. She was shocked. &quot;I am certainly not proud of being rich!&quot;"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
+</div>
+</div>
+</header>
+
+<div class="story-img"><img src="pollyanna-009.png" alt="Lesson 9" onerror="this.parentElement.style.display='none'"></div>
+
+
+<div class="story-box">
+<p>Miss Polly didn't stand up when her niece came in. She looked up from her book and held out one cold hand.</p>
+<p>"How do you do, Pollyanna? I..."</p>
+<p>She didn't get to finish. Pollyanna flew across the room and threw herself into her aunt's lap.</p>
+<p>"Oh, Aunt Polly, Aunt Polly! I don't know how to be glad enough that you let me come and live with you!" she cried. "You don't know how lovely it is to have you and Nancy and all this, after having just the Ladies' Aid!"</p>
+<p>"I have never met your Ladies' Aid," said Miss Polly stiffly. She tried to pull the little fingers off her dress. "Nancy, you may go. Pollyanna, please stand up straight. I don't know yet what you look like."</p>
+<p>Pollyanna jumped back with a nervous laugh. "No, of course you don't. But I'm not much to look at, because of the freckles. Oh, and I should explain about my red dress. I told Nancy how Father said..."</p>
+<p>"Never mind what your father said," said Miss Polly sharply. "I suppose you had a trunk?"</p>
+<p>"Oh, yes, a beautiful one! There isn't much in it, except Father's books. You see, Father..."</p>
+<p>"Pollyanna," said her aunt, "you must understand one thing right now. I do not want you to talk to me about your father."</p>
+<p>Pollyanna caught her breath. "Why, Aunt Polly, you mean..."</p>
+<p>She couldn't finish, and her aunt didn't wait. "We will go up to your room now. Follow me."</p>
+<p>Pollyanna followed without a word. Her eyes were full of tears, but she held her chin high.</p>
+<p>"Maybe I'm glad that she doesn't want me to talk about Father," she thought. "Maybe it'll be easier if I don't talk about him. I'm sure that's why she said it. She's being kind."</p>
+<p>She blinked away her tears and looked around. There were soft rugs, lace curtains, and gold picture frames. The carpet under her feet felt like green moss.</p>
+<p>"Oh, Aunt Polly, what a lovely, lovely house!" she cried. "You must be so glad that you're rich!"</p>
+<p>"Polly<em>anna</em>!" said her aunt. She was shocked. "I am certainly not proud of being rich!"</p>
+</div>
+
+<h2 class="vocab-title">Words &amp; Phrases</h2>
+<table class="vocab-table">
+<thead><tr><th>English</th><th>Korean</th></tr></thead>
+<tbody>
+<tr><td class="en">hold out (held)</td><td class="kr">내밀다</td></tr>
+<tr><td class="en">lap</td><td class="kr">무릎 (앉았을 때 허벅지 위)</td></tr>
+<tr><td class="en">stiffly</td><td class="kr">딱딱하게, 뻣뻣하게</td></tr>
+<tr><td class="en">not much to look at</td><td class="kr">볼품없는, 별로 예쁘지 않은</td></tr>
+<tr><td class="en">never mind ~</td><td class="kr">~은 됐어, 신경 쓰지 마</td></tr>
+<tr><td class="en">catch one's breath (caught)</td><td class="kr">숨을 멈칫하다</td></tr>
+<tr><td class="en">blink away one's tears</td><td class="kr">눈을 깜박여 눈물을 참다</td></tr>
+<tr><td class="en">moss</td><td class="kr">이끼</td></tr>
+<tr><td class="en">shocked</td><td class="kr">충격을 받은</td></tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+<script>
+// TTS audio player
+function abPlay(btn){
+  var bar=btn.closest('.audio-bar');
+  var text=bar.dataset.say;
+  if(!text)return;
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>';return}
+  var u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.85;
+  btn.innerHTML='<svg viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="#fff"/><rect x="7" y="2" width="3" height="8" rx="1" fill="#fff"/></svg>';
+  u.onend=function(){btn.innerHTML='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg>'};
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)window.speechSynthesis.cancel()});
+window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel()});
+
+// Swipe navigation
+(function(){
+  var sx,sy;
+  document.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.pageX;sy=t.pageY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.pageX-sx,dy=t.pageY-sy;
+    if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.5)return;
+    var links=document.querySelectorAll('.dnav a');
+    for(var i=0;i<links.length;i++){
+      if(dx<0&&/Next|목차/.test(links[i].textContent)){links[i].click();return}
+      if(dx>0&&/Prev|Back/.test(links[i].textContent)){links[i].click();return}
+    }
+  },{passive:true});
+})();
+</script>
+</body></html>
