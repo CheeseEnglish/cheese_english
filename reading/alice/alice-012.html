@@ -56,6 +56,25 @@ body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif
   .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
 }
 @media print{.dnav{display:none!important}.pfoot{display:none}}
+
+/* TOC Popup */
+.toc-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;justify-content:center;align-items:center;padding:16px}
+.toc-overlay.show{display:flex}
+.toc-popup{background:#FFF8E7;border-radius:20px;width:100%;max-width:480px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,0.25);overflow:hidden}
+.toc-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid #F0E6D6;flex:none}
+.toc-header h2{margin:0;font-size:18px;font-weight:700;color:#3B2A20;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.toc-close{width:32px;height:32px;border-radius:50%;border:2px solid #E8D5B0;background:#FFF8EE;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:#6B4E37;font-weight:700;flex:none}
+.toc-close:hover{background:#F5EBDA}
+.toc-list{overflow-y:auto;padding:8px 12px;flex:1}
+.toc-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#2B2D42;transition:background 0.15s}
+.toc-item:hover{background:#FFF4C7}
+.toc-item.current{background:#E8F5E9;border:2px solid #27AE60}
+.toc-num{flex:none;width:32px;height:32px;border-radius:50%;background:#F2A93B;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif}
+.toc-item.current .toc-num{background:#27AE60}
+.toc-titles{display:flex;flex-direction:column;gap:1px;min-width:0}
+.toc-en{font-size:15px;font-weight:600;color:#3B2A20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-kr{font-size:13px;color:#9B8570}
+
 </style>
 </head><body>
 
@@ -65,7 +84,7 @@ body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif
 @media print{.dnav{display:none!important}}</style>
 <nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
 <a class="pv" href="alice-011.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
-<a class="logo" href="../../index.html#reading" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>The Nursery Alice</a>
+<a class="logo" href="javascript:void(0)" onclick="document.getElementById('tocOverlay').classList.add('show')" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>The Nursery Alice</a>
 <a class="nx" href="alice-013.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
 </nav>
 
@@ -145,5 +164,40 @@ window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel(
     }
   },{passive:true});
 })();
+</script>
+<div class="toc-overlay" id="tocOverlay" onclick="if(event.target===this)this.classList.remove('show')">
+<div class="toc-popup">
+<div class="toc-header"><h2>The Nursery Alice</h2><button class="toc-close" onclick="document.getElementById('tocOverlay').classList.remove('show')">&times;</button></div>
+<div class="toc-list">
+<a class="toc-item" href="alice-001.html" data-n="1"><span class="toc-num">1</span><span class="toc-titles"><span class="toc-en">Two Little Feet</span><span class="toc-kr">작은 두 발</span></span></a>
+<a class="toc-item" href="alice-002.html" data-n="2"><span class="toc-num">2</span><span class="toc-titles"><span class="toc-en">A Rabbit with a Watch</span><span class="toc-kr">시계를 가진 토끼</span></span></a>
+<a class="toc-item" href="alice-003.html" data-n="3"><span class="toc-num">3</span><span class="toc-titles"><span class="toc-en">Down the Rabbit Hole</span><span class="toc-kr">토끼 굴 속으로</span></span></a>
+<a class="toc-item" href="alice-004.html" data-n="4"><span class="toc-num">4</span><span class="toc-titles"><span class="toc-en">The Tiny Little Door</span><span class="toc-kr">아주 작은 문</span></span></a>
+<a class="toc-item" href="alice-005.html" data-n="5"><span class="toc-num">5</span><span class="toc-titles"><span class="toc-en">DRINK ME, EAT ME</span><span class="toc-kr">나를 마셔요, 나를 먹어요</span></span></a>
+<a class="toc-item" href="alice-006.html" data-n="6"><span class="toc-num">6</span><span class="toc-titles"><span class="toc-en">The Pool of Tears</span><span class="toc-kr">눈물 웅덩이</span></span></a>
+<a class="toc-item" href="alice-007.html" data-n="7"><span class="toc-num">7</span><span class="toc-titles"><span class="toc-en">Swimming with a Mouse</span><span class="toc-kr">생쥐와 헤엄치기</span></span></a>
+<a class="toc-item" href="alice-008.html" data-n="8"><span class="toc-num">8</span><span class="toc-titles"><span class="toc-en">A Very Strange Race</span><span class="toc-kr">아주 이상한 경주</span></span></a>
+<a class="toc-item" href="alice-009.html" data-n="9"><span class="toc-num">9</span><span class="toc-titles"><span class="toc-en">Prizes for Everybody</span><span class="toc-kr">모두에게 상을</span></span></a>
+<a class="toc-item" href="alice-010.html" data-n="10"><span class="toc-num">10</span><span class="toc-titles"><span class="toc-en">Quick, Mary Ann!</span><span class="toc-kr">서둘러, 메리 앤!</span></span></a>
+<a class="toc-item" href="alice-011.html" data-n="11"><span class="toc-num">11</span><span class="toc-titles"><span class="toc-en">Up Goes Bill!</span><span class="toc-kr">빌이 날아간다!</span></span></a>
+<a class="toc-item" href="alice-012.html" data-n="12"><span class="toc-num">12</span><span class="toc-titles"><span class="toc-en">Not Such a Little Puppy</span><span class="toc-kr">그리 작지 않은 강아지</span></span></a>
+<a class="toc-item" href="alice-013.html" data-n="13"><span class="toc-num">13</span><span class="toc-titles"><span class="toc-en">Dash&amp;#x27;s Birthday Treat</span><span class="toc-kr">대시의 생일 선물</span></span></a>
+<a class="toc-item" href="alice-014.html" data-n="14"><span class="toc-num">14</span><span class="toc-titles"><span class="toc-en">The Blue Caterpillar</span><span class="toc-kr">파란 애벌레</span></span></a>
+<a class="toc-item" href="alice-015.html" data-n="15"><span class="toc-num">15</span><span class="toc-titles"><span class="toc-en">Which Leg Goes First?</span><span class="toc-kr">어느 다리부터 움직일까?</span></span></a>
+<a class="toc-item" href="alice-016.html" data-n="16"><span class="toc-num">16</span><span class="toc-titles"><span class="toc-en">The Duchess&amp;#x27;s Kitchen</span><span class="toc-kr">공작 부인의 부엌</span></span></a>
+<a class="toc-item" href="alice-017.html" data-n="17"><span class="toc-num">17</span><span class="toc-titles"><span class="toc-en">That&amp;#x27;s Not a Baby!</span><span class="toc-kr">아기가 아니잖아!</span></span></a>
+<a class="toc-item" href="alice-018.html" data-n="18"><span class="toc-num">18</span><span class="toc-titles"><span class="toc-en">A Cat in a Tree</span><span class="toc-kr">나무 위의 고양이</span></span></a>
+<a class="toc-item" href="alice-019.html" data-n="19"><span class="toc-num">19</span><span class="toc-titles"><span class="toc-en">A Grin Without a Cat</span><span class="toc-kr">고양이 없는 웃음</span></span></a>
+<a class="toc-item" href="alice-020.html" data-n="20"><span class="toc-num">20</span><span class="toc-titles"><span class="toc-en">The Mad Tea Party</span><span class="toc-kr">이상한 다과회</span></span></a>
+<a class="toc-item" href="alice-021.html" data-n="21"><span class="toc-num">21</span><span class="toc-titles"><span class="toc-en">The Hatter&amp;#x27;s Hat</span><span class="toc-kr">모자 장수의 모자</span></span></a>
+<a class="toc-item" href="alice-022.html" data-n="22"><span class="toc-num">22</span><span class="toc-titles"><span class="toc-en">Painting the Roses Red</span><span class="toc-kr">장미를 빨갛게 칠하기</span></span></a>
+<a class="toc-item" href="alice-023.html" data-n="23"><span class="toc-num">23</span><span class="toc-titles"><span class="toc-en">A Flamingo in Her Arms</span><span class="toc-kr">품에 안은 플라밍고</span></span></a>
+<a class="toc-item" href="alice-024.html" data-n="24"><span class="toc-num">24</span><span class="toc-titles"><span class="toc-en">The Lobster Quadrille</span><span class="toc-kr">바닷가재 춤</span></span></a>
+<a class="toc-item" href="alice-025.html" data-n="25"><span class="toc-num">25</span><span class="toc-titles"><span class="toc-en">Who Stole the Tarts?</span><span class="toc-kr">누가 타르트를 훔쳤을까?</span></span></a>
+<a class="toc-item" href="alice-026.html" data-n="26"><span class="toc-num">26</span><span class="toc-titles"><span class="toc-en">Alice Tips Over the Jury</span><span class="toc-kr">배심원석을 넘어뜨린 앨리스</span></span></a>
+<a class="toc-item" href="alice-027.html" data-n="27"><span class="toc-num">27</span><span class="toc-titles"><span class="toc-en">Nothing but a Pack of Cards</span><span class="toc-kr">겨우 카드 한 벌</span></span></a>
+</div></div></div>
+<script>
+(function(){var n=12;var items=document.querySelectorAll('.toc-item');items.forEach(function(el){if(parseInt(el.dataset.n)===n){el.classList.add('current');setTimeout(function(){el.scrollIntoView({block:'center'});},100);}});})();
 </script>
 </body></html>

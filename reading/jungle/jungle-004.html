@@ -56,6 +56,25 @@ body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif
   .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
 }
 @media print{.dnav{display:none!important}.pfoot{display:none}}
+
+/* TOC Popup */
+.toc-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;justify-content:center;align-items:center;padding:16px}
+.toc-overlay.show{display:flex}
+.toc-popup{background:#FFF8E7;border-radius:20px;width:100%;max-width:480px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,0.25);overflow:hidden}
+.toc-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid #F0E6D6;flex:none}
+.toc-header h2{margin:0;font-size:18px;font-weight:700;color:#3B2A20;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.toc-close{width:32px;height:32px;border-radius:50%;border:2px solid #E8D5B0;background:#FFF8EE;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:#6B4E37;font-weight:700;flex:none}
+.toc-close:hover{background:#F5EBDA}
+.toc-list{overflow-y:auto;padding:8px 12px;flex:1}
+.toc-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#2B2D42;transition:background 0.15s}
+.toc-item:hover{background:#FFF4C7}
+.toc-item.current{background:#E8F5E9;border:2px solid #27AE60}
+.toc-num{flex:none;width:32px;height:32px;border-radius:50%;background:#F2A93B;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif}
+.toc-item.current .toc-num{background:#27AE60}
+.toc-titles{display:flex;flex-direction:column;gap:1px;min-width:0}
+.toc-en{font-size:15px;font-weight:600;color:#3B2A20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-kr{font-size:13px;color:#9B8570}
+
 </style>
 </head><body>
 
@@ -65,7 +84,7 @@ body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif
 @media print{.dnav{display:none!important}}</style>
 <nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
 <a class="pv" href="jungle-003.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
-<a class="logo" href="../../index.html#reading" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>The Jungle Book</a>
+<a class="logo" href="javascript:void(0)" onclick="document.getElementById('tocOverlay').classList.add('show')" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>The Jungle Book</a>
 <a class="nx" href="jungle-005.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
 </nav>
 
@@ -152,5 +171,99 @@ window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel(
     }
   },{passive:true});
 })();
+</script>
+<div class="toc-overlay" id="tocOverlay" onclick="if(event.target===this)this.classList.remove('show')">
+<div class="toc-popup">
+<div class="toc-header"><h2>The Jungle Book</h2><button class="toc-close" onclick="document.getElementById('tocOverlay').classList.remove('show')">&times;</button></div>
+<div class="toc-list">
+<a class="toc-item" href="jungle-001.html" data-n="1"><span class="toc-num">1</span><span class="toc-titles"><span class="toc-en">Good Hunting</span><span class="toc-kr">좋은 사냥 되기를!</span></span></a>
+<a class="toc-item" href="jungle-002.html" data-n="2"><span class="toc-num">2</span><span class="toc-titles"><span class="toc-en">The Tiger Is Hungry</span><span class="toc-kr">배고픈 호랑이</span></span></a>
+<a class="toc-item" href="jungle-003.html" data-n="3"><span class="toc-num">3</span><span class="toc-titles"><span class="toc-en">A Man&amp;#x27;s Cub!</span><span class="toc-kr">사람의 아기다!</span></span></a>
+<a class="toc-item" href="jungle-004.html" data-n="4"><span class="toc-num">4</span><span class="toc-titles"><span class="toc-en">The Cub Is Mine!</span><span class="toc-kr">이 아이는 내 거야!</span></span></a>
+<a class="toc-item" href="jungle-005.html" data-n="5"><span class="toc-num">5</span><span class="toc-titles"><span class="toc-en">Council Rock</span><span class="toc-kr">회의 바위</span></span></a>
+<a class="toc-item" href="jungle-006.html" data-n="6"><span class="toc-num">6</span><span class="toc-titles"><span class="toc-en">The Price of a Bull</span><span class="toc-kr">황소 한 마리의 값</span></span></a>
+<a class="toc-item" href="jungle-007.html" data-n="7"><span class="toc-num">7</span><span class="toc-titles"><span class="toc-en">Growing Up with Wolves</span><span class="toc-kr">늑대들과 함께 자라다</span></span></a>
+<a class="toc-item" href="jungle-008.html" data-n="8"><span class="toc-num">8</span><span class="toc-titles"><span class="toc-en">Bagheera&amp;#x27;s Secret</span><span class="toc-kr">바기라의 비밀</span></span></a>
+<a class="toc-item" href="jungle-009.html" data-n="9"><span class="toc-num">9</span><span class="toc-titles"><span class="toc-en">The Red Flower</span><span class="toc-kr">빨간 꽃</span></span></a>
+<a class="toc-item" href="jungle-010.html" data-n="10"><span class="toc-num">10</span><span class="toc-titles"><span class="toc-en">A Pot of Fire</span><span class="toc-kr">불이 담긴 항아리</span></span></a>
+<a class="toc-item" href="jungle-011.html" data-n="11"><span class="toc-num">11</span><span class="toc-titles"><span class="toc-en">The Dead Wolf Speaks</span><span class="toc-kr">죽은 늑대가 말하다</span></span></a>
+<a class="toc-item" href="jungle-012.html" data-n="12"><span class="toc-num">12</span><span class="toc-titles"><span class="toc-en">Fire at Council Rock</span><span class="toc-kr">회의 바위의 불</span></span></a>
+<a class="toc-item" href="jungle-013.html" data-n="13"><span class="toc-num">13</span><span class="toc-titles"><span class="toc-en">Only Tears</span><span class="toc-kr">그저 눈물일 뿐</span></span></a>
+<a class="toc-item" href="jungle-014.html" data-n="14"><span class="toc-num">14</span><span class="toc-titles"><span class="toc-en">Baloo&amp;#x27;s Best Student</span><span class="toc-kr">발루의 최고 제자</span></span></a>
+<a class="toc-item" href="jungle-015.html" data-n="15"><span class="toc-num">15</span><span class="toc-titles"><span class="toc-en">The Master Words</span><span class="toc-kr">만능 암호</span></span></a>
+<a class="toc-item" href="jungle-016.html" data-n="16"><span class="toc-num">16</span><span class="toc-titles"><span class="toc-en">The Monkey People</span><span class="toc-kr">원숭이 종족</span></span></a>
+<a class="toc-item" href="jungle-017.html" data-n="17"><span class="toc-num">17</span><span class="toc-titles"><span class="toc-en">Stolen!</span><span class="toc-kr">납치됐다!</span></span></a>
+<a class="toc-item" href="jungle-018.html" data-n="18"><span class="toc-num">18</span><span class="toc-titles"><span class="toc-en">Follow My Trail!</span><span class="toc-kr">내 흔적을 따라와!</span></span></a>
+<a class="toc-item" href="jungle-019.html" data-n="19"><span class="toc-num">19</span><span class="toc-titles"><span class="toc-en">Let&amp;#x27;s Go to Kaa</span><span class="toc-kr">카아에게 가자</span></span></a>
+<a class="toc-item" href="jungle-020.html" data-n="20"><span class="toc-num">20</span><span class="toc-titles"><span class="toc-en">Yellow Earthworm</span><span class="toc-kr">노란 지렁이</span></span></a>
+<a class="toc-item" href="jungle-021.html" data-n="21"><span class="toc-num">21</span><span class="toc-titles"><span class="toc-en">News from the Sky</span><span class="toc-kr">하늘에서 온 소식</span></span></a>
+<a class="toc-item" href="jungle-022.html" data-n="22"><span class="toc-num">22</span><span class="toc-titles"><span class="toc-en">The Cold Lairs</span><span class="toc-kr">차가운 소굴</span></span></a>
+<a class="toc-item" href="jungle-023.html" data-n="23"><span class="toc-num">23</span><span class="toc-titles"><span class="toc-en">We All Say So!</span><span class="toc-kr">우리 모두 그렇게 말해!</span></span></a>
+<a class="toc-item" href="jungle-024.html" data-n="24"><span class="toc-num">24</span><span class="toc-titles"><span class="toc-en">When the Cloud Covers the Moon</span><span class="toc-kr">구름이 달을 가릴 때</span></span></a>
+<a class="toc-item" href="jungle-025.html" data-n="25"><span class="toc-num">25</span><span class="toc-titles"><span class="toc-en">Roll to the Water!</span><span class="toc-kr">물로 굴러가!</span></span></a>
+<a class="toc-item" href="jungle-026.html" data-n="26"><span class="toc-num">26</span><span class="toc-titles"><span class="toc-en">Kaa! It Is Kaa!</span><span class="toc-kr">카아다! 카아야!</span></span></a>
+<a class="toc-item" href="jungle-027.html" data-n="27"><span class="toc-num">27</span><span class="toc-titles"><span class="toc-en">The Dance of Kaa</span><span class="toc-kr">카아의 춤</span></span></a>
+<a class="toc-item" href="jungle-028.html" data-n="28"><span class="toc-num">28</span><span class="toc-titles"><span class="toc-en">Home on Bagheera&amp;#x27;s Back</span><span class="toc-kr">바기라의 등에 업혀 집으로</span></span></a>
+<a class="toc-item" href="jungle-029.html" data-n="29"><span class="toc-num">29</span><span class="toc-titles"><span class="toc-en">The Village Gate</span><span class="toc-kr">마을의 문</span></span></a>
+<a class="toc-item" href="jungle-030.html" data-n="30"><span class="toc-num">30</span><span class="toc-titles"><span class="toc-en">Messua&amp;#x27;s House</span><span class="toc-kr">메수아의 집</span></span></a>
+<a class="toc-item" href="jungle-031.html" data-n="31"><span class="toc-num">31</span><span class="toc-titles"><span class="toc-en">News from Gray Brother</span><span class="toc-kr">회색 형제가 전한 소식</span></span></a>
+<a class="toc-item" href="jungle-032.html" data-n="32"><span class="toc-num">32</span><span class="toc-titles"><span class="toc-en">Buldeo&amp;#x27;s Tall Tales</span><span class="toc-kr">불데오의 허풍</span></span></a>
+<a class="toc-item" href="jungle-033.html" data-n="33"><span class="toc-num">33</span><span class="toc-titles"><span class="toc-en">Lazy Days with the Buffaloes</span><span class="toc-kr">물소들과 보내는 느긋한 하루</span></span></a>
+<a class="toc-item" href="jungle-034.html" data-n="34"><span class="toc-num">34</span><span class="toc-titles"><span class="toc-en">The Tiger Is Back</span><span class="toc-kr">호랑이가 돌아왔다</span></span></a>
+<a class="toc-item" href="jungle-035.html" data-n="35"><span class="toc-num">35</span><span class="toc-titles"><span class="toc-en">Cut the Herd in Two</span><span class="toc-kr">소 떼를 둘로 나눠라</span></span></a>
+<a class="toc-item" href="jungle-036.html" data-n="36"><span class="toc-num">36</span><span class="toc-titles"><span class="toc-en">Down the Ravine!</span><span class="toc-kr">골짜기 아래로!</span></span></a>
+<a class="toc-item" href="jungle-037.html" data-n="37"><span class="toc-num">37</span><span class="toc-titles"><span class="toc-en">The Old Hunter</span><span class="toc-kr">늙은 사냥꾼</span></span></a>
+<a class="toc-item" href="jungle-038.html" data-n="38"><span class="toc-num">38</span><span class="toc-titles"><span class="toc-en">Stones at the Gate</span><span class="toc-kr">문 앞에서 날아온 돌</span></span></a>
+<a class="toc-item" href="jungle-039.html" data-n="39"><span class="toc-num">39</span><span class="toc-titles"><span class="toc-en">A Promise Kept</span><span class="toc-kr">지킨 약속</span></span></a>
+<a class="toc-item" href="jungle-040.html" data-n="40"><span class="toc-num">40</span><span class="toc-titles"><span class="toc-en">Mowgli&amp;#x27;s Song</span><span class="toc-kr">모글리의 노래</span></span></a>
+<a class="toc-item" href="jungle-041.html" data-n="41"><span class="toc-num">41</span><span class="toc-titles"><span class="toc-en">The Crowded Beach</span><span class="toc-kr">붐비는 바닷가</span></span></a>
+<a class="toc-item" href="jungle-042.html" data-n="42"><span class="toc-num">42</span><span class="toc-titles"><span class="toc-en">A White Baby</span><span class="toc-kr">하얀 아기</span></span></a>
+<a class="toc-item" href="jungle-043.html" data-n="43"><span class="toc-num">43</span><span class="toc-titles"><span class="toc-en">Learning to Swim</span><span class="toc-kr">헤엄 배우기</span></span></a>
+<a class="toc-item" href="jungle-044.html" data-n="44"><span class="toc-num">44</span><span class="toc-titles"><span class="toc-en">My Tail Tingles!</span><span class="toc-kr">꼬리가 찌릿찌릿해!</span></span></a>
+<a class="toc-item" href="jungle-045.html" data-n="45"><span class="toc-num">45</span><span class="toc-titles"><span class="toc-en">The Fire Dance</span><span class="toc-kr">불의 춤</span></span></a>
+<a class="toc-item" href="jungle-046.html" data-n="46"><span class="toc-num">46</span><span class="toc-titles"><span class="toc-en">Kotick Follows</span><span class="toc-kr">뒤따라간 코틱</span></span></a>
+<a class="toc-item" href="jungle-047.html" data-n="47"><span class="toc-num">47</span><span class="toc-titles"><span class="toc-en">Wake Up, Sea Vitch!</span><span class="toc-kr">일어나요, 시 비치!</span></span></a>
+<a class="toc-item" href="jungle-048.html" data-n="48"><span class="toc-num">48</span><span class="toc-titles"><span class="toc-en">Looking for an Island</span><span class="toc-kr">섬을 찾아서</span></span></a>
+<a class="toc-item" href="jungle-049.html" data-n="49"><span class="toc-num">49</span><span class="toc-titles"><span class="toc-en">Try Once More</span><span class="toc-kr">한 번만 더 해 보렴</span></span></a>
+<a class="toc-item" href="jungle-050.html" data-n="50"><span class="toc-num">50</span><span class="toc-titles"><span class="toc-en">Sea Cow at Last</span><span class="toc-kr">드디어 만난 바다소</span></span></a>
+<a class="toc-item" href="jungle-051.html" data-n="51"><span class="toc-num">51</span><span class="toc-titles"><span class="toc-en">Through the Dark Tunnel</span><span class="toc-kr">어두운 터널을 지나</span></span></a>
+<a class="toc-item" href="jungle-052.html" data-n="52"><span class="toc-num">52</span><span class="toc-titles"><span class="toc-en">Kotick&amp;#x27;s Big Fight</span><span class="toc-kr">코틱의 큰 싸움</span></span></a>
+<a class="toc-item" href="jungle-053.html" data-n="53"><span class="toc-num">53</span><span class="toc-titles"><span class="toc-en">The Quiet Beach</span><span class="toc-kr">조용한 바닷가</span></span></a>
+<a class="toc-item" href="jungle-054.html" data-n="54"><span class="toc-num">54</span><span class="toc-titles"><span class="toc-en">Washed Away by the Flood</span><span class="toc-kr">홍수에 떠내려가다</span></span></a>
+<a class="toc-item" href="jungle-055.html" data-n="55"><span class="toc-num">55</span><span class="toc-titles"><span class="toc-en">Run and Find Out</span><span class="toc-kr">달려가서 알아보자</span></span></a>
+<a class="toc-item" href="jungle-056.html" data-n="56"><span class="toc-num">56</span><span class="toc-titles"><span class="toc-en">Who Is Nag?</span><span class="toc-kr">나그가 누구야?</span></span></a>
+<a class="toc-item" href="jungle-057.html" data-n="57"><span class="toc-num">57</span><span class="toc-titles"><span class="toc-en">Look Behind You!</span><span class="toc-kr">뒤를 봐!</span></span></a>
+<a class="toc-item" href="jungle-058.html" data-n="58"><span class="toc-num">58</span><span class="toc-titles"><span class="toc-en">The Tiny Brown Snake</span><span class="toc-kr">작은 갈색 뱀</span></span></a>
+<a class="toc-item" href="jungle-059.html" data-n="59"><span class="toc-num">59</span><span class="toc-titles"><span class="toc-en">A Scratch in the Dark</span><span class="toc-kr">어둠 속의 긁는 소리</span></span></a>
+<a class="toc-item" href="jungle-060.html" data-n="60"><span class="toc-num">60</span><span class="toc-titles"><span class="toc-en">Whispers in the Moonlight</span><span class="toc-kr">달빛 아래 속삭임</span></span></a>
+<a class="toc-item" href="jungle-061.html" data-n="61"><span class="toc-num">61</span><span class="toc-titles"><span class="toc-en">Hold On, Rikki!</span><span class="toc-kr">꽉 붙잡아, 리키!</span></span></a>
+<a class="toc-item" href="jungle-062.html" data-n="62"><span class="toc-num">62</span><span class="toc-titles"><span class="toc-en">A Broken Wing</span><span class="toc-kr">부러진 날개</span></span></a>
+<a class="toc-item" href="jungle-063.html" data-n="63"><span class="toc-num">63</span><span class="toc-titles"><span class="toc-en">The Last Egg</span><span class="toc-kr">마지막 알</span></span></a>
+<a class="toc-item" href="jungle-064.html" data-n="64"><span class="toc-num">64</span><span class="toc-titles"><span class="toc-en">Down the Snake Hole</span><span class="toc-kr">뱀 굴 속으로</span></span></a>
+<a class="toc-item" href="jungle-065.html" data-n="65"><span class="toc-num">65</span><span class="toc-titles"><span class="toc-en">The Garden Is Safe</span><span class="toc-kr">안전해진 정원</span></span></a>
+<a class="toc-item" href="jungle-066.html" data-n="66"><span class="toc-num">66</span><span class="toc-titles"><span class="toc-en">Kala Nag, the Old Elephant</span><span class="toc-kr">늙은 코끼리 칼라 나그</span></span></a>
+<a class="toc-item" href="jungle-067.html" data-n="67"><span class="toc-num">67</span><span class="toc-titles"><span class="toc-en">Little Toomai</span><span class="toc-kr">꼬마 투마이</span></span></a>
+<a class="toc-item" href="jungle-068.html" data-n="68"><span class="toc-num">68</span><span class="toc-titles"><span class="toc-en">The Rope</span><span class="toc-kr">밧줄</span></span></a>
+<a class="toc-item" href="jungle-069.html" data-n="69"><span class="toc-num">69</span><span class="toc-titles"><span class="toc-en">Petersen Sahib</span><span class="toc-kr">피터슨 나리</span></span></a>
+<a class="toc-item" href="jungle-070.html" data-n="70"><span class="toc-num">70</span><span class="toc-titles"><span class="toc-en">Have You Seen the Elephants Dance?</span><span class="toc-kr">코끼리가 춤추는 걸 본 적 있니?</span></span></a>
+<a class="toc-item" href="jungle-071.html" data-n="71"><span class="toc-num">71</span><span class="toc-titles"><span class="toc-en">A Little Drum</span><span class="toc-kr">작은 북</span></span></a>
+<a class="toc-item" href="jungle-072.html" data-n="72"><span class="toc-num">72</span><span class="toc-titles"><span class="toc-en">Take Me with You!</span><span class="toc-kr">나도 데려가 줘!</span></span></a>
+<a class="toc-item" href="jungle-073.html" data-n="73"><span class="toc-num">73</span><span class="toc-titles"><span class="toc-en">Into the Forest</span><span class="toc-kr">숲속으로</span></span></a>
+<a class="toc-item" href="jungle-074.html" data-n="74"><span class="toc-num">74</span><span class="toc-titles"><span class="toc-en">The Elephants&amp;#x27; Ballroom</span><span class="toc-kr">코끼리들의 무도회장</span></span></a>
+<a class="toc-item" href="jungle-075.html" data-n="75"><span class="toc-num">75</span><span class="toc-titles"><span class="toc-en">The Dance</span><span class="toc-kr">춤</span></span></a>
+<a class="toc-item" href="jungle-076.html" data-n="76"><span class="toc-num">76</span><span class="toc-titles"><span class="toc-en">I Have Seen It!</span><span class="toc-kr">내가 봤어요!</span></span></a>
+<a class="toc-item" href="jungle-077.html" data-n="77"><span class="toc-num">77</span><span class="toc-titles"><span class="toc-en">Toomai of the Elephants</span><span class="toc-kr">코끼리들의 투마이</span></span></a>
+<a class="toc-item" href="jungle-078.html" data-n="78"><span class="toc-num">78</span><span class="toc-titles"><span class="toc-en">A Camel in My Tent</span><span class="toc-kr">내 텐트에 들어온 낙타</span></span></a>
+<a class="toc-item" href="jungle-079.html" data-n="79"><span class="toc-num">79</span><span class="toc-titles"><span class="toc-en">Billy the Mule</span><span class="toc-kr">노새 빌리</span></span></a>
+<a class="toc-item" href="jungle-080.html" data-n="80"><span class="toc-num">80</span><span class="toc-titles"><span class="toc-en">Things Like Trees</span><span class="toc-kr">나무 같은 것들</span></span></a>
+<a class="toc-item" href="jungle-081.html" data-n="81"><span class="toc-num">81</span><span class="toc-titles"><span class="toc-en">The Right Way to Fight</span><span class="toc-kr">올바르게 싸우는 법</span></span></a>
+<a class="toc-item" href="jungle-082.html" data-n="82"><span class="toc-num">82</span><span class="toc-titles"><span class="toc-en">We All Sat Down</span><span class="toc-kr">우리는 모두 앉았지</span></span></a>
+<a class="toc-item" href="jungle-083.html" data-n="83"><span class="toc-num">83</span><span class="toc-titles"><span class="toc-en">Two Tails</span><span class="toc-kr">꼬리 둘</span></span></a>
+<a class="toc-item" href="jungle-084.html" data-n="84"><span class="toc-num">84</span><span class="toc-titles"><span class="toc-en">Afraid of a Little Dog</span><span class="toc-kr">작은 개가 무서워</span></span></a>
+<a class="toc-item" href="jungle-085.html" data-n="85"><span class="toc-num">85</span><span class="toc-titles"><span class="toc-en">Who Gives the Orders?</span><span class="toc-kr">누가 명령을 내리지?</span></span></a>
+<a class="toc-item" href="jungle-086.html" data-n="86"><span class="toc-num">86</span><span class="toc-titles"><span class="toc-en">The Big Parade</span><span class="toc-kr">큰 행진</span></span></a>
+</div></div></div>
+<script>
+(function(){var n=4;var items=document.querySelectorAll('.toc-item');items.forEach(function(el){if(parseInt(el.dataset.n)===n){el.classList.add('current');setTimeout(function(){el.scrollIntoView({block:'center'});},100);}});})();
 </script>
 </body></html>

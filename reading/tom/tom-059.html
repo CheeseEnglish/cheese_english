@@ -56,6 +56,25 @@ body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif
   .vocab-table td,.vocab-table th{padding:8px 12px;font-size:15px}
 }
 @media print{.dnav{display:none!important}.pfoot{display:none}}
+
+/* TOC Popup */
+.toc-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;justify-content:center;align-items:center;padding:16px}
+.toc-overlay.show{display:flex}
+.toc-popup{background:#FFF8E7;border-radius:20px;width:100%;max-width:480px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,0.25);overflow:hidden}
+.toc-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid #F0E6D6;flex:none}
+.toc-header h2{margin:0;font-size:18px;font-weight:700;color:#3B2A20;font-family:'Fredoka','Noto Sans KR',sans-serif}
+.toc-close{width:32px;height:32px;border-radius:50%;border:2px solid #E8D5B0;background:#FFF8EE;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:#6B4E37;font-weight:700;flex:none}
+.toc-close:hover{background:#F5EBDA}
+.toc-list{overflow-y:auto;padding:8px 12px;flex:1}
+.toc-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#2B2D42;transition:background 0.15s}
+.toc-item:hover{background:#FFF4C7}
+.toc-item.current{background:#E8F5E9;border:2px solid #27AE60}
+.toc-num{flex:none;width:32px;height:32px;border-radius:50%;background:#F2A93B;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif}
+.toc-item.current .toc-num{background:#27AE60}
+.toc-titles{display:flex;flex-direction:column;gap:1px;min-width:0}
+.toc-en{font-size:15px;font-weight:600;color:#3B2A20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-kr{font-size:13px;color:#9B8570}
+
 </style>
 </head><body>
 
@@ -65,7 +84,7 @@ body{margin:0;background:#e9e4d6;font-family:'Fredoka','Noto Sans KR',sans-serif
 @media print{.dnav{display:none!important}}</style>
 <nav class="dnav" style="padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%" aria-label="Reading navigation">
 <a class="pv" href="tom-058.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">&#9664; Prev</a>
-<a class="logo" href="../../index.html#reading" target="_top" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Tom Sawyer</a>
+<a class="logo" href="javascript:void(0)" onclick="document.getElementById('tocOverlay').classList.add('show')" style="flex:1;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;color:#E67E22;font-size:16px;text-decoration:none;padding:0;background:none;border:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Tom Sawyer</a>
 <a class="nx" href="tom-060.html" style="box-sizing:border-box;height:36px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;font-weight:600;color:#6B4E37;background:linear-gradient(180deg,#FFF8EE 0%,#F5EBDA 100%);border:2px solid #E8D5B0;border-radius:18px;text-decoration:none;line-height:1;white-space:nowrap">Next &#9654;</a>
 </nav>
 
@@ -156,5 +175,123 @@ window.addEventListener('beforeunload',function(){window.speechSynthesis.cancel(
     }
   },{passive:true});
 })();
+</script>
+<div class="toc-overlay" id="tocOverlay" onclick="if(event.target===this)this.classList.remove('show')">
+<div class="toc-popup">
+<div class="toc-header"><h2>The Adventures of Tom Sawyer</h2><button class="toc-close" onclick="document.getElementById('tocOverlay').classList.remove('show')">&times;</button></div>
+<div class="toc-list">
+<a class="toc-item" href="tom-001.html" data-n="1"><span class="toc-num">1</span><span class="toc-titles"><span class="toc-en">Where Is That Boy?</span><span class="toc-kr">그 애는 어디 있지?</span></span></a>
+<a class="toc-item" href="tom-002.html" data-n="2"><span class="toc-num">2</span><span class="toc-titles"><span class="toc-en">The White Thread</span><span class="toc-kr">하얀 실</span></span></a>
+<a class="toc-item" href="tom-003.html" data-n="3"><span class="toc-num">3</span><span class="toc-titles"><span class="toc-en">The New Boy</span><span class="toc-kr">낯선 아이</span></span></a>
+<a class="toc-item" href="tom-004.html" data-n="4"><span class="toc-num">4</span><span class="toc-titles"><span class="toc-en">Over the Line</span><span class="toc-kr">선을 넘다</span></span></a>
+<a class="toc-item" href="tom-005.html" data-n="5"><span class="toc-num">5</span><span class="toc-titles"><span class="toc-en">Thirty Yards of Fence</span><span class="toc-kr">30야드 울타리</span></span></a>
+<a class="toc-item" href="tom-006.html" data-n="6"><span class="toc-num">6</span><span class="toc-titles"><span class="toc-en">The Big Steamboat</span><span class="toc-kr">커다란 증기선</span></span></a>
+<a class="toc-item" href="tom-007.html" data-n="7"><span class="toc-num">7</span><span class="toc-titles"><span class="toc-en">What Do You Call Work?</span><span class="toc-kr">일이 뭔데?</span></span></a>
+<a class="toc-item" href="tom-008.html" data-n="8"><span class="toc-num">8</span><span class="toc-titles"><span class="toc-en">An Apple and a Doughnut</span><span class="toc-kr">사과와 도넛</span></span></a>
+<a class="toc-item" href="tom-009.html" data-n="9"><span class="toc-num">9</span><span class="toc-titles"><span class="toc-en">The Girl in the Garden</span><span class="toc-kr">정원의 소녀</span></span></a>
+<a class="toc-item" href="tom-010.html" data-n="10"><span class="toc-num">10</span><span class="toc-titles"><span class="toc-en">The Broken Sugar Bowl</span><span class="toc-kr">깨진 설탕 그릇</span></span></a>
+<a class="toc-item" href="tom-011.html" data-n="11"><span class="toc-num">11</span><span class="toc-titles"><span class="toc-en">Under Her Window</span><span class="toc-kr">그 아이의 창문 아래</span></span></a>
+<a class="toc-item" href="tom-012.html" data-n="12"><span class="toc-num">12</span><span class="toc-titles"><span class="toc-en">A New Knife</span><span class="toc-kr">새 주머니칼</span></span></a>
+<a class="toc-item" href="tom-013.html" data-n="13"><span class="toc-num">13</span><span class="toc-titles"><span class="toc-en">Sunday Clothes</span><span class="toc-kr">일요일의 옷</span></span></a>
+<a class="toc-item" href="tom-014.html" data-n="14"><span class="toc-num">14</span><span class="toc-titles"><span class="toc-en">Blue, Red, and Yellow Tickets</span><span class="toc-kr">파란 표, 빨간 표, 노란 표</span></span></a>
+<a class="toc-item" href="tom-015.html" data-n="15"><span class="toc-num">15</span><span class="toc-titles"><span class="toc-en">Showing Off</span><span class="toc-kr">잘난 척하기</span></span></a>
+<a class="toc-item" href="tom-016.html" data-n="16"><span class="toc-num">16</span><span class="toc-titles"><span class="toc-en">David and Goliath</span><span class="toc-kr">다윗과 골리앗</span></span></a>
+<a class="toc-item" href="tom-017.html" data-n="17"><span class="toc-num">17</span><span class="toc-titles"><span class="toc-en">The Fly in Church</span><span class="toc-kr">교회의 파리</span></span></a>
+<a class="toc-item" href="tom-018.html" data-n="18"><span class="toc-num">18</span><span class="toc-titles"><span class="toc-en">The Beetle and the Poodle</span><span class="toc-kr">딱정벌레와 푸들</span></span></a>
+<a class="toc-item" href="tom-019.html" data-n="19"><span class="toc-num">19</span><span class="toc-titles"><span class="toc-en">My Toe Is Dying!</span><span class="toc-kr">발가락이 죽어 가요!</span></span></a>
+<a class="toc-item" href="tom-020.html" data-n="20"><span class="toc-num">20</span><span class="toc-titles"><span class="toc-en">Huckleberry Finn</span><span class="toc-kr">허클베리 핀</span></span></a>
+<a class="toc-item" href="tom-021.html" data-n="21"><span class="toc-num">21</span><span class="toc-titles"><span class="toc-en">How to Cure Warts</span><span class="toc-kr">사마귀 없애는 법</span></span></a>
+<a class="toc-item" href="tom-022.html" data-n="22"><span class="toc-num">22</span><span class="toc-titles"><span class="toc-en">The Empty Seat</span><span class="toc-kr">비어 있는 자리</span></span></a>
+<a class="toc-item" href="tom-023.html" data-n="23"><span class="toc-num">23</span><span class="toc-titles"><span class="toc-en">A Picture on the Slate</span><span class="toc-kr">석판에 그린 그림</span></span></a>
+<a class="toc-item" href="tom-024.html" data-n="24"><span class="toc-num">24</span><span class="toc-titles"><span class="toc-en">The Great Tick Race</span><span class="toc-kr">진드기 경주 대회</span></span></a>
+<a class="toc-item" href="tom-025.html" data-n="25"><span class="toc-num">25</span><span class="toc-titles"><span class="toc-en">Engaged</span><span class="toc-kr">약혼</span></span></a>
+<a class="toc-item" href="tom-026.html" data-n="26"><span class="toc-num">26</span><span class="toc-titles"><span class="toc-en">The Brass Knob</span><span class="toc-kr">놋쇠 손잡이</span></span></a>
+<a class="toc-item" href="tom-027.html" data-n="27"><span class="toc-num">27</span><span class="toc-titles"><span class="toc-en">Should I Be a Pirate?</span><span class="toc-kr">해적이 되어 볼까?</span></span></a>
+<a class="toc-item" href="tom-028.html" data-n="28"><span class="toc-num">28</span><span class="toc-titles"><span class="toc-en">The Lost Marble</span><span class="toc-kr">잃어버린 구슬</span></span></a>
+<a class="toc-item" href="tom-029.html" data-n="29"><span class="toc-num">29</span><span class="toc-titles"><span class="toc-en">Robin Hood</span><span class="toc-kr">로빈 후드</span></span></a>
+<a class="toc-item" href="tom-030.html" data-n="30"><span class="toc-num">30</span><span class="toc-titles"><span class="toc-en">Meow at Midnight</span><span class="toc-kr">한밤중의 야옹 소리</span></span></a>
+<a class="toc-item" href="tom-031.html" data-n="31"><span class="toc-num">31</span><span class="toc-titles"><span class="toc-en">In the Graveyard</span><span class="toc-kr">묘지에서</span></span></a>
+<a class="toc-item" href="tom-032.html" data-n="32"><span class="toc-num">32</span><span class="toc-titles"><span class="toc-en">What the Boys Saw</span><span class="toc-kr">아이들이 본 것</span></span></a>
+<a class="toc-item" href="tom-033.html" data-n="33"><span class="toc-num">33</span><span class="toc-titles"><span class="toc-en">The Promise</span><span class="toc-kr">굳은 약속</span></span></a>
+<a class="toc-item" href="tom-034.html" data-n="34"><span class="toc-num">34</span><span class="toc-titles"><span class="toc-en">The Howling Dog</span><span class="toc-kr">울부짖는 개</span></span></a>
+<a class="toc-item" href="tom-035.html" data-n="35"><span class="toc-num">35</span><span class="toc-titles"><span class="toc-en">Aunt Polly&#x27;s Tears</span><span class="toc-kr">폴리 이모의 눈물</span></span></a>
+<a class="toc-item" href="tom-036.html" data-n="36"><span class="toc-num">36</span><span class="toc-titles"><span class="toc-en">The Knife</span><span class="toc-kr">칼</span></span></a>
+<a class="toc-item" href="tom-037.html" data-n="37"><span class="toc-num">37</span><span class="toc-titles"><span class="toc-en">Talking in His Sleep</span><span class="toc-kr">잠꼬대</span></span></a>
+<a class="toc-item" href="tom-038.html" data-n="38"><span class="toc-num">38</span><span class="toc-titles"><span class="toc-en">Aunt Polly&#x27;s Cures</span><span class="toc-kr">폴리 이모의 치료법</span></span></a>
+<a class="toc-item" href="tom-039.html" data-n="39"><span class="toc-num">39</span><span class="toc-titles"><span class="toc-en">Peter and the Painkiller</span><span class="toc-kr">피터와 진통제</span></span></a>
+<a class="toc-item" href="tom-040.html" data-n="40"><span class="toc-num">40</span><span class="toc-titles"><span class="toc-en">Becky Comes Back</span><span class="toc-kr">돌아온 베키</span></span></a>
+<a class="toc-item" href="tom-041.html" data-n="41"><span class="toc-num">41</span><span class="toc-titles"><span class="toc-en">Nobody Loves Us</span><span class="toc-kr">아무도 우릴 사랑하지 않아</span></span></a>
+<a class="toc-item" href="tom-042.html" data-n="42"><span class="toc-num">42</span><span class="toc-titles"><span class="toc-en">The Black Avenger</span><span class="toc-kr">검은 복수자</span></span></a>
+<a class="toc-item" href="tom-043.html" data-n="43"><span class="toc-num">43</span><span class="toc-titles"><span class="toc-en">On the Raft</span><span class="toc-kr">뗏목을 타고</span></span></a>
+<a class="toc-item" href="tom-044.html" data-n="44"><span class="toc-num">44</span><span class="toc-titles"><span class="toc-en">A Pirate&#x27;s Life</span><span class="toc-kr">해적의 생활</span></span></a>
+<a class="toc-item" href="tom-045.html" data-n="45"><span class="toc-num">45</span><span class="toc-titles"><span class="toc-en">Morning on the Island</span><span class="toc-kr">섬의 아침</span></span></a>
+<a class="toc-item" href="tom-046.html" data-n="46"><span class="toc-num">46</span><span class="toc-titles"><span class="toc-en">Boom!</span><span class="toc-kr">쾅!</span></span></a>
+<a class="toc-item" href="tom-047.html" data-n="47"><span class="toc-num">47</span><span class="toc-titles"><span class="toc-en">Tom Slips Away</span><span class="toc-kr">몰래 빠져나간 톰</span></span></a>
+<a class="toc-item" href="tom-048.html" data-n="48"><span class="toc-num">48</span><span class="toc-titles"><span class="toc-en">Behind the Bed</span><span class="toc-kr">침대 뒤에서</span></span></a>
+<a class="toc-item" href="tom-049.html" data-n="49"><span class="toc-num">49</span><span class="toc-titles"><span class="toc-en">Good Night, Aunt Polly</span><span class="toc-kr">안녕히 주무세요, 폴리 이모</span></span></a>
+<a class="toc-item" href="tom-050.html" data-n="50"><span class="toc-num">50</span><span class="toc-titles"><span class="toc-en">Pirates Don&#x27;t Run Away</span><span class="toc-kr">해적은 도망치지 않아</span></span></a>
+<a class="toc-item" href="tom-051.html" data-n="51"><span class="toc-num">51</span><span class="toc-titles"><span class="toc-en">Homesick</span><span class="toc-kr">집이 그리워</span></span></a>
+<a class="toc-item" href="tom-052.html" data-n="52"><span class="toc-num">52</span><span class="toc-titles"><span class="toc-en">Tom&#x27;s Secret</span><span class="toc-kr">톰의 비밀</span></span></a>
+<a class="toc-item" href="tom-053.html" data-n="53"><span class="toc-num">53</span><span class="toc-titles"><span class="toc-en">Two Sick Pirates</span><span class="toc-kr">병이 난 두 해적</span></span></a>
+<a class="toc-item" href="tom-054.html" data-n="54"><span class="toc-num">54</span><span class="toc-titles"><span class="toc-en">The Storm</span><span class="toc-kr">폭풍우</span></span></a>
+<a class="toc-item" href="tom-055.html" data-n="55"><span class="toc-num">55</span><span class="toc-titles"><span class="toc-en">A Sad Saturday</span><span class="toc-kr">슬픈 토요일</span></span></a>
+<a class="toc-item" href="tom-056.html" data-n="56"><span class="toc-num">56</span><span class="toc-titles"><span class="toc-en">Their Own Funeral</span><span class="toc-kr">자기들의 장례식</span></span></a>
+<a class="toc-item" href="tom-057.html" data-n="57"><span class="toc-num">57</span><span class="toc-titles"><span class="toc-en">The Wonderful Dream</span><span class="toc-kr">놀라운 꿈</span></span></a>
+<a class="toc-item" href="tom-058.html" data-n="58"><span class="toc-num">58</span><span class="toc-titles"><span class="toc-en">Heroes at School</span><span class="toc-kr">학교의 영웅</span></span></a>
+<a class="toc-item" href="tom-059.html" data-n="59"><span class="toc-num">59</span><span class="toc-titles"><span class="toc-en">The Picnic Invitations</span><span class="toc-kr">소풍 초대</span></span></a>
+<a class="toc-item" href="tom-060.html" data-n="60"><span class="toc-num">60</span><span class="toc-titles"><span class="toc-en">Ink on the Spelling Book</span><span class="toc-kr">철자책에 쏟은 잉크</span></span></a>
+<a class="toc-item" href="tom-061.html" data-n="61"><span class="toc-num">61</span><span class="toc-titles"><span class="toc-en">The Bark in the Pocket</span><span class="toc-kr">주머니 속 나무껍질</span></span></a>
+<a class="toc-item" href="tom-062.html" data-n="62"><span class="toc-num">62</span><span class="toc-titles"><span class="toc-en">The Teacher&#x27;s Secret Book</span><span class="toc-kr">선생님의 비밀 책</span></span></a>
+<a class="toc-item" href="tom-063.html" data-n="63"><span class="toc-num">63</span><span class="toc-titles"><span class="toc-en">I Did It!</span><span class="toc-kr">제가 그랬어요!</span></span></a>
+<a class="toc-item" href="tom-064.html" data-n="64"><span class="toc-num">64</span><span class="toc-titles"><span class="toc-en">Examination Day</span><span class="toc-kr">발표회 날</span></span></a>
+<a class="toc-item" href="tom-065.html" data-n="65"><span class="toc-num">65</span><span class="toc-titles"><span class="toc-en">The Golden Head</span><span class="toc-kr">황금 머리</span></span></a>
+<a class="toc-item" href="tom-066.html" data-n="66"><span class="toc-num">66</span><span class="toc-titles"><span class="toc-en">The Red Sash</span><span class="toc-kr">빨간 띠</span></span></a>
+<a class="toc-item" href="tom-067.html" data-n="67"><span class="toc-num">67</span><span class="toc-titles"><span class="toc-en">A Boring Vacation</span><span class="toc-kr">지루한 방학</span></span></a>
+<a class="toc-item" href="tom-068.html" data-n="68"><span class="toc-num">68</span><span class="toc-titles"><span class="toc-en">Muff&#x27;s Friends</span><span class="toc-kr">머프의 친구들</span></span></a>
+<a class="toc-item" href="tom-069.html" data-n="69"><span class="toc-num">69</span><span class="toc-titles"><span class="toc-en">No Questions</span><span class="toc-kr">질문 없습니다</span></span></a>
+<a class="toc-item" href="tom-070.html" data-n="70"><span class="toc-num">70</span><span class="toc-titles"><span class="toc-en">Call Thomas Sawyer!</span><span class="toc-kr">토머스 소여를 부르세요!</span></span></a>
+<a class="toc-item" href="tom-071.html" data-n="71"><span class="toc-num">71</span><span class="toc-titles"><span class="toc-en">Bright Days, Dark Nights</span><span class="toc-kr">빛나는 낮, 어두운 밤</span></span></a>
+<a class="toc-item" href="tom-072.html" data-n="72"><span class="toc-num">72</span><span class="toc-titles"><span class="toc-en">Buried Treasure</span><span class="toc-kr">묻힌 보물</span></span></a>
+<a class="toc-item" href="tom-073.html" data-n="73"><span class="toc-num">73</span><span class="toc-titles"><span class="toc-en">What Will You Do with the Money?</span><span class="toc-kr">그 돈으로 뭐 할 거야?</span></span></a>
+<a class="toc-item" href="tom-074.html" data-n="74"><span class="toc-num">74</span><span class="toc-titles"><span class="toc-en">The Shadow at Midnight</span><span class="toc-kr">한밤중의 그림자</span></span></a>
+<a class="toc-item" href="tom-075.html" data-n="75"><span class="toc-num">75</span><span class="toc-titles"><span class="toc-en">Digging in the Dark</span><span class="toc-kr">어둠 속의 땅 파기</span></span></a>
+<a class="toc-item" href="tom-076.html" data-n="76"><span class="toc-num">76</span><span class="toc-titles"><span class="toc-en">Never Start on a Friday</span><span class="toc-kr">금요일에는 시작하지 마</span></span></a>
+<a class="toc-item" href="tom-077.html" data-n="77"><span class="toc-num">77</span><span class="toc-titles"><span class="toc-en">The Haunted House</span><span class="toc-kr">유령의 집</span></span></a>
+<a class="toc-item" href="tom-078.html" data-n="78"><span class="toc-num">78</span><span class="toc-titles"><span class="toc-en">Voices Downstairs</span><span class="toc-kr">아래층의 목소리</span></span></a>
+<a class="toc-item" href="tom-079.html" data-n="79"><span class="toc-num">79</span><span class="toc-titles"><span class="toc-en">A Box of Gold</span><span class="toc-kr">황금 상자</span></span></a>
+<a class="toc-item" href="tom-080.html" data-n="80"><span class="toc-num">80</span><span class="toc-titles"><span class="toc-en">Number Two</span><span class="toc-kr">2번</span></span></a>
+<a class="toc-item" href="tom-081.html" data-n="81"><span class="toc-num">81</span><span class="toc-titles"><span class="toc-en">Was It a Dream?</span><span class="toc-kr">꿈이었을까?</span></span></a>
+<a class="toc-item" href="tom-082.html" data-n="82"><span class="toc-num">82</span><span class="toc-titles"><span class="toc-en">Tom&#x27;s Plan</span><span class="toc-kr">톰의 계획</span></span></a>
+<a class="toc-item" href="tom-083.html" data-n="83"><span class="toc-num">83</span><span class="toc-titles"><span class="toc-en">Aunt Polly&#x27;s Towel</span><span class="toc-kr">폴리 이모의 수건</span></span></a>
+<a class="toc-item" href="tom-084.html" data-n="84"><span class="toc-num">84</span><span class="toc-titles"><span class="toc-en">What Tom Found</span><span class="toc-kr">톰이 발견한 것</span></span></a>
+<a class="toc-item" href="tom-085.html" data-n="85"><span class="toc-num">85</span><span class="toc-titles"><span class="toc-en">Becky&#x27;s Picnic</span><span class="toc-kr">베키의 소풍</span></span></a>
+<a class="toc-item" href="tom-086.html" data-n="86"><span class="toc-num">86</span><span class="toc-titles"><span class="toc-en">McDougal&#x27;s Cave</span><span class="toc-kr">맥두걸 동굴</span></span></a>
+<a class="toc-item" href="tom-087.html" data-n="87"><span class="toc-num">87</span><span class="toc-titles"><span class="toc-en">Huck Follows</span><span class="toc-kr">뒤를 밟는 허크</span></span></a>
+<a class="toc-item" href="tom-088.html" data-n="88"><span class="toc-num">88</span><span class="toc-titles"><span class="toc-en">Help for the Widow</span><span class="toc-kr">더글러스 부인을 도와줘</span></span></a>
+<a class="toc-item" href="tom-089.html" data-n="89"><span class="toc-num">89</span><span class="toc-titles"><span class="toc-en">A Name That Opens the Door</span><span class="toc-kr">문을 여는 이름</span></span></a>
+<a class="toc-item" href="tom-090.html" data-n="90"><span class="toc-num">90</span><span class="toc-titles"><span class="toc-en">Two Strangers</span><span class="toc-kr">수상한 두 사람</span></span></a>
+<a class="toc-item" href="tom-091.html" data-n="91"><span class="toc-num">91</span><span class="toc-titles"><span class="toc-en">Huck Says Too Much</span><span class="toc-kr">말실수한 허크</span></span></a>
+<a class="toc-item" href="tom-092.html" data-n="92"><span class="toc-num">92</span><span class="toc-titles"><span class="toc-en">Where Are Tom and Becky?</span><span class="toc-kr">톰과 베키는 어디에?</span></span></a>
+<a class="toc-item" href="tom-093.html" data-n="93"><span class="toc-num">93</span><span class="toc-titles"><span class="toc-en">Three Days and Nights</span><span class="toc-kr">사흘 낮 사흘 밤</span></span></a>
+<a class="toc-item" href="tom-094.html" data-n="94"><span class="toc-num">94</span><span class="toc-titles"><span class="toc-en">Deeper into the Cave</span><span class="toc-kr">동굴 속 더 깊이</span></span></a>
+<a class="toc-item" href="tom-095.html" data-n="95"><span class="toc-num">95</span><span class="toc-titles"><span class="toc-en">The Wrong Way</span><span class="toc-kr">엉뚱한 길</span></span></a>
+<a class="toc-item" href="tom-096.html" data-n="96"><span class="toc-num">96</span><span class="toc-titles"><span class="toc-en">Lost</span><span class="toc-kr">길을 잃다</span></span></a>
+<a class="toc-item" href="tom-097.html" data-n="97"><span class="toc-num">97</span><span class="toc-titles"><span class="toc-en">The Last Candle</span><span class="toc-kr">마지막 양초</span></span></a>
+<a class="toc-item" href="tom-098.html" data-n="98"><span class="toc-num">98</span><span class="toc-titles"><span class="toc-en">A Faraway Shout</span><span class="toc-kr">멀리서 들린 외침</span></span></a>
+<a class="toc-item" href="tom-099.html" data-n="99"><span class="toc-num">99</span><span class="toc-titles"><span class="toc-en">The Hand with the Candle</span><span class="toc-kr">촛불을 든 손</span></span></a>
+<a class="toc-item" href="tom-100.html" data-n="100"><span class="toc-num">100</span><span class="toc-titles"><span class="toc-en">They&#x27;re Found!</span><span class="toc-kr">아이들을 찾았다!</span></span></a>
+<a class="toc-item" href="tom-101.html" data-n="101"><span class="toc-num">101</span><span class="toc-titles"><span class="toc-en">The Iron Door</span><span class="toc-kr">철문</span></span></a>
+<a class="toc-item" href="tom-102.html" data-n="102"><span class="toc-num">102</span><span class="toc-titles"><span class="toc-en">The End of Outlaw Joe</span><span class="toc-kr">무법자 조의 최후</span></span></a>
+<a class="toc-item" href="tom-103.html" data-n="103"><span class="toc-num">103</span><span class="toc-titles"><span class="toc-en">The Money&#x27;s in the Cave!</span><span class="toc-kr">돈은 동굴에 있어!</span></span></a>
+<a class="toc-item" href="tom-104.html" data-n="104"><span class="toc-num">104</span><span class="toc-titles"><span class="toc-en">Tom Sawyer&#x27;s Gang</span><span class="toc-kr">톰 소여 갱단</span></span></a>
+<a class="toc-item" href="tom-105.html" data-n="105"><span class="toc-num">105</span><span class="toc-titles"><span class="toc-en">Under the Cross</span><span class="toc-kr">십자가 아래</span></span></a>
+<a class="toc-item" href="tom-106.html" data-n="106"><span class="toc-num">106</span><span class="toc-titles"><span class="toc-en">We&#x27;re Rich, Tom!</span><span class="toc-kr">우린 부자야, 톰!</span></span></a>
+<a class="toc-item" href="tom-107.html" data-n="107"><span class="toc-num">107</span><span class="toc-titles"><span class="toc-en">Two New Suits</span><span class="toc-kr">새 옷 두 벌</span></span></a>
+<a class="toc-item" href="tom-108.html" data-n="108"><span class="toc-num">108</span><span class="toc-titles"><span class="toc-en">Huck&#x27;s Rich!</span><span class="toc-kr">허크는 부자예요!</span></span></a>
+<a class="toc-item" href="tom-109.html" data-n="109"><span class="toc-num">109</span><span class="toc-titles"><span class="toc-en">Huck Runs Away</span><span class="toc-kr">도망친 허크</span></span></a>
+<a class="toc-item" href="tom-110.html" data-n="110"><span class="toc-num">110</span><span class="toc-titles"><span class="toc-en">A Really Great Robber</span><span class="toc-kr">정말 훌륭한 도둑</span></span></a>
+</div></div></div>
+<script>
+(function(){var n=59;var items=document.querySelectorAll('.toc-item');items.forEach(function(el){if(parseInt(el.dataset.n)===n){el.classList.add('current');setTimeout(function(){el.scrollIntoView({block:'center'});},100);}});})();
 </script>
 </body></html>
