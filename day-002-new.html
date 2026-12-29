@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only"><meta name="google" content="notranslate">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<title>Day 2 – Is Cheese sleeping?</title>
+<style>
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:400;font-display:block;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:700;font-display:block;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light only;--bg:#FFF8E7;--card:#FFFFFF;--border:#6B4E37;--accent:#F2A93B;--accent2:#E8752B;--pink:#F07FA8;--blue:#5DADE2;--green:#27AE60;--purple:#7A5BC4;--text:#3B2A20;--sub:#7A6656;--light:#FFF4D6;--chip-blue:#CFE3FF;--chip-orange:#FFC48A;--chip-green:#C8F5D6;--chip-purple:#E4D7FA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9e4d6}
+body{margin:0;font-family:'Fredoka','Noto Sans KR',sans-serif;color:var(--text)}
+.sheet{width:794px;height:1122px;overflow:hidden;position:relative;margin:0 auto}
+.pg{width:794px;height:1122px;background:var(--bg);padding:32px 40px 48px;display:flex;flex-direction:column;position:relative}
+.hdr{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.day-badge{background:var(--accent);color:#fff;font-weight:700;font-size:15px;letter-spacing:1px;border-radius:14px;padding:8px 14px;text-align:center;line-height:1.1}
+.day-badge b{display:block;font-size:30px;letter-spacing:0}
+.hdr-text h1{font-size:36px;line-height:1.15;color:var(--text)}
+.hdr-text .sub{font-size:15px;color:var(--sub);margin-top:2px}
+.intro-card{background:var(--card);border:3px solid var(--border);border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.intro-card .dialogue{flex:1;font-size:18px;line-height:1.5}
+.intro-card .dialogue .name{font-weight:700;display:inline-block;width:72px}
+.intro-card .dialogue .name.cheese{color:var(--accent2)}
+.intro-card .dialogue .name.rina{color:var(--purple)}
+.key{color:#BE2F5B;font-weight:700}
+.sec{font-size:22px;font-weight:700;color:#C2410C;margin:12px 0 8px;display:flex;align-items:center;gap:8px}
+.sec-num{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:none}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ex-box{background:var(--card);border:3px solid var(--border);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ex-box .label{font-size:13px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:3px 14px;align-self:flex-start}
+.ex-box .label.blue{background:var(--blue)}
+.ex-box .label.green{background:var(--green)}
+.ex-box .label.purple{background:var(--purple)}
+.ex-box .sentences{font-size:18px;line-height:1.5}
+.chip{border-radius:999px;padding:2px 12px;border:2px solid var(--border);font-size:16px;font-weight:600;display:inline-block}
+.rule-box{background:var(--card);border:3px dashed var(--border);border-radius:18px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.rule-row{display:flex;align-items:center;gap:10px;font-size:18px}
+.rule-row .chip{font-size:15px;padding:3px 14px}
+.rule-box .note{font-size:16px;color:var(--sub)}
+.story-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.story-card{background:var(--card);border:3px solid var(--border);border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:15px;line-height:1.3}
+.act-row{display:flex;align-items:center;gap:12px;background:var(--card);border:2.5px solid var(--border);border-radius:14px;padding:8px 14px;font-size:18px;margin-bottom:8px}
+.act-row svg{flex:none}
+.opt{display:inline-block;border:2.5px solid var(--border);border-radius:999px;padding:1px 10px;margin:0 3px;background:var(--bg);font-size:17px;line-height:1.3}
+.write-row{background:var(--card);border:2.5px solid var(--border);border-radius:14px;padding:10px 16px;display:flex;flex-direction:column;gap:10px;font-size:18px}
+.blank{display:inline-block;min-width:160px;border-bottom:3px solid var(--text);height:24px;vertical-align:bottom}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.qa-box{background:var(--card);border:2.5px solid var(--border);border-radius:14px;padding:10px 16px;display:flex;flex-direction:column;gap:10px;font-size:18px}
+.qa-item{display:flex;gap:8px;align-items:baseline}
+.qa-item .blank{flex:1;min-width:0}
+.summary-box{background:var(--card);border:3px solid var(--border);border-radius:18px;padding:14px 20px;display:flex;flex-direction:column;gap:6px}
+.summary-box .label{font-size:14px;color:var(--sub)}
+.summary-box .item{font-size:21px;line-height:1.3}
+.summary-box .write-line{border-bottom:3px solid var(--text);height:22px;margin-bottom:4px}
+.pfoot{position:absolute;left:0;right:0;bottom:0;height:36px;background:#e9e4d6;display:flex;align-items:center;justify-content:center;padding:0 40px;font-size:13px;color:var(--sub);font-weight:500}
+.spk{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--border);background:#D9C8F5;cursor:pointer;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center}
+@media print{.sheet{margin:0!important;break-after:page;page-break-after:always}body{background:#fff}}
+@media(max-width:810px){.sheet{zoom:calc(100vw / 794);height:auto;min-height:1122px}}
+</style>
+</head><body>
+
+<!-- ═══════════ PAGE 1 ═══════════ -->
+<div class="sheet">
+<div class="pg">
+<div class="pfoot">© Cheese English. All rights reserved.</div>
+
+<div class="hdr">
+  <div class="day-badge">DAY<b>2</b></div>
+  <div class="hdr-text">
+    <h1>Is Cheese sleeping?</h1>
+    <div class="sub">현재진행 · 질문과 부정</div>
+  </div>
+</div>
+
+<!-- Intro Dialogue -->
+<div class="intro-card">
+  <div style="flex:none;width:80px;text-align:center">
+    <svg viewBox="370 400 120 120" width="80" height="80"><g transform="rotate(0 425 440)"><path fill="#FFB938" stroke="#3B2A20" stroke-width="5" stroke-linejoin="round" d="M382 432 L384 384 L414 410 Z"/><path fill="#FFB938" stroke="#3B2A20" stroke-width="5" stroke-linejoin="round" d="M468 432 L466 384 L436 410 Z"/><ellipse cx="425" cy="444" rx="52" ry="44" fill="#FFC94D" stroke="#3B2A20" stroke-width="5"/></g><g transform="translate(425,444) rotate(0) scale(0.765,0.733) translate(-100,-104)"><path d="M100 46 v16 M83 49 l4 14 M117 49 l-4 14" stroke="#E8952B" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="94" r="8" fill="#3B2A20"/><circle cx="128" cy="94" r="8" fill="#3B2A20"/><ellipse cx="62" cy="122" rx="11" ry="7" fill="#F7A1C4"/><ellipse cx="138" cy="122" rx="11" ry="7" fill="#F7A1C4"/><path d="M93 116 h14 l-7 8 z" fill="#F07FA8"/><path d="M91 130 h18" stroke="#3B2A20" stroke-width="4" stroke-linecap="round"/><path d="M40 110 h-22 M42 122 l-20 6 M160 110 h22 M158 122 l20 6" stroke="#3B2A20" stroke-width="5" stroke-linecap="round"/></g><text x="478" y="420" font-family="Fredoka,sans-serif" font-weight="700" font-size="28" fill="#E8952B">?</text></svg>
+  </div>
+  <div class="dialogue">
+    <div><span class="name cheese">Cheese</span> Rina, <b class="key">are you sleeping</b>? I <b class="key">am not sleeping</b>!</div>
+    <div><span class="name rina">Rina</span> No, I <b class="key">am not sleeping</b>, either! Let's play!</div>
+  </div>
+  <button class="spk" onclick="say(this)" data-say="Rina, are you sleeping? I am not sleeping! No, I am not sleeping, either! Let's play!"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9z" fill="#2B2D42"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="#2B2D42" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+</div>
+
+<!-- Section 1: Ask and Answer -->
+<div class="sec"><span class="sec-num">1</span> Ask and Answer</div>
+<div class="ex-grid">
+  <div class="ex-box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="label blue">ARE YOU…?</span></div>
+    <div class="sentences"><b class="key">Are you singing</b>?<br>Yes, I <b class="key">am</b>.</div>
+  </div>
+  <div class="ex-box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="label" style="background:var(--accent2)">IS CHEESE…?</span></div>
+    <div class="sentences"><b class="key">Is Cheese sleeping</b>?<br>No, he <b class="key">is not</b>.</div>
+  </div>
+  <div class="ex-box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="label" style="background:#E74C3C">I AM NOT</span></div>
+    <div class="sentences">I <b class="key">am not singing</b>.<br>I <b class="key">am not sleeping</b>.</div>
+  </div>
+  <div class="ex-box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="label" style="background:#E74C3C">CHEESE IS NOT</span></div>
+    <div class="sentences">Cheese <b class="key">is not jumping</b>.<br>He <b class="key">is not swimming</b>.</div>
+  </div>
+</div>
+
+<!-- Section 2: Magic Rule -->
+<div class="sec"><span class="sec-num">2</span> Magic Rule</div>
+<div class="rule-box">
+  <div class="rule-row"><span class="chip" style="background:var(--chip-orange)">QUESTION</span> <b class="key">Are</b> + you + singing?</div>
+  <div class="rule-row"><span class="chip" style="background:var(--chip-green)">QUESTION</span> <b class="key">Is</b> + Cheese + sleeping?</div>
+  <div class="rule-row"><span class="chip" style="background:var(--chip-purple)">NO!</span> I <b class="key">am not</b> + singing.</div>
+  <div class="rule-row"><span class="chip" style="background:var(--chip-purple)">NO!</span> Cheese <b class="key">is not</b> + jumping.</div>
+  <div class="note">👉 Put <b>Are / Is</b> first to ask. Add <b>not</b> to say no.</div>
+</div>
+
+<!-- Section 3: Add -ing -->
+<div class="sec"><span class="sec-num">3</span> Add -ing
+  <button class="spk" style="width:30px;height:30px" onclick="say(this)" data-say="swim, swimming. dance, dancing. sing, singing. sleep, sleeping."><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9z" fill="#2B2D42"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="#2B2D42" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+</div>
+<div class="story-grid">
+  <div class="story-card">
+    <svg viewBox="0 0 80 80" width="48" height="48"><circle cx="30" cy="28" r="9" fill="#F4A340" stroke="#2B2D42" stroke-width="4"/><path d="M38 34 l22 6" stroke="#2B2D42" stroke-width="5" stroke-linecap="round"/><path d="M6 56 q8-8 16 0 t16 0 t16 0 t16 0" stroke="#2A9D8F" stroke-width="5" fill="none"/></svg>
+    <div>swim → <b>swimming</b></div>
+  </div>
+  <div class="story-card">
+    <svg viewBox="0 0 80 80" width="48" height="48"><circle cx="40" cy="16" r="9" fill="#F4A340" stroke="#2B2D42" stroke-width="4"/><path d="M40 26 v22 M40 32 l-18 -12 M40 32 l18 8 M40 48 l-14 20 M40 48 l16 16" stroke="#2B2D42" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M68 10 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#F4C95D"/></svg>
+    <div>dance → <b>dancing</b></div>
+  </div>
+  <div class="story-card">
+    <svg viewBox="0 0 80 80" width="48" height="48"><rect x="28" y="8" width="24" height="34" rx="12" fill="#F9C5D1" stroke="#2B2D42" stroke-width="4"/><path d="M20 36 q20 30 40 0 M40 58 v12 M26 72 h28" stroke="#2B2D42" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <div>sing → <b>singing</b></div>
+  </div>
+  <div class="story-card">
+    <svg viewBox="0 0 80 80" width="48" height="48"><path d="M44 14 a26 26 0 1 0 22 44 a22 22 0 0 1 -22 -44z" fill="#F4C95D" stroke="#2B2D42" stroke-width="4"/><path d="M52 18 h12 l-12 12 h12" stroke="#2A6FDB" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <div>sleep → <b>sleeping</b></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- ═══════════ PAGE 2 ═══════════ -->
+<div class="sheet">
+<div class="pg">
+<div class="pfoot">© Cheese English. All rights reserved.</div>
+
+<div class="hdr">
+  <div class="day-badge">DAY<b>2</b></div>
+  <div class="hdr-text">
+    <h1>Let's Play!</h1>
+    <div class="sub">현재진행 · 질문과 부정</div>
+  </div>
+</div>
+
+<!-- Activity 1 -->
+<div class="sec"><span class="sec-num">A1</span> Circle the right word.</div>
+<div class="act-row">
+  <svg viewBox="0 0 80 80" width="48" height="48"><ellipse cx="36" cy="52" rx="22" ry="16" fill="#F4C95D" stroke="#2B2D42" stroke-width="3"/><circle cx="24" cy="48" r="4" fill="#E74C3C"/><circle cx="34" cy="44" r="4" fill="#3498DB"/><circle cx="44" cy="48" r="4" fill="#2ECC71"/><path d="M52 46 l14 -30" stroke="#8B4513" stroke-width="5" stroke-linecap="round"/><ellipse cx="68" cy="12" rx="5" ry="8" transform="rotate(-20 68 12)" fill="#E74C3C" stroke="#2B2D42" stroke-width="2"/></svg>
+  <div>1. <span class="opt">Are</span><span class="opt">Is</span> you painting?</div>
+</div>
+<div class="act-row">
+  <svg viewBox="370 400 120 100" width="48" height="40"><g transform="rotate(0 425 440)"><path fill="#FFB938" stroke="#3B2A20" stroke-width="5" stroke-linejoin="round" d="M382 432 L384 400 L414 420 Z"/><path fill="#FFB938" stroke="#3B2A20" stroke-width="5" stroke-linejoin="round" d="M468 432 L466 400 L436 420 Z"/><ellipse cx="425" cy="444" rx="42" ry="34" fill="#FFC94D" stroke="#3B2A20" stroke-width="5"/></g><g transform="translate(425,444) scale(0.6) translate(-100,-104)"><path d="M100 46 v16" stroke="#E8952B" stroke-width="6" stroke-linecap="round"/><path d="M66 100 q10 8 20 0 M114 100 q10 8 20 0" fill="none" stroke="#3B2A20" stroke-width="6" stroke-linecap="round"/><path d="M93 116 h14 l-7 8 z" fill="#F07FA8"/><path d="M91 130 h18" stroke="#3B2A20" stroke-width="4" stroke-linecap="round"/></g></svg>
+  <div>2. <span class="opt">Are</span><span class="opt">Is</span> Cheese hiding?</div>
+</div>
+<div class="act-row">
+  <svg viewBox="0 0 80 80" width="48" height="48"><g transform="rotate(-18 28 46)"><rect x="16" y="24" width="20" height="42" rx="10" fill="#FBD3B4" stroke="#2B2D42" stroke-width="4"/></g><g transform="rotate(18 52 46)"><rect x="44" y="24" width="20" height="42" rx="10" fill="#FBD3B4" stroke="#2B2D42" stroke-width="4"/></g><path d="M40 6 v10 M22 8 l5 9 M58 8 l-5 9" fill="none" stroke="#F4A340" stroke-width="4" stroke-linecap="round"/></svg>
+  <div>3. I <span class="opt">am not</span><span class="opt">is not</span> clapping.</div>
+</div>
+
+<!-- Activity 2 -->
+<div class="sec"><span class="sec-num">A2</span> Write Are or Is.</div>
+<div class="chip-row">
+  <span class="chip" style="background:var(--chip-orange)">Are</span>
+  <span class="chip" style="background:var(--chip-green)">Is</span>
+</div>
+<div class="write-row">
+  <div>1. <span class="blank" style="min-width:120px"></span> you running?</div>
+  <div>2. <span class="blank" style="min-width:120px"></span> Cheese hiding?</div>
+  <div>3. <span class="blank" style="min-width:120px"></span> you washing the dishes?</div>
+</div>
+
+<!-- Activity 3 -->
+<div class="sec"><span class="sec-num">A3</span> Ask and Answer!</div>
+<div class="qa-box">
+  <div class="qa-item"><div>1. Are you sleeping?</div><span class="blank"></span></div>
+  <div class="qa-item"><div>2. What are you doing?</div>I am <span class="blank"></span>.</div>
+</div>
+
+<!-- Summary -->
+<div class="sec" style="margin-top:16px"><span style="font-size:22px">⭐</span> Today's Summary
+  <button class="spk" style="width:30px;height:30px" onclick="say(this)" data-say="Are you singing? Is Cheese sleeping? I am not sleeping."><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9z" fill="#2B2D42"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="#2B2D42" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+</div>
+<div class="summary-box">
+  <div class="label">Read it. Write it!</div>
+  <div class="item">1. <b class="key">Are you singing</b>?</div>
+  <div class="write-line"></div>
+  <div class="item">2. <b class="key">Is Cheese sleeping</b>?</div>
+  <div class="write-line"></div>
+  <div class="item">3. I <b class="key">am not sleeping</b>.</div>
+  <div class="write-line"></div>
+</div>
+
+</div>
+</div>
+
+<script>
+function say(el){try{var t=el.getAttribute('data-say');speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.8;u.pitch=1.1;speechSynthesis.speak(u);}catch(e){}}
+window.addEventListener('pagehide',function(){speechSynthesis.cancel();});
+</script>
+<script>
+function mobileScale(){var vw=document.documentElement.clientWidth;if(vw<=810){var z=vw/794;document.querySelectorAll('.sheet').forEach(function(s){s.style.zoom=z;s.style.maxWidth='none';s.style.margin='0 auto'});}else{document.querySelectorAll('.sheet').forEach(function(s){s.style.zoom='';s.style.maxWidth='';s.style.margin='0 auto';});}}
+mobileScale();window.addEventListener('resize',mobileScale);window.addEventListener('load',mobileScale);
+</script>
+</body></html>
