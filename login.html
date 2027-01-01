@@ -267,7 +267,7 @@ h1 {
         <input type="tel" id="signup-phone" placeholder="010-0000-0000">
       </div>
       <div class="agree-group">
-        <label><input type="checkbox" id="agree-terms" required> <span><a href="terms.html" target="_blank">이용약관</a> 및 <a href="terms.html#privacy" target="_blank">개인정보처리방침</a>에 동의합니다. (필수)</span></label>
+        <label><input type="checkbox" id="agree-terms" required> <span><a href="terms" target="_blank">이용약관</a> 및 <a href="terms#privacy" target="_blank">개인정보처리방침</a>에 동의합니다. (필수)</span></label>
       </div>
       <div class="agree-group">
         <label><input type="checkbox" id="agree-marketing"> <span>마케팅 정보 수신에 동의합니다. (선택)</span></label>
@@ -302,7 +302,7 @@ const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
 // 이미 로그인된 상태면 메인으로 이동 (자동 로그인)
 if (sb) {
   sb.auth.getSession().then(({data:{session}}) => {
-    if (session) location.href = 'index.html';
+    if (session) location.href = '/';
   });
 }
 
@@ -370,7 +370,7 @@ async function handleLogin(e) {
       }
     } catch(e) {}
     showMsg('login-msg', '로그인 성공! 이동 중...', 'success');
-    setTimeout(() => location.href = 'index.html', 800);
+    setTimeout(() => location.href = '/', 800);
   }
 }
 
