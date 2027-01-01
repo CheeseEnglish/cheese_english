@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,25 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>310</b></div><div class="nh-t"><h1>A Scarf for Cheese</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ㊺<span style="flex:1"></span><div class="audio-bar" data-say="Day 310. A Scarf for Cheese. Rina: Mom, can you teach me how to knit? Mom: What do you want to make? Rina: A scarf for Cheese. He&#x27;s too small to wear mine, so I want to make a tiny one. Mom: This color is perfect for Cheese. Mom: First, hold the needles like this. It&#x27;s easy to learn, but it takes practice. Rina tried. The yarn kept slipping off the needles. Rina: This is harder than I thought. Mom: You&#x27;re doing well. It&#x27;s normal to make mistakes at first. Rina kept trying. After thirty minutes, she had knitted a small strip. It was uneven — some parts were too tight, and some were too loose. Rina: It&#x27;s not perfect enough to sell in a store. Mom: But it&#x27;s perfect enough for Cheese. Rina worked on it for two more days. The scarf grew longer, and her stitches got better. On the third day, the scarf was done. It was small, orange, and a little bumpy. Mom: Let&#x27;s try it on Cheese. Rina wrapped the scarf gently around Cheese&#x27;s neck. Cheese looked up at her. Rina: Does it look okay? Cheese didn&#x27;t try to take it off. He just sat there, looking warm. Mom: I think he&#x27;s happy to wear it. Rina took a photo. Cheese in his orange scarf, sitting by the window, with snow falling outside. Rina: This is the cutest photo I&#x27;ve ever taken. It was nice to make something with her own hands. It wasn&#x27;t easy to learn, but it was worth it."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>310</b></div><div class="nh-t"><h1>A Scarf for Cheese</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ㊺<span style="flex:1"></span><div class="audio-bar" data-say="Day 310. A Scarf for Cheese. Rina: Mom, can you teach me how to knit? Mom: What do you want to make? Rina: A scarf for Cheese. He&#x27;s too small to wear mine, so I want to make a tiny one. Mom: This color is perfect for Cheese. Mom: First, hold the needles like this. It&#x27;s easy to learn, but it takes practice. Rina tried. The yarn kept slipping off the needles. Rina: This is harder than I thought. Mom: You&#x27;re doing well. It&#x27;s normal to make mistakes at first. Rina kept trying. After thirty minutes, she had knitted a small strip. It was uneven — some parts were too tight, and some were too loose. Rina: It&#x27;s not perfect enough to sell in a store. Mom: But it&#x27;s perfect enough for Cheese. Rina worked on it for two more days. The scarf grew longer, and her stitches got better. On the third day, the scarf was done. It was small, orange, and a little bumpy. Mom: Let&#x27;s try it on Cheese. Rina wrapped the scarf gently around Cheese&#x27;s neck. Cheese looked up at her. Rina: Does it look okay? Cheese didn&#x27;t try to take it off. He just sat there, looking warm. Mom: I think he&#x27;s happy to wear it. Rina took a photo. Cheese in his orange scarf, sitting by the window, with snow falling outside. Rina: This is the cutest photo I&#x27;ve ever taken. It was nice to make something with her own hands. It wasn&#x27;t easy to learn, but it was worth it."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;padding:0">
-<img src="images/day-310.png" alt="A Scarf for Cheese" style="width:100%;display:block;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">Can you teach me how to knit?</td><td class="kr">뜨개질하는 법 알려줘 → teach me how to</td></tr>
+<tr><td class="en">What do you want to make?</td><td class="kr">뭘 만들고 싶어? → want to + 동사원형</td></tr>
+<tr><td class="en">He's too small to wear mine.</td><td class="kr">너무 작아서 못 입어 → too + 형용사 + to</td></tr>
+<tr><td class="en">I want to make a tiny one.</td><td class="kr">만들고 싶어 → want to + 동사원형</td></tr>
+<tr><td class="en">This color is perfect for Cheese.</td><td class="kr">치즈한테 딱 맞아 → is perfect for</td></tr>
+<tr><td class="en">Mom taught Rina how to knit.</td><td class="kr">가르쳐줬어 → taught (teach 과거)</td></tr>
+<tr><td class="en">A scarf for Cheese</td><td class="kr">치즈를 위한 목도리 → for + 대상</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-310.png" alt="A Scarf for Cheese" >
 </div>
 
 <div class="story-text">

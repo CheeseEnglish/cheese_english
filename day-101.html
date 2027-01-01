@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,26 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>101</b></div><div class="nh-t"><h1>Cheese and the Butterfly</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑯<span style="flex:1"></span><div class="audio-bar" data-say="Day 101. Cheese and the Butterfly. The window was open. A yellow butterfly flew into the living room. Cheese saw it. His eyes got big. His tail started moving. Rina: Cheese, you shouldn&#x27;t chase it. You should stay on the sofa. But Cheese jumped off the sofa. He ran after the butterfly. The butterfly flew over the table. Cheese jumped onto the table. CRASH! Mom&#x27;s favorite flowerpot fell on the floor. Mom: Cheese! You must not jump on the table! Cheese didn&#x27;t stop. The butterfly flew to the bookshelf. Cheese climbed up. Three books fell down. Dad: Should I catch him? Mom: Yes, you should! Dad grabbed Cheese, but the butterfly was already flying out the window. Cheese looked sad. He watched the butterfly disappear. Rina: You should not do that, Cheese. Now we have to clean up this mess. Mom: And you have to buy me a new flowerpot. Rina: Me? Why do I have to pay for it? Mom: Because he is your cat. That evening, Rina closed all the windows. We shouldn&#x27;t leave the windows open anymore. Cheese sat by the closed window, watching the butterflies outside."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>101</b></div><div class="nh-t"><h1>Cheese and the Butterfly</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑯<span style="flex:1"></span><div class="audio-bar" data-say="Day 101. Cheese and the Butterfly. The window was open. A yellow butterfly flew into the living room. Cheese saw it. His eyes got big. His tail started moving. Rina: Cheese, you shouldn&#x27;t chase it. You should stay on the sofa. But Cheese jumped off the sofa. He ran after the butterfly. The butterfly flew over the table. Cheese jumped onto the table. CRASH! Mom&#x27;s favorite flowerpot fell on the floor. Mom: Cheese! You must not jump on the table! Cheese didn&#x27;t stop. The butterfly flew to the bookshelf. Cheese climbed up. Three books fell down. Dad: Should I catch him? Mom: Yes, you should! Dad grabbed Cheese, but the butterfly was already flying out the window. Cheese looked sad. He watched the butterfly disappear. Rina: You should not do that, Cheese. Now we have to clean up this mess. Mom: And you have to buy me a new flowerpot. Rina: Me? Why do I have to pay for it? Mom: Because he is your cat. That evening, Rina closed all the windows. We shouldn&#x27;t leave the windows open anymore. Cheese sat by the closed window, watching the butterflies outside."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;padding:0">
-<img src="images/day-101.png" alt="Cheese and the Butterfly" style="width:100%;display:block;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">You shouldn't chase it.</td><td class="kr">쫓으면 안 돼 → shouldn't + 동사원형</td></tr>
+<tr><td class="en">You should stay on the sofa.</td><td class="kr">소파에 있어야 해 → should + 동사원형</td></tr>
+<tr><td class="en">A butterfly flew into the room.</td><td class="kr">날아 들어왔어 → flew (fly 과거)</td></tr>
+<tr><td class="en">His eyes got big.</td><td class="kr">커졌어 → got + 형용사 (변화)</td></tr>
+<tr><td class="en">His tail started moving.</td><td class="kr">움직이기 시작했어 → started + ~ing</td></tr>
+<tr><td class="en">He jumped off the sofa.</td><td class="kr">뛰어내렸어 → jumped off</td></tr>
+<tr><td class="en">Cheese knocked over the vase.</td><td class="kr">꽃병을 넘어뜨렸어 → knocked over</td></tr>
+<tr><td class="en">The butterfly flew out the window.</td><td class="kr">창문으로 날아갔어 → flew out</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-101.png" alt="Cheese and the Butterfly" >
 </div>
 
 <div class="story-text">

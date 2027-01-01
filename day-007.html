@@ -29,16 +29,22 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 .story-text p{margin:0 0 10px}
 .story-text .dialog{
   padding:3px 0;
@@ -71,10 +77,28 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">© Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>7</b></div><div class="nh-t"><h1>Cheese Wants to Play</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ①<span style="flex:1"></span><div class="audio-bar" data-say="Day 7. Cheese Wants to Play. Cheese is getting better every day. He eats his fish. He drinks his water. But he never plays. Rina: Cheese, do you want to play? Cheese is just sitting in his box. Rina is picking up a sock from the floor. She is waving it in front of Cheese. Cheese is watching the sock. His eyes are getting big. His tail is moving! Rina: Look! Cheese is playing! Rina shakes the sock left and right. Cheese is jumping! He is catching the sock with his paws. He is rolling on the floor! Rina is laughing. Cheese is running after the sock. He is fast! Rina: Cheese, you are so cute! Now, every morning, Rina waves the sock. And every evening, Cheese waits for it. Cheese doesn&#39;t play with toys. He only plays with Rina&#39;s sock!"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>7</b></div><div class="nh-t"><h1>Cheese Wants to Play</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ①<span style="flex:1"></span><div class="audio-bar" data-say="Day 7. Cheese Wants to Play. Cheese is getting better every day. He eats his fish. He drinks his water. But he never plays. Rina: Cheese, do you want to play? Cheese is just sitting in his box. Rina is picking up a sock from the floor. She is waving it in front of Cheese. Cheese is watching the sock. His eyes are getting big. His tail is moving! Rina: Look! Cheese is playing! Rina shakes the sock left and right. Cheese is jumping! He is catching the sock with his paws. He is rolling on the floor! Rina is laughing. Cheese is running after the sock. He is fast! Rina: Cheese, you are so cute! Now, every morning, Rina waves the sock. And every evening, Cheese waits for it. Cheese doesn&#39;t play with toys. He only plays with Rina&#39;s sock!"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div><div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">is getting better</td><td class="kr">be동사 + ~ing = 지금 변하고 있어</td></tr>
+<tr><td class="en">He eats his fish.</td><td class="kr">매일 하는 일 → he 뒤에 -s 붙여요</td></tr>
+<tr><td class="en">He drinks his water.</td><td class="kr">매일 마셔 → drinks (-s)</td></tr>
+<tr><td class="en">he never plays</td><td class="kr">절대 안 해 → never + 동사원형</td></tr>
+<tr><td class="en">Do you want to play?</td><td class="kr">질문할 때 Do + 주어 + 동사원형?</td></tr>
+<tr><td class="en">is just sitting</td><td class="kr">그냥 앉아 있어 → be동사 + ~ing</td></tr>
+<tr><td class="en">is picking up</td><td class="kr">줍고 있어 → be동사 + ~ing</td></tr>
+<tr><td class="en">is waving it</td><td class="kr">흔들고 있어 → be동사 + ~ing</td></tr>
+<tr><td class="en">His eyes are getting big.</td><td class="kr">커지고 있어 → are getting + 형용사 (변화)</td></tr>
+<tr><td class="en">He is catching the sock.</td><td class="kr">잡고 있어 → be동사 + ~ing</td></tr>
+<tr><td class="en">doesn't play with toys</td><td class="kr">안 해 → doesn't + 동사원형</td></tr>
+<tr><td class="en">Rina waves the sock.</td><td class="kr">매일 흔들어 → 현재시제 (-s)</td></tr>
+<tr><td class="en">Cheese waits for it.</td><td class="kr">매일 기다려 → 현재시제 (-s)</td></tr>
+</table>
 
-<div class="story-illust" style="margin-top:23px;height:auto;padding:0">
-<img src="images/day-007.png" alt="Cheese Wants to Play" style="width:100%;display:block;border-radius:24px">
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-007.png" alt="Cheese Wants to Play">
 </div>
 
 <div class="story-text">
@@ -91,6 +115,8 @@ body{position:relative;padding-bottom:0}
 <p class="narrator">Now, every morning, Rina waves the sock. And every evening, Cheese waits for it.</p>
 <p class="narrator">Cheese doesn't play with toys. <span class="highlight">He only plays with Rina's sock!</span></p>
 </div>
+
+
 
 </div></div>
 

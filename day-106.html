@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,25 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>106</b></div><div class="nh-t"><h1>A Secret Box</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑰<span style="flex:1"></span><div class="audio-bar" data-say="Day 106. A Secret Box. There was a box on the kitchen table. It was wrapped in blue paper with a yellow ribbon. Rina: What&#x27;s that? Mom: I don&#x27;t know. Dad brought it home. Rina: It must be a present! Dad&#x27;s birthday isn&#x27;t today, so it can&#x27;t be for him. Mom: It might be for you. Rina: Or it might be for Cheese! Cheese jumped onto the table and sniffed the box. He pushed it with his nose. Mom: Cheese, get down! Rina: It can&#x27;t be a book. Books don&#x27;t move. Rina: It must be something alive! A hamster? A fish? Mom: It can&#x27;t be a fish. Fish need water. Dad: I see you found the box! Rina: What is it? Can I open it? Dad: I suggest that you open it carefully. Rina pulled the ribbon. She opened the box slowly. Inside, there was a small collar. It was orange, just like Cheese. The name tag said Cheese. Rina: It&#x27;s for Cheese! Dad: Now everyone will know his name. Mom: I insist that he wear it every day. Cheese shook his head. The bell went ding ding ding. He looked very proud."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>106</b></div><div class="nh-t"><h1>A Secret Box</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑰<span style="flex:1"></span><div class="audio-bar" data-say="Day 106. A Secret Box. There was a box on the kitchen table. It was wrapped in blue paper with a yellow ribbon. Rina: What&#x27;s that? Mom: I don&#x27;t know. Dad brought it home. Rina: It must be a present! Dad&#x27;s birthday isn&#x27;t today, so it can&#x27;t be for him. Mom: It might be for you. Rina: Or it might be for Cheese! Cheese jumped onto the table and sniffed the box. He pushed it with his nose. Mom: Cheese, get down! Rina: It can&#x27;t be a book. Books don&#x27;t move. Rina: It must be something alive! A hamster? A fish? Mom: It can&#x27;t be a fish. Fish need water. Dad: I see you found the box! Rina: What is it? Can I open it? Dad: I suggest that you open it carefully. Rina pulled the ribbon. She opened the box slowly. Inside, there was a small collar. It was orange, just like Cheese. The name tag said Cheese. Rina: It&#x27;s for Cheese! Dad: Now everyone will know his name. Mom: I insist that he wear it every day. Cheese shook his head. The bell went ding ding ding. He looked very proud."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;padding:0">
-<img src="images/day-106.png" alt="A Secret Box" style="width:100%;display:block;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">It was wrapped in blue paper.</td><td class="kr">싸여 있었어 → was + 과거분사 (수동태)</td></tr>
+<tr><td class="en">It must be a present!</td><td class="kr">틀림없이 ~야 → must be</td></tr>
+<tr><td class="en">Dad brought it home.</td><td class="kr">가져왔어 → brought (bring 과거)</td></tr>
+<tr><td class="en">What could it be?</td><td class="kr">뭘까? → could + 동사원형 (추측)</td></tr>
+<tr><td class="en">It might be for Cheese.</td><td class="kr">~일 수도 있어 → might be</td></tr>
+<tr><td class="en">Dad's birthday isn't until next month.</td><td class="kr">다음 달까지 아니야 → isn't until</td></tr>
+<tr><td class="en">I don't know.</td><td class="kr">몰라 → don't know</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-106.png" alt="A Secret Box" >
 </div>
 
 <div class="story-text">

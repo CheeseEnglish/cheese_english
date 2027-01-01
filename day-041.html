@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,32 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>41</b></div><div class="nh-t"><h1>Cheese Is Better!</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑦<span style="flex:1"></span><div class="audio-bar" data-say="Day 41. Cheese Is Better! Last week, Cheese didn&#39;t walk at all. He stayed in his box all day. Every day, Rina gave him his medicine. She cleaned his box, and Dad checked his leg. Yesterday, something happened. Rina was doing her homework. Suddenly, she heard a noise. Cheese was running around the room! He jumped onto the bed and played with her socks. Rina: Dad, come here! Look at Cheese! Dad: Wow! His leg is better now. That evening, Mom went out to buy some milk. Dad opened the front door. Go on, Cheese. You are free now, he said. But Cheese didn&#39;t go. He sat down and looked at Rina. Meow! Then he ran back to her room and jumped into his box. Rina: Did he just say no?"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>41</b></div><div class="nh-t"><h1>Cheese Is Better!</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑦<span style="flex:1"></span><div class="audio-bar" data-say="Day 41. Cheese Is Better! Last week, Cheese didn&#39;t walk at all. He stayed in his box all day. Every day, Rina gave him his medicine. She cleaned his box, and Dad checked his leg. Yesterday, something happened. Rina was doing her homework. Suddenly, she heard a noise. Cheese was running around the room! He jumped onto the bed and played with her socks. Rina: Dad, come here! Look at Cheese! Dad: Wow! His leg is better now. That evening, Mom went out to buy some milk. Dad opened the front door. Go on, Cheese. You are free now, he said. But Cheese didn&#39;t go. He sat down and looked at Rina. Meow! Then he ran back to her room and jumped into his box. Rina: Did he just say no?"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;aspect-ratio:2752/1536;background:none">
-<img src="images/day-041.png" alt="Cheese comes back home" style="width:100%;height:100%;object-fit:cover;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">Cheese didn't walk at all.</td><td class="kr">전혀 안 했어 → didn't + 동사원형 + at all</td></tr>
+<tr><td class="en">He stayed in his box all day.</td><td class="kr">하루 종일 있었어 → 과거시제 + all day</td></tr>
+<tr><td class="en">Rina gave him his medicine.</td><td class="kr">줬어 → gave (give 과거)</td></tr>
+<tr><td class="en">She cleaned his box.</td><td class="kr">청소했어 → cleaned</td></tr>
+<tr><td class="en">Dad checked his leg.</td><td class="kr">확인했어 → checked</td></tr>
+<tr><td class="en">Rina was doing her homework.</td><td class="kr">숙제 하고 있었어 → was + ~ing</td></tr>
+<tr><td class="en">she heard a noise</td><td class="kr">소리를 들었어 → heard (hear 과거)</td></tr>
+<tr><td class="en">Cheese was running around.</td><td class="kr">뛰어다니고 있었어 → was + ~ing</td></tr>
+<tr><td class="en">He jumped onto the bed.</td><td class="kr">침대 위로 뛰어올랐어 → jumped onto</td></tr>
+<tr><td class="en">His leg is better now.</td><td class="kr">지금 나았어 → is + 형용사 + now</td></tr>
+<tr><td class="en">Mom went out to buy milk.</td><td class="kr">사러 나갔어 → went out to + 동사원형</td></tr>
+<tr><td class="en">Dad opened the front door.</td><td class="kr">열었어 → 과거시제</td></tr>
+<tr><td class="en">Cheese didn't go.</td><td class="kr">안 갔어 → didn't + 동사원형</td></tr>
+<tr><td class="en">He sat down and looked at Rina.</td><td class="kr">앉아서 봤어 → 과거시제 두 동작</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-041.png" alt="Cheese comes back home" >
 </div>
 
 <div class="story-text">

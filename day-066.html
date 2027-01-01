@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,29 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>66</b></div><div class="nh-t"><h1>Cheese and the Mirror</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑪<span style="flex:1"></span><div class="audio-bar" data-say="Day 66. Cheese and the Mirror. Cheese has lived with Rina for three weeks now. He has been eating well and sleeping well. Today, something funny happened. Rina was cleaning her room. She moved a big mirror next to the door. Cheese walked by and stopped. There was another cat in the mirror! An orange cat was staring at him. Cheese&#x27;s fur stood up. His tail got big and puffy. Hssss! Rina: Cheese, what are you doing? Cheese was hitting the mirror with his paw. The other cat hit back at the same time! Cheese jumped and ran behind the sofa. He had been hiding there for ten minutes when Dad came in. Dad: What happened? Rina: Cheese saw himself in the mirror. He has been hiding since then! Dad: How long has he been behind the sofa? Rina: For ten minutes! She put a fish snack in front of the sofa. Slowly, Cheese came out. He looked at the mirror one more time, then quickly looked away. Rina: It&#x27;s okay, Cheese. That cat is you! But Cheese didn&#x27;t believe her. Since that day, he has never walked past that mirror again."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>66</b></div><div class="nh-t"><h1>Cheese and the Mirror</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑪<span style="flex:1"></span><div class="audio-bar" data-say="Day 66. Cheese and the Mirror. Cheese has lived with Rina for three weeks now. He has been eating well and sleeping well. Today, something funny happened. Rina was cleaning her room. She moved a big mirror next to the door. Cheese walked by and stopped. There was another cat in the mirror! An orange cat was staring at him. Cheese&#x27;s fur stood up. His tail got big and puffy. Hssss! Rina: Cheese, what are you doing? Cheese was hitting the mirror with his paw. The other cat hit back at the same time! Cheese jumped and ran behind the sofa. He had been hiding there for ten minutes when Dad came in. Dad: What happened? Rina: Cheese saw himself in the mirror. He has been hiding since then! Dad: How long has he been behind the sofa? Rina: For ten minutes! She put a fish snack in front of the sofa. Slowly, Cheese came out. He looked at the mirror one more time, then quickly looked away. Rina: It&#x27;s okay, Cheese. That cat is you! But Cheese didn&#x27;t believe her. Since that day, he has never walked past that mirror again."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;padding:0">
-<img src="images/day-066.png" alt="Cheese and the Mirror" style="width:100%;display:block;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">Cheese has lived here for three weeks.</td><td class="kr">3주 동안 살았어 → has + 과거분사 + for</td></tr>
+<tr><td class="en">He has been eating well.</td><td class="kr">계속 잘 먹고 있어 → has been + ~ing</td></tr>
+<tr><td class="en">something funny happened</td><td class="kr">재미있는 일이 일어났어 → 과거시제</td></tr>
+<tr><td class="en">Rina was cleaning her room.</td><td class="kr">청소하고 있었어 → was + ~ing</td></tr>
+<tr><td class="en">She moved a big mirror.</td><td class="kr">옮겼어 → 과거시제</td></tr>
+<tr><td class="en">An orange cat was staring at him.</td><td class="kr">쳐다보고 있었어 → was + ~ing</td></tr>
+<tr><td class="en">Cheese was hitting the mirror.</td><td class="kr">치고 있었어 → was + ~ing</td></tr>
+<tr><td class="en">He had been hiding for ten minutes.</td><td class="kr">10분째 숨어 있었어 → had been + ~ing + for</td></tr>
+<tr><td class="en">How long has he been behind the sofa?</td><td class="kr">얼마나 오래? → How long has + 주어 + been?</td></tr>
+<tr><td class="en">He has been hiding since then.</td><td class="kr">그때부터 숨어 있어 → has been + ~ing + since</td></tr>
+<tr><td class="en">he has never walked past that mirror again</td><td class="kr">다시는 안 지나가 → has never + 과거분사 + again</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-066.png" alt="Cheese and the Mirror" >
 </div>
 
 <div class="story-text">

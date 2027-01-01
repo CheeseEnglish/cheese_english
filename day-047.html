@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,31 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>47</b></div><div class="nh-t"><h1>Cheese&#x27;s Favorite Spot</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑧<span style="flex:1"></span><div class="audio-bar" data-say="Day 47. Cheese&#x27;s Favorite Spot. This morning, Rina couldn&#x27;t find Cheese. He wasn&#x27;t in his box. He wasn&#x27;t under the bed. Rina: Cheese! Where are you? Then she saw him. Cheese was lying by the window. The warm sun was shining on his fur. He was sleeping so peacefully. Rina: I have found you! She sat down next to him. Outside, birds were singing, and the trees were moving in the wind. Cheese opened one eye, looked at Rina, and closed it again. That afternoon, Rina moved Cheese&#x27;s blanket to the window. She made a little bed for him there. Now Cheese goes to his window spot every morning. He watches the birds. He watches the clouds. Sometimes he falls asleep, and his tail moves slowly. Dad: Have you seen Cheese? Rina: Yes! He has found his favorite spot. He has been there all day. Dad: I think Cheese is the happiest cat in the world."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>47</b></div><div class="nh-t"><h1>Cheese&#x27;s Favorite Spot</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑧<span style="flex:1"></span><div class="audio-bar" data-say="Day 47. Cheese&#x27;s Favorite Spot. This morning, Rina couldn&#x27;t find Cheese. He wasn&#x27;t in his box. He wasn&#x27;t under the bed. Rina: Cheese! Where are you? Then she saw him. Cheese was lying by the window. The warm sun was shining on his fur. He was sleeping so peacefully. Rina: I have found you! She sat down next to him. Outside, birds were singing, and the trees were moving in the wind. Cheese opened one eye, looked at Rina, and closed it again. That afternoon, Rina moved Cheese&#x27;s blanket to the window. She made a little bed for him there. Now Cheese goes to his window spot every morning. He watches the birds. He watches the clouds. Sometimes he falls asleep, and his tail moves slowly. Dad: Have you seen Cheese? Rina: Yes! He has found his favorite spot. He has been there all day. Dad: I think Cheese is the happiest cat in the world."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;aspect-ratio:2752/1536;background:none">
-<img src="images/day-047.png" alt="Cheese resting by the window" style="width:100%;height:100%;object-fit:cover;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">Rina couldn't find Cheese.</td><td class="kr">못 찾았어 → couldn't + 동사원형</td></tr>
+<tr><td class="en">He wasn't in his box.</td><td class="kr">없었어 → wasn't + 장소</td></tr>
+<tr><td class="en">He wasn't under the bed.</td><td class="kr">없었어 → wasn't + 장소</td></tr>
+<tr><td class="en">Then she saw him.</td><td class="kr">그때 봤어 → saw (see 과거)</td></tr>
+<tr><td class="en">Cheese was lying by the window.</td><td class="kr">누워 있었어 → was + ~ing</td></tr>
+<tr><td class="en">The sun was shining on his fur.</td><td class="kr">비추고 있었어 → was + ~ing</td></tr>
+<tr><td class="en">He was sleeping so peacefully.</td><td class="kr">평화롭게 자고 있었어 → was + ~ing + 부사</td></tr>
+<tr><td class="en">I have found you.</td><td class="kr">찾았어! → have + 과거분사 (결과)</td></tr>
+<tr><td class="en">birds were singing</td><td class="kr">새들이 노래하고 있었어 → were + ~ing</td></tr>
+<tr><td class="en">She made a little bed.</td><td class="kr">만들었어 → made (make 과거)</td></tr>
+<tr><td class="en">He has found his favorite spot.</td><td class="kr">찾았어 → has + 과거분사</td></tr>
+<tr><td class="en">He has been there all day.</td><td class="kr">하루 종일 거기 있었어 → has been + for/all day</td></tr>
+<tr><td class="en">Sometimes he falls asleep.</td><td class="kr">가끔 잠들어 → 현재시제 + sometimes</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-047.png" alt="Cheese resting by the window" >
 </div>
 
 <div class="story-text">

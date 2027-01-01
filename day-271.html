@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,25 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>271</b></div><div class="nh-t"><h1>The Last Leaf</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ㊵<span style="flex:1"></span><div class="audio-bar" data-say="Day 271. The Last Leaf. Rina was looking at the big tree in the yard. All the leaves had fallen — except one. One yellow leaf was still hanging from the highest branch. Rina: That leaf has been there for a week. Every morning, Rina checked. The leaf was still there. It held on through wind and rain. Rina: Why won&#x27;t it fall? Dad: Maybe it&#x27;s not ready yet. On Thursday, the wind was strong. Rina watched the leaf shake and spin. But it didn&#x27;t fall. Rina: You&#x27;re really strong, little leaf. On Friday morning, Rina looked out the window. The branch was empty. The last leaf was gone. She ran outside in her pajamas. The leaf was on the ground, near the base of the tree. It was still yellow, but the edges were brown. Rina picked it up carefully. It was thin and light, almost like paper. Cheese came outside too. He sniffed the leaf and gently tapped it with his paw. Rina: Fall is over, Cheese. A cold wind blew. It was the coldest morning so far. Both Rina and Cheese shivered. Rina: Let&#x27;s go inside. She put the leaf between the pages of her favorite book. I&#x27;ll keep you safe, she said to the leaf. Inside, Mom was making hot soup. The house was warm and smelled like home. Mom: Winter is coming. Rina looked out at the bare tree one more time. Then she closed the curtain and sat down with Cheese on her lap. We&#x27;ll be okay, she said. We have each other."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>271</b></div><div class="nh-t"><h1>The Last Leaf</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ㊵<span style="flex:1"></span><div class="audio-bar" data-say="Day 271. The Last Leaf. Rina was looking at the big tree in the yard. All the leaves had fallen — except one. One yellow leaf was still hanging from the highest branch. Rina: That leaf has been there for a week. Every morning, Rina checked. The leaf was still there. It held on through wind and rain. Rina: Why won&#x27;t it fall? Dad: Maybe it&#x27;s not ready yet. On Thursday, the wind was strong. Rina watched the leaf shake and spin. But it didn&#x27;t fall. Rina: You&#x27;re really strong, little leaf. On Friday morning, Rina looked out the window. The branch was empty. The last leaf was gone. She ran outside in her pajamas. The leaf was on the ground, near the base of the tree. It was still yellow, but the edges were brown. Rina picked it up carefully. It was thin and light, almost like paper. Cheese came outside too. He sniffed the leaf and gently tapped it with his paw. Rina: Fall is over, Cheese. A cold wind blew. It was the coldest morning so far. Both Rina and Cheese shivered. Rina: Let&#x27;s go inside. She put the leaf between the pages of her favorite book. I&#x27;ll keep you safe, she said to the leaf. Inside, Mom was making hot soup. The house was warm and smelled like home. Mom: Winter is coming. Rina looked out at the bare tree one more time. Then she closed the curtain and sat down with Cheese on her lap. We&#x27;ll be okay, she said. We have each other."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;aspect-ratio:2752/1536;background:none">
-<img src="images/day-271.png" alt="Rina and Cheese looking at the last leaf on a bare tree" style="width:100%;height:100%;object-fit:cover;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">That leaf has been there for a week.</td><td class="kr">일주일째 거기 있어 → has been + for</td></tr>
+<tr><td class="en">All the leaves had fallen.</td><td class="kr">다 떨어졌었어 → had + 과거분사</td></tr>
+<tr><td class="en">One leaf was still hanging.</td><td class="kr">아직 매달려 있었어 → was still + ~ing</td></tr>
+<tr><td class="en">Rina was looking at the tree.</td><td class="kr">나무를 보고 있었어 → was + ~ing</td></tr>
+<tr><td class="en">Every morning, she checked.</td><td class="kr">매일 아침 확인했어 → 과거시제 + every</td></tr>
+<tr><td class="en">except one</td><td class="kr">하나만 빼고 → except + 명사</td></tr>
+<tr><td class="en">from the highest branch</td><td class="kr">가장 높은 가지에서 → the + 최상급</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-271.png" alt="Rina and Cheese looking at the last leaf on a bare tree" >
 </div>
 
 <div class="story-text">

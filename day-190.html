@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,25 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>190</b></div><div class="nh-t"><h1>A New Friend, Leo</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ㉙<span style="flex:1"></span><div class="audio-bar" data-say="Day 190. A New Friend, Leo. A moving truck was parked in front of the house next door. Rina: Someone is moving in! A boy came out of the truck. He had brown hair and was carrying a big box. Dad: He looks about your age. Rina was shy. She didn&#x27;t go outside. The next day at school, the same boy walked into her classroom. Hello, everyone. My name is Leo. I just moved here from Busan. After class, Rina walked up to him. Hi. I&#x27;m Rina. I live next door to you. Leo: Really? I saw a cat in your window yesterday. Is he yours? Rina: Yes! His name is Cheese. Leo&#x27;s eyes lit up. I love cats! I&#x27;ve wanted a cat since I was little, but my mom is allergic. Rina: You can come see Cheese after school. That afternoon, Leo came over. Cheese was sleeping on the sofa. Leo: He&#x27;s so cute. After a few minutes, Cheese woke up. He looked at Leo. He sniffed Leo&#x27;s hand. Then Cheese climbed onto Leo&#x27;s lap. Rina: He likes you! He doesn&#x27;t usually go to strangers. Leo: I&#x27;ve been dreaming about this for years. From that day, Leo came over every afternoon. He and Rina did homework together, and Cheese always sat between them. Dad: I think Cheese has a new friend. Rina: We both do."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>190</b></div><div class="nh-t"><h1>A New Friend, Leo</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ㉙<span style="flex:1"></span><div class="audio-bar" data-say="Day 190. A New Friend, Leo. A moving truck was parked in front of the house next door. Rina: Someone is moving in! A boy came out of the truck. He had brown hair and was carrying a big box. Dad: He looks about your age. Rina was shy. She didn&#x27;t go outside. The next day at school, the same boy walked into her classroom. Hello, everyone. My name is Leo. I just moved here from Busan. After class, Rina walked up to him. Hi. I&#x27;m Rina. I live next door to you. Leo: Really? I saw a cat in your window yesterday. Is he yours? Rina: Yes! His name is Cheese. Leo&#x27;s eyes lit up. I love cats! I&#x27;ve wanted a cat since I was little, but my mom is allergic. Rina: You can come see Cheese after school. That afternoon, Leo came over. Cheese was sleeping on the sofa. Leo: He&#x27;s so cute. After a few minutes, Cheese woke up. He looked at Leo. He sniffed Leo&#x27;s hand. Then Cheese climbed onto Leo&#x27;s lap. Rina: He likes you! He doesn&#x27;t usually go to strangers. Leo: I&#x27;ve been dreaming about this for years. From that day, Leo came over every afternoon. He and Rina did homework together, and Cheese always sat between them. Dad: I think Cheese has a new friend. Rina: We both do."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;aspect-ratio:2752/1536;background:none">
-<img src="images/day-190.png" alt="Leo and Rina playing with Cheese" style="width:100%;height:100%;object-fit:cover;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">Someone is moving in!</td><td class="kr">이사 오고 있어 → is + ~ing</td></tr>
+<tr><td class="en">He looks about your age.</td><td class="kr">비슷해 보여 → looks + 형용사</td></tr>
+<tr><td class="en">A boy came out of the truck.</td><td class="kr">나왔어 → came out</td></tr>
+<tr><td class="en">He was carrying a big box.</td><td class="kr">큰 상자를 들고 있었어 → was + ~ing</td></tr>
+<tr><td class="en">He had brown hair.</td><td class="kr">갈색 머리였어 → had + 명사 (외모)</td></tr>
+<tr><td class="en">A truck was parked in front.</td><td class="kr">주차되어 있었어 → was parked (수동태)</td></tr>
+<tr><td class="en">A moving truck was parked.</td><td class="kr">이삿짐차가 서 있었어 → was parked</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-190.png" alt="Leo and Rina playing with Cheese" >
 </div>
 
 <div class="story-text">

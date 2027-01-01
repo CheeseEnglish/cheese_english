@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,24 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>263</b></div><div class="nh-t"><h1>Halloween Night</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ㊴<span style="flex:1"></span><div class="audio-bar" data-say="Day 263. Halloween Night. Leo: What are you going to be for Halloween? Rina: A witch! What about you? Leo: A pirate. And what about Cheese? Rina: I have an idea. On Halloween night, Rina wore a black dress and a pointy hat. Leo had an eye patch and a striped shirt. And Cheese — Cheese was wearing a tiny orange cape. Rina: He&#x27;s a super-cat! Leo: He looks great. But he doesn&#x27;t look happy about it. Cheese was trying to shake off the cape. Neither pulling nor biting worked. The cape stayed on. Rina: Let&#x27;s go trick-or-treating! They went to the first house. Trick or treat! The neighbor looked at both Rina and Leo. Oh, how cute! A witch and a pirate! Then she saw Cheese in Rina&#x27;s arms. And a little superhero! She gave them each two candies. They went to every house on the street. At each door, people loved Cheese&#x27;s costume. Some gave extra candy just for him. Leo: Cheese is getting more candy than either of us! Rina: Neither of us is as cute as Cheese. By the end of the night, they had a big bag of candy. Leo: We got candy from both sides of the street. That&#x27;s amazing. They sat on Rina&#x27;s porch and sorted the candy. Cheese had finally gotten the cape off and was lying on it like a blanket. Rina: This was the best Halloween ever. Leo: For both of us. Rina: For all three of us."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>263</b></div><div class="nh-t"><h1>Halloween Night</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ㊴<span style="flex:1"></span><div class="audio-bar" data-say="Day 263. Halloween Night. Leo: What are you going to be for Halloween? Rina: A witch! What about you? Leo: A pirate. And what about Cheese? Rina: I have an idea. On Halloween night, Rina wore a black dress and a pointy hat. Leo had an eye patch and a striped shirt. And Cheese — Cheese was wearing a tiny orange cape. Rina: He&#x27;s a super-cat! Leo: He looks great. But he doesn&#x27;t look happy about it. Cheese was trying to shake off the cape. Neither pulling nor biting worked. The cape stayed on. Rina: Let&#x27;s go trick-or-treating! They went to the first house. Trick or treat! The neighbor looked at both Rina and Leo. Oh, how cute! A witch and a pirate! Then she saw Cheese in Rina&#x27;s arms. And a little superhero! She gave them each two candies. They went to every house on the street. At each door, people loved Cheese&#x27;s costume. Some gave extra candy just for him. Leo: Cheese is getting more candy than either of us! Rina: Neither of us is as cute as Cheese. By the end of the night, they had a big bag of candy. Leo: We got candy from both sides of the street. That&#x27;s amazing. They sat on Rina&#x27;s porch and sorted the candy. Cheese had finally gotten the cape off and was lying on it like a blanket. Rina: This was the best Halloween ever. Leo: For both of us. Rina: For all three of us."><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;aspect-ratio:2752/1536;background:none">
-<img src="images/day-263.png" alt="Rina as a witch and Leo as a pirate trick-or-treating with Cheese" style="width:100%;height:100%;object-fit:cover;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">What are you going to be?</td><td class="kr">뭐 할 거야? → be going to</td></tr>
+<tr><td class="en">I have an idea.</td><td class="kr">생각이 있어 → have + 명사</td></tr>
+<tr><td class="en">Rina wore a black dress.</td><td class="kr">검은 드레스를 입었어 → wore (wear 과거)</td></tr>
+<tr><td class="en">Cheese looked like a pumpkin.</td><td class="kr">호박처럼 보였어 → looked like</td></tr>
+<tr><td class="en">What about you?</td><td class="kr">너는 어때? → What about + 명사?</td></tr>
+<tr><td class="en">On Halloween night</td><td class="kr">핼러윈 밤에 → 시간 전치사 on</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-263.png" alt="Rina as a witch and Leo as a pirate trick-or-treating with Cheese" >
 </div>
 
 <div class="story-text">

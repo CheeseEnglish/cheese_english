@@ -29,14 +29,12 @@ body{position:relative;padding-bottom:0}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;height:480px;
-  background:linear-gradient(135deg,#FFE8C8 0%,#FFF4DC 40%,#D4EDDA 70%,#C8E6CF 100%);
-  border:4px solid #E8D5B0;border-radius:28px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -63,6 +61,14 @@ body{position:relative;padding-bottom:0}
 .audio-bar .ab-track{flex:1;min-width:40px;width:40px;max-width:40px;height:3px;background:#E0CBAE;border-radius:2px;position:relative}
 .audio-bar .ab-track-fill{height:100%;width:0%;background:#D4A574;border-radius:2px}
 .audio-bar .ab-time{font-family:'Poppins',sans-serif;font-size:10px;color:#9B8570;white-space:nowrap}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav .logo img{width:28px;height:28px;border-radius:50%;object-fit:cover}
@@ -71,10 +77,30 @@ body{position:relative;padding-bottom:0}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">&copy; Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>36</b></div><div class="nh-t"><h1>I Won&#x27;t Tell Mom!</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑥<span style="flex:1"></span><div class="audio-bar" data-say="Day 36. I Won&#x27;t Tell Mom! The doctor is checking Cheese&#x27;s leg. His leg will get better, she says. But he needs rest, so give him this medicine every day. On the way home, Rina is quiet. Dad, when his leg gets better, will Cheese go back to the park? Dad: Yes. Mom doesn&#x27;t like cats, so he will go back. Dad: If Mom finds Cheese, she will be very upset. Shall we keep it a secret? Rina: Okay! I won&#x27;t tell Mom. I promise! Rina: I&#x27;ll give him his medicine every morning. Dad: And I&#x27;ll carry his box. At home, Mom is cooking. Hi! Are you hungry? Rina: Yes, we are! Rina: Tomorrow at eight, I will be giving you your medicine!"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>36</b></div><div class="nh-t"><h1>I Won&#x27;t Tell Mom!</h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Cheese Story ⑥<span style="flex:1"></span><div class="audio-bar" data-say="Day 36. I Won&#x27;t Tell Mom! The doctor is checking Cheese&#x27;s leg. His leg will get better, she says. But he needs rest, so give him this medicine every day. On the way home, Rina is quiet. Dad, when his leg gets better, will Cheese go back to the park? Dad: Yes. Mom doesn&#x27;t like cats, so he will go back. Dad: If Mom finds Cheese, she will be very upset. Shall we keep it a secret? Rina: Okay! I won&#x27;t tell Mom. I promise! Rina: I&#x27;ll give him his medicine every morning. Dad: And I&#x27;ll carry his box. At home, Mom is cooking. Hi! Are you hungry? Rina: Yes, we are! Rina: Tomorrow at eight, I will be giving you your medicine!"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:00</span></div>
 
-<div class="story-illust" style="margin-top:23px;height:auto;aspect-ratio:2752/1536;background:none">
-<img src="images/day-036.png" alt="Dad sneaking Cheese into the house" style="width:100%;height:100%;object-fit:cover;border-radius:24px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">His leg will get better.</td><td class="kr">나을 거야 → will + 동사원형</td></tr>
+<tr><td class="en">he needs rest</td><td class="kr">필요해 → needs + 명사</td></tr>
+<tr><td class="en">give him this medicine</td><td class="kr">줘 → 명령문 (동사원형)</td></tr>
+<tr><td class="en">when his leg gets better</td><td class="kr">나을 때 → when + 현재시제</td></tr>
+<tr><td class="en">will Cheese go back?</td><td class="kr">돌아갈까? → will + 주어 + 동사원형?</td></tr>
+<tr><td class="en">he will go back</td><td class="kr">돌아갈 거야 → will + 동사원형</td></tr>
+<tr><td class="en">If Mom finds Cheese</td><td class="kr">만약 찾으면 → if + 현재시제</td></tr>
+<tr><td class="en">she will be very upset</td><td class="kr">화낼 거야 → will be + 형용사</td></tr>
+<tr><td class="en">Shall we keep it a secret?</td><td class="kr">비밀로 할까? → Shall we + 동사원형?</td></tr>
+<tr><td class="en">I won't tell Mom.</td><td class="kr">안 할 거야 → won't + 동사원형</td></tr>
+<tr><td class="en">I'll give him his medicine.</td><td class="kr">줄게 → I'll + 동사원형</td></tr>
+<tr><td class="en">I will be giving you your medicine.</td><td class="kr">주고 있을 거야 → will be + ~ing (미래진행)</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
+<img src="images/day-036.png" alt="Dad sneaking Cheese into the house" >
 </div>
 
 <div class="story-text">

@@ -30,9 +30,10 @@ body{position:relative}
   display:flex;flex-direction:column;gap:0;position:relative;font-size:22px;
 }
 .story-illust{
-  width:100%;border-radius:28px;
-  overflow:hidden;position:relative;
+  width:100%;
+  overflow:hidden;position:relative;text-align:center;
 }
+.story-illust img{width:100%;max-width:100%;border-radius:18px;display:block;margin:0 auto}
 .story-illust img{display:block;width:100%;height:auto}
 .story-illust .scene{
   position:relative;width:100%;height:100%;
@@ -45,7 +46,7 @@ body{position:relative}
 .bench{position:absolute;bottom:80px;left:50%;transform:translateX(-50%)}
 /* Story text area */
 .story-text{
-  flex:1;padding:22px 8px 0;
+  background:#fff;border:3px solid #E8D5B0;border-radius:22px;padding:24px 28px;margin-top:18px;
   font-size:22px;line-height:1.7;color:#3B2A20;
 }
 .story-text p{margin:0 0 10px}
@@ -82,6 +83,14 @@ body{position:relative}
 
 
 .nh-t h1{display:flex!important;align-items:center;gap:8px}
+
+.wp-title{font-size:24px;font-weight:700;color:#F2A93B;margin:18px 0 0}
+.wp-table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #E8D5B0;border-radius:22px;overflow:hidden;margin-top:8px}
+.wp-table th{background:#F2A93B;color:#fff;font-size:16px;font-weight:600;padding:10px 16px;text-align:left}
+.wp-table td{padding:10px 16px;border-top:2px solid #F0E6D6;font-size:17px;vertical-align:top}
+.wp-table tr:hover td{background:#FFF8E7}
+.wp-table .en{font-weight:600;color:#2B2D42}
+.wp-table .kr{color:#7A6656;font-family:'Noto Sans KR',sans-serif}
 </style>
 </head><body>
 <style>.dnav{padding:8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:13px;box-sizing:border-box;min-width:100%}
@@ -100,9 +109,28 @@ body{position:relative}
 <div class="sheet">
 <div class="pg story-page"><div class="pfoot"><span class="c">© Cheese English. All rights reserved.</span><span class="pn"></span></div>
 
-<header class="nh"><div class="nh-tag">DAY<b>0</b></div><div class="nh-t"><h1 style="margin:0;font-size:35px;line-height:50px"><span>Hello, Cheese!</span></h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Prologue<span style="flex:1"></span><div class="audio-bar" data-say="Hello, Cheese! Prologue. Rina and Dad are walking in the park. Meow... A little cat is under a bench. He is very thin. He is shaking. His leg is hurt. Rina: Dad, he is very sick! Dad: Let&#x27;s take him home. But Mom doesn&#x27;t like cats. Dad: Shh! It&#x27;s a secret. Only until his leg is better. In Rina&#x27;s room, Rina is giving him some fish and water. Dad is cleaning his leg. The little cat is orange and yellow. Your name is Cheese! Rina whispers. Now Cheese is sleeping in a small box. Rina is smiling. Good night, Cheese. Get well soon!"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:08</span></div></div></div></header>
+<header class="nh"><div class="nh-tag">DAY<b>0</b></div><div class="nh-t"><h1 style="margin:0;font-size:35px;line-height:50px"><span>Hello, Cheese!</span></h1><div class="gsub" style="display:flex;align-items:center;gap:8px">Prologue<span style="flex:1"></span><div class="audio-bar" data-say="Hello, Cheese! Prologue. Rina and Dad are walking in the park. Meow... A little cat is under a bench. He is very thin. He is shaking. His leg is hurt. Rina: Dad, he is very sick! Dad: Let&#x27;s take him home. But Mom doesn&#x27;t like cats. Dad: Shh! It&#x27;s a secret. Only until his leg is better. In Rina&#x27;s room, Rina is giving him some fish and water. Dad is cleaning his leg. The little cat is orange and yellow. Your name is Cheese! Rina whispers. Now Cheese is sleeping in a small box. Rina is smiling. Good night, Cheese. Get well soon!"><button class="ab-play" onclick="abPlay(this)" aria-label="Play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></button><div class="ab-track"><div class="ab-track-fill"></div></div><span class="ab-time">0:08</span></div>
 
-<div class="story-illust" style="margin-top:23px">
+
+<div class="wp-title">📖 Words &amp; Phrases</div>
+<table class="wp-table">
+<tr><th style="width:45%">Expression</th><th>Grammar Review</th></tr>
+<tr><td class="en">are walking</td><td class="kr">지금 하고 있는 동작 → be동사 + ~ing</td></tr>
+<tr><td class="en">is under a bench</td><td class="kr">~에 있어 → be동사 + 장소</td></tr>
+<tr><td class="en">He is very thin.</td><td class="kr">상태를 말할 때 → be동사 + 형용사</td></tr>
+<tr><td class="en">His leg is hurt.</td><td class="kr">다쳤어 → be동사 + 형용사</td></tr>
+<tr><td class="en">Let's take him home.</td><td class="kr">~하자! → Let's + 동사원형</td></tr>
+<tr><td class="en">doesn't like cats</td><td class="kr">안 해 → doesn't + 동사원형</td></tr>
+<tr><td class="en">It's a secret.</td><td class="kr">비밀이야 → It's + 명사</td></tr>
+<tr><td class="en">is giving him some fish</td><td class="kr">주고 있어 → be동사 + ~ing</td></tr>
+<tr><td class="en">Dad is cleaning his leg.</td><td class="kr">닦고 있어 → be동사 + ~ing</td></tr>
+<tr><td class="en">Your name is Cheese.</td><td class="kr">이름을 말할 때 → 주어 + is + 이름</td></tr>
+<tr><td class="en">Get well soon.</td><td class="kr">빨리 나아 → 명령문</td></tr>
+</table>
+
+</div></div></header>
+
+<div class="story-illust" style="margin-top:18px">
 <img src="images/day-000.png" alt="Rina and Dad meeting Cheese at the park">
 </div>
 
